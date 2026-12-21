@@ -1,4 +1,4 @@
-# Deploy DDS Instance Associate EIP
+# Deploy Instance Associate EIP
 
 ## Application Scenario
 

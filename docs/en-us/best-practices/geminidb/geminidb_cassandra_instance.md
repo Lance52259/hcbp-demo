@@ -1,4 +1,4 @@
-# Deploy GeminiDB Cassandra Instance
+# Deploy Cassandra Instance
 
 ## Application Scenario
 

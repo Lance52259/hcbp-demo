@@ -1,4 +1,4 @@
-# 部署DataArts Studio工作空间用户
+# 部署Studio工作空间用户
 
 ## 应用场景
 

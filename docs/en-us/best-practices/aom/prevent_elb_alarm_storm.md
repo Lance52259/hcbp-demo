@@ -1,4 +1,4 @@
-# Deploy AOM Prevent ELB Alarm Storm
+# Deploy Prevent ELB Alarm Storm
 
 ## Application Scenario
 

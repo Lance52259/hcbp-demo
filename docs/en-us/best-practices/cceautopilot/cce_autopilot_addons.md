@@ -1,4 +1,4 @@
-# Deploy CCE Autopilot Addon
+# Deploy Cluster Addon
 
 ## Application Scenario
 

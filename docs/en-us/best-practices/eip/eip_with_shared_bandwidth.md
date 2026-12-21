@@ -1,4 +1,4 @@
-# Deploy EIP on Shared Bandwidth
+# Deploy Public IP on Shared Bandwidth
 
 ## Application Scenario
 

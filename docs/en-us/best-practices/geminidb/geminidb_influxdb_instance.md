@@ -1,4 +1,4 @@
-# Deploy GeminiDB InfluxDB Instance
+# Deploy InfluxDB Instance
 
 ## Application Scenario
 

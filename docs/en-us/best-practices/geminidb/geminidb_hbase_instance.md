@@ -1,4 +1,4 @@
-# Deploy GeminiDB HBase Instance
+# Deploy HBase Instance
 
 ## Application Scenario
 

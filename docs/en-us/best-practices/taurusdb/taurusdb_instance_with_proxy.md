@@ -1,4 +1,4 @@
-# Deploy TaurusDB Instance with Database Proxy
+# Deploy Instance with Database Proxy
 
 ## Application Scenario
 

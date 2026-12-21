@@ -1,4 +1,4 @@
-# 部署GeminiDB DynamoDB兼容实例
+# 部署DynamoDB兼容实例
 
 ## 应用场景
 

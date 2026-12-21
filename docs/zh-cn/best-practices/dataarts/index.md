@@ -16,9 +16,9 @@ DataArts Studio提供数据集成、数据开发、数据架构、数据质量�
 
 本章节包含以下最佳实践：
 
-* [部署DataArts Factory脚本执行](factory_script_execute.md) - 介绍如何使用Terraform自动化部署DataArts Factory脚本及脚本执行，包括工作空间查询、DLI数据连接查询、DLI数据库与表、Factory脚本及脚本执行的创建。
-* [部署DataArts Security数据识别规则组](security_data_recognition_rule_group.md) - 介绍如何使用Terraform自动化部署DataArts Security数据识别规则组，包括工作空间查询、数据分类查询、数据密级、数据识别规则及规则组的创建与验证。
-* [部署DataArts Studio工作空间用户](studio_workspace_user.md) - 介绍如何使用Terraform自动化部署DataArts Studio工作空间用户，包括工作空间查询、用户角色查询、IAM用户查询及工作空间用户创建与角色分配。
+* [部署Factory脚本执行](factory_script_execute.md) - 介绍如何使用Terraform自动化部署DataArts Factory脚本及脚本执行，包括工作空间查询、DLI数据连接查询、DLI数据库与表、Factory脚本及脚本执行的创建。
+* [部署Security数据识别规则组](security_data_recognition_rule_group.md) - 介绍如何使用Terraform自动化部署Security数据识别规则组，包括工作空间查询、数据分类查询、数据密级、数据识别规则及规则组的创建与验证。
+* [部署Studio工作空间用户](studio_workspace_user.md) - 介绍如何使用Terraform自动化部署Studio工作空间用户，包括工作空间查询、用户角色查询、IAM用户查询及工作空间用户创建与角色分配。
 
 ## 参考资料
 

@@ -1,4 +1,4 @@
-# Deploy CCE Autopilot Application
+# Deploy Application
 
 ## Application Scenario
 

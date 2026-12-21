@@ -1,4 +1,4 @@
-# 部署GeminiDB Cassandra实例
+# 部署Cassandra实例
 
 ## 应用场景
 

@@ -1,4 +1,4 @@
-# Deploy AOM Alarm Action Callback
+# Deploy Alarm Action Callback
 
 ## Application Scenario
 

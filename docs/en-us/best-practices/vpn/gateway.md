@@ -1,4 +1,4 @@
-# Deploy VPN Gateway
+# Deploy Gateway
 
 ## Application Scenario
 

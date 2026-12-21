@@ -18,7 +18,7 @@ Through the best practices in this section, you can learn the main deployment pr
 
 This section contains the following best practices:
 
-* [Deploy DIS Stream](stream.md) - Introduces how to use Terraform to automatically deploy a DIS stream, including basic stream configuration, auto scaling partition configuration, data format and compression configuration, and tag management.
+* [Deploy Stream](stream.md) - Introduces how to use Terraform to automatically deploy a DIS stream, including basic stream configuration, auto scaling partition configuration, data format and compression configuration, and tag management.
 
 ## Reference Materials
 

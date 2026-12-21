@@ -1,4 +1,4 @@
-# Deploy DataArts Security Data Recognition Rule Group
+# Deploy Security Data Recognition Rule Group
 
 ## Application Scenario
 

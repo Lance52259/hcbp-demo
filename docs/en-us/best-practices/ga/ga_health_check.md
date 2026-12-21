@@ -1,4 +1,4 @@
-# Deploy GA Health Check
+# Deploy Health Check
 
 ## Application Scenario
 

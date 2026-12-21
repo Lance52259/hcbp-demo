@@ -1,4 +1,4 @@
-# Deploy DDM Account
+# Deploy Account
 
 ## Application Scenario
 

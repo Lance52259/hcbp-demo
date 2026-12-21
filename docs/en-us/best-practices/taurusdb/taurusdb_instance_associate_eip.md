@@ -1,4 +1,4 @@
-# Deploy TaurusDB Instance and Associate EIP
+# Deploy Instance and Associate EIP
 
 ## Application Scenario
 

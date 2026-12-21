@@ -1,4 +1,4 @@
-# Deploy Event Subscription (VPC Event Source, EG Event Target)
+# Deploy Event Subscription (VPC Event Source)
 
 ## Application Scenario
 

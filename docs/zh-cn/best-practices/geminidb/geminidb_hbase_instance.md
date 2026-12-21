@@ -1,4 +1,4 @@
-# 部署GeminiDB HBase实例
+# 部署HBase实例
 
 ## 应用场景
 

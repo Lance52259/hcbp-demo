@@ -1,4 +1,4 @@
-# 部署TaurusDB实例并挂载HTAP StarRocks实例
+# 部署实例并挂载HTAP StarRocks实例
 
 ## 应用场景
 

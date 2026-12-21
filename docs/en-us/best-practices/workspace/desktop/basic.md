@@ -1,4 +1,4 @@
-# Deploy Cloud Desktop
+# Deploy Desktop
 
 ## Application Scenario
 

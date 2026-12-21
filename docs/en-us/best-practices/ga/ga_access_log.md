@@ -1,4 +1,4 @@
-# Deploy GA Access Log
+# Deploy Access Log
 
 ## Application Scenario
 

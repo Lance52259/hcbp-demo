@@ -1,4 +1,4 @@
-# Deploy Cloud Bastion Host Single Instance
+# Deploy Single Instance
 
 ## Application Scenario
 
