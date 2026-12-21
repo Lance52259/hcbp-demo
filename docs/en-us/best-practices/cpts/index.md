@@ -18,7 +18,7 @@ Through the best practices in this section, you can learn the main deployment pr
 
 This section contains the following best practices:
 
-* [Deploy CPTS Project and Test Task](project_with_task.md) - Introduces how to use Terraform to create a CPTS project and a test task, including the configuration of resources such as projects and test tasks.
+* [Deploy Project and Test Task](project_with_task.md) - Introduces how to use Terraform to create a CPTS project and a test task, including the configuration of resources such as projects and test tasks.
 
 ## Reference Materials
 

@@ -1,4 +1,4 @@
-# Deploy DDS Instance Associate NAT
+# Deploy Instance Associate NAT
 
 ## Application Scenario
 

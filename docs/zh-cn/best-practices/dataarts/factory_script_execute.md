@@ -1,4 +1,4 @@
-# 部署DataArts Factory脚本执行
+# 部署Factory脚本执行
 
 ## 应用场景
 

@@ -1,4 +1,4 @@
-# Deploy TaurusDB Instance with LTS Log
+# Deploy Instance with LTS Log
 
 ## Application Scenario
 

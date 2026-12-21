@@ -1,4 +1,4 @@
-# 部署GeminiDB InfluxDB实例
+# 部署InfluxDB实例
 
 ## 应用场景
 

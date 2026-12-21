@@ -1,4 +1,4 @@
-# Deploy DIS Stream
+# Deploy Stream
 
 ## Application Scenario
 

@@ -1,4 +1,4 @@
-# Deploy DataArts Studio Workspace User
+# Deploy Studio Workspace User
 
 ## Application Scenario
 

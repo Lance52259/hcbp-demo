@@ -1,4 +1,4 @@
-# Deploy CCE Autopilot Cluster
+# Deploy Cluster
 
 ## Application Scenario
 

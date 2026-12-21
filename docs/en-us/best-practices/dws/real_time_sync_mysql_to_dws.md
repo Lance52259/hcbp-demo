@@ -1,4 +1,4 @@
-# Deploy Real-Time MySQL-to-DWS Data Synchronization
+# Deploy Real-Time MySQL Data Synchronization
 
 ## Application Scenario
 

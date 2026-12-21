@@ -1,4 +1,4 @@
-# Deploy GES Metadata
+# Deploy Metadata
 
 ## Application Scenario
 

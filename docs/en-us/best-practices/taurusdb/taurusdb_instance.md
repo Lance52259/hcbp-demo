@@ -1,4 +1,4 @@
-# Deploy TaurusDB Instance
+# Deploy Instance
 
 ## Application Scenario
 

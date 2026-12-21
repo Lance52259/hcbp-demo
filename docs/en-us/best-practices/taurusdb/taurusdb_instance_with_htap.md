@@ -1,4 +1,4 @@
-# Deploy TaurusDB Instance with HTAP StarRocks Instance
+# Deploy Instance with HTAP StarRocks Instance
 
 ## Application Scenario
 

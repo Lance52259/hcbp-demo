@@ -1,4 +1,4 @@
-# Deploy GeminiDB DynamoDB-Compatible Instance
+# Deploy DynamoDB-Compatible Instance
 
 ## Application Scenario
 

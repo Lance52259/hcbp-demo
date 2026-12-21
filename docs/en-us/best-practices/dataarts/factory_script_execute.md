@@ -1,4 +1,4 @@
-# Deploy DataArts Factory Script Execute
+# Deploy Factory Script Execute
 
 ## Application Scenario
 

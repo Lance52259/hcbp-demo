@@ -1,4 +1,4 @@
-# Deploy CPTS Project and Test Task
+# Deploy Project and Test Task
 
 ## Application Scenario
 

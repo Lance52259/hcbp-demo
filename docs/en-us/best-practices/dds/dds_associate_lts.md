@@ -1,4 +1,4 @@
-# Deploy DDS Instance Associate LTS
+# Deploy Instance Associate LTS
 
 ## Application Scenario
 

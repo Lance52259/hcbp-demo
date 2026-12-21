@@ -1,4 +1,4 @@
-# Deploy AOM Distribute Alarms by Tags
+# Deploy Distribute Alarms by Tags
 
 ## Application Scenario
 

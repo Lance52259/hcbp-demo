@@ -1,4 +1,4 @@
-# Deploy Pay-per-Use Cloud Desktop
+# Deploy Pay-per-Use Desktop
 
 ## Application Scenario
 

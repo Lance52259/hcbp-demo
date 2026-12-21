@@ -1,4 +1,4 @@
-# Deploy Event Subscription (Custom Event Source, EG Event Target)
+# Deploy Event Subscription (Custom Event Source)
 
 ## Application Scenario
 

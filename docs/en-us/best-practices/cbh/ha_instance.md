@@ -1,4 +1,4 @@
-# Deploy Cloud Bastion Host HA Instance
+# Deploy HA Instance
 
 ## Application Scenario
 

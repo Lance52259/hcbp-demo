@@ -1,4 +1,4 @@
-# Deploy GA Endpoint
+# Deploy Endpoint
 
 ## Application Scenario
 
