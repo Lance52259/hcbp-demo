@@ -1,6 +1,6 @@
 # Language Introduction
 
-The Terraform Configuration Language (abbreviated as HCL) is an important credential for describing and operating infrastructure managed through Terraform.
+The Terraform Configuration Language (abbreviated as HCL) is used to describe and operate infrastructure managed through Terraform.
 
 Through configuration files written in this language, you can tell Terraform:
 - Which plugins to install

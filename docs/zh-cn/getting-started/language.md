@@ -1,6 +1,6 @@
 # 语法介绍
 
-Terraform配置语言（简称称HCL，Terraform Configuration Language）是描述并操作通过Terraform管理的基础设施的重要凭据。
+Terraform配置语言（简称HCL，Terraform Configuration Language）用于描述并操作通过Terraform管理的基础设施。
 
 通过该语言编写的配置文件，您可以告诉Terraform：
 - 需要安装哪些插件
@@ -38,7 +38,7 @@ Terraform语言是声明式的，描述期望的目标状态而不是达到该�
 
 ## 配置示例
 
-以下示例描述了华为云的一个简单网络拓扑，展示了Terraform语言的整体结构和语法。类似的配置可以应用至其他服务所提供的的资源类型中，实际的网络配置通常包含此处未显示的其他元素。
+以下示例描述了华为云的一个简单网络拓扑，展示了Terraform语言的整体结构和语法。类似的配置可以应用至其他服务所提供的资源类型中，实际的网络配置通常包含此处未显示的其他元素。
 
 ```hcl
 terraform {
