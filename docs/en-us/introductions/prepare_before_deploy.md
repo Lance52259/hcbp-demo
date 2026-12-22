@@ -38,14 +38,14 @@ export HW_DOMAIN_NAME="your_domain_name"      # Account name (if cross-account o
 
 ### Method 2: Provider Configuration Block
 
-Configure authentication information directly in Terraform configuration files:
+Configure authentication information directly in Terraform configuration files. Choose the provider version according to your needs, and refer to the version requirement in `providers.tf` of the corresponding example for the specific best practice. See the release list in the reference information below for published versions.
 
 ```hcl
 terraform {
   required_providers {
     huaweicloud = {
       source  = "huaweicloud/huaweicloud"
-      version = ">= 1.xx.x" # Load the latest provider version not lower than 1.xx.x, this configuration is still valid for local providers
+      version = ">= 1.xx.x" # Fill in the version required by providers.tf in the corresponding best practice example; this configuration is still valid for local providers
     }
   }
 }
@@ -64,4 +64,5 @@ provider "huaweicloud" {
 ## Reference Information
 
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
+- [Huawei Cloud Provider repository release list](https://github.com/huaweicloud/terraform-provider-huaweicloud/releases)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

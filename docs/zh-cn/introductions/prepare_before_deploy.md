@@ -38,14 +38,14 @@ export HW_DOMAIN_NAME="your_domain_name"      # 账号名（如果需要跨账�
 
 ### 方式二：Provider配置块
 
-在Terraform配置文件中直接配置认证信息：
+在Terraform配置文件中直接配置认证信息。Provider 版本请根据自身需要选择，并参考具体最佳实践对应 example 中 `providers.tf` 的版本要求。已发布版本见下方参考信息中的发布列表。
 
 ```hcl
 terraform {
   required_providers {
     huaweicloud = {
       source  = "huaweicloud/huaweicloud"
-      version = ">= 1.xx.x" # 加载不低于1.xx.x版本的最新provider，改配置对本地provider仍有效
+      version = ">= 1.xx.x" # 按具体最佳实践 example 中 providers.tf 的版本要求填写，该配置对本地provider仍有效
     }
   }
 }
@@ -64,4 +64,5 @@ provider "huaweicloud" {
 ## 参考信息
 
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
+- [华为云Provider仓库的发布列表](https://github.com/huaweicloud/terraform-provider-huaweicloud/releases)
 - [Terraform官方文档](https://www.terraform.io/docs/index.html)
