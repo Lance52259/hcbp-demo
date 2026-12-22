@@ -10,7 +10,7 @@
 
 ### 环境要求
 
-- Terraform 0.12.x 或更高版本
+- Terraform 1.9.0 或更高版本
 - 华为云账号和访问密钥（AK/SK）
 - 相关服务的权限和配额
 
@@ -27,7 +27,7 @@
 2. **克隆代码仓库**
 
    ```bash
-   git clone https://github.com/your-org/hcbp-demo.git
+   git clone https://github.com/chnsz/hcbp-demo.git
    cd hcbp-demo
    ```
 
@@ -54,13 +54,14 @@
 
 ## 贡献指南
 
-我们欢迎您为这个项目做出贡献：
+本仓库中的最佳实践文档由同步流水线根据华为云官方 Provider 仓库中的 `examples` 自动生成。新增或修改最佳实践时，请向官方仓库提交源码。
 
-1. Fork本仓库
-2. 创建您的特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交您的更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启一个Pull Request
+1. Fork [huaweicloud/terraform-provider-huaweicloud](https://github.com/huaweicloud/terraform-provider-huaweicloud)
+2. 在 [`examples`](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples) 下按 `examples/{服务}/{实践}/` 新增或修改实践目录。每个实践目录通常包含 `README.md`、`main.tf`、`variables.tf`、`providers.tf` 和 `terraform.tfvars`
+3. 向官方仓库提交 Pull Request
+4. 源码合入后，将由 [chnsz/gitbook-practice-synchronization](https://github.com/chnsz/gitbook-practice-synchronization) 对应的流水线自动生成对应的中英文最佳实践文档，并更新至本仓库
+
+对本仓库已生成文档的问题或建议，请到 [GitHub Issues](https://github.com/chnsz/hcbp-demo/issues) 反馈。
 
 ## 注意事项
 
@@ -90,7 +91,4 @@
 
 ## 联系我们
 
-如果您有任何问题或建议，请：
-- 提交Issue
-- 发送邮件至 [support@example.com](mailto:support@example.com)
-- 访问我们的[官方网站](https://example.com) 
+如果您有任何问题或建议，请到 [GitHub Issues](https://github.com/chnsz/hcbp-demo/issues) 提交，我们将认真分析您指出的相关问题以及提出的宝贵意见。
