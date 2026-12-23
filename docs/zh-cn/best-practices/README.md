@@ -369,35 +369,20 @@ Web应用防火墙（WAF）为Web应用提供一站式安全防护，支持多�
 
 您可以通过以下方式浏览文档：
 
-1. **GitBook方式**
-
-   ```bash
-   # 安装GitBook CLI
-   npm install -g gitbook-cli
-   
-   # 在docs目录下启动服务
-   cd docs
-   gitbook serve
-   ```
-
-2. **GitHub方式**
+1. **GitHub方式**
    - 直接在GitHub上浏览Markdown文件
    - 使用GitHub的文件导航功能
 
+2. **本地目录方式**
+   - 打开 `docs/zh-cn/SUMMARY.md`，按目录阅读对应文档
+
 ### 离线阅读
 
-1. **下载PDF版本**
+克隆仓库到本地后，即可离线打开上述 Markdown 文档：
 
-   ```bash
-   # 在docs目录下生成PDF
-   gitbook pdf ./ ./华为云最佳实践手册.pdf
-   ```
-
-2. **克隆仓库到本地**
-
-   ```bash
-   git clone https://github.com/your-org/hcbp-demo.git
-   ```
+```bash
+git clone https://github.com/chnsz/hcbp-demo.git
+```
 
 ## 文档更新
 
