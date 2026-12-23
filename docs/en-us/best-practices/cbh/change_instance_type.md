@@ -23,7 +23,7 @@ huaweicloud_cbh_change_instance_type
 ### 1. Script Preparation
 
 Prepare the TF file (e.g., main.tf) in the specified workspace for writing the current best practice script, ensuring that it (or other TF files in the same directory) contains the provider version declaration and Huawei Cloud authentication information required for deploying resources.
-Refer to the "Preparation Before Deploying Huawei Cloud Resources" document for configuration introduction.
+Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introductions/prepare_before_deploy.md) document for configuration introduction.
 
 ### 2. Create Cloud Bastion Host Change Instance Type Resource
 
