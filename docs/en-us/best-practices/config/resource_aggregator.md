@@ -8,7 +8,7 @@ Resource aggregator is an important function of Config service, used to aggregat
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

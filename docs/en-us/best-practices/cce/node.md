@@ -43,7 +43,7 @@ huaweicloud_kps_keypair
     └── huaweicloud_cce_node
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

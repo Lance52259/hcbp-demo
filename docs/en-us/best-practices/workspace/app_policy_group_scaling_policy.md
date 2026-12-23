@@ -31,7 +31,7 @@ data.huaweicloud_workspace_service.test
         └── huaweicloud_workspace_app_server_group_scaling_policy.test
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

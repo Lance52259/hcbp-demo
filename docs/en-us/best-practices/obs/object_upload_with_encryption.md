@@ -8,7 +8,7 @@ OBS bucket objects are core resources of the OBS service, used to store various 
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

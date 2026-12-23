@@ -46,7 +46,7 @@ huaweicloud_cce_cluster
         └── huaweicloud_cce_node_pool
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

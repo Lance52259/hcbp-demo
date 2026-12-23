@@ -32,7 +32,7 @@ data.huaweicloud_cce_addon_template
     └── huaweicloud_cce_addon
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

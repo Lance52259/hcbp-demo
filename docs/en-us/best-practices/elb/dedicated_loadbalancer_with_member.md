@@ -57,7 +57,7 @@ huaweicloud_networking_secgroup
         └── huaweicloud_elb_member
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -33,7 +33,7 @@ huaweicloud_vpc_eip
     └── huaweicloud_cce_cluster
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

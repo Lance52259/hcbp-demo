@@ -57,7 +57,7 @@ huaweicloud_secmaster_playbook_rule
     └── huaweicloud_secmaster_playbook_action
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

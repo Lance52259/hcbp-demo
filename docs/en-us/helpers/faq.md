@@ -2,7 +2,7 @@
 
 ## How to Download and Deploy Local Huawei Cloud Provider
 
-When the local execution machine can normally access the registry.io network, we can download the Huawei Cloud provider to the working directory through the terraform init command. However, for users with network restrictions, using this command may take a long time or even fail. Deploying and loading the Huawei Cloud Provider locally can greatly speed up the initialization process.
+When the local execution machine can normally access the registry.terraform.io network, we can download the Huawei Cloud provider to the working directory through the terraform init command. However, for users with network restrictions, using this command may take a long time or even fail. Deploying and loading the Huawei Cloud Provider locally can greatly speed up the initialization process.
 
 You can quickly set up a usable Provider environment locally through the following steps:
 

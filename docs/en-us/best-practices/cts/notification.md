@@ -8,11 +8,7 @@ CTS notifications are particularly suitable for scenarios that require real-time
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
-
-### Data Sources
-
-This best practice does not use data sources.
+This best practice involves the following main resources:
 
 ### Resources
 

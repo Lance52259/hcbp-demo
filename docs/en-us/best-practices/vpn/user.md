@@ -6,7 +6,7 @@ Virtual Private Network (VPN) is a secure and reliable network connection servic
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

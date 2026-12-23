@@ -6,7 +6,7 @@ Resource Governance Center (RGC) is a resource governance service provided by Hu
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

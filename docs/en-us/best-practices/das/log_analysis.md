@@ -307,4 +307,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DAS Product Documentation](https://support.huaweicloud.com/das/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DAS Log Analysis Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/log-analysis)
+- [Best Practice Source Code Reference For DAS Log Analysis](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/log-analysis)

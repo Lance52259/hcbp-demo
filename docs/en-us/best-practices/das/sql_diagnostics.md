@@ -6,7 +6,7 @@ Data Admin Service (DAS) provides SQL diagnostics and intelligent O&M capabiliti
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 
@@ -153,4 +153,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DAS Product Documentation](https://support.huaweicloud.com/das/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DAS SQL Diagnostics Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/sql-diagnostics)
+- [Best Practice Source Code Reference For DAS SQL Diagnostics](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/sql-diagnostics)

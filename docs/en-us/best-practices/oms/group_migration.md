@@ -8,7 +8,7 @@ Task group migration is an important feature of the OMS service, used for batch 
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

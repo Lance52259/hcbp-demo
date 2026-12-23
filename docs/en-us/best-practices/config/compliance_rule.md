@@ -8,7 +8,7 @@ Compliance rules are a core function of Config service, used to define and execu
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

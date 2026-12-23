@@ -335,4 +335,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DBSS Product Documentation](https://support.huaweicloud.com/dbss/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DBSS Basic Instance Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dbss/basic-instance)
+- [Best Practice Source Code Reference For DBSS Basic Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dbss/basic-instance)

@@ -8,11 +8,7 @@ Hosted connect is a type of connection in Direct Connect service that allows cre
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
-
-### Data Sources
-
-None
+This best practice involves the following main resources:
 
 ### Resources
 

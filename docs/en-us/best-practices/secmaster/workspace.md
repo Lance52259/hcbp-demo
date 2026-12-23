@@ -6,7 +6,7 @@ Security Master (SecMaster) is a security situation awareness and security opera
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

@@ -6,7 +6,7 @@ Data Admin Service (DAS) is a Web service for logging in to and operating databa
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 
@@ -256,4 +256,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DAS Product Documentation](https://support.huaweicloud.com/das/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DAS Database Connection Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/database-connection)
+- [Best Practice Source Code Reference For DAS Database Connection](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/database-connection)

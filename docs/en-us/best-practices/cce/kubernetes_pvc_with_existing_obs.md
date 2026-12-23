@@ -62,7 +62,7 @@ kubernetes_secret
     └── kubernetes_persistent_volume_claim
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -47,7 +47,7 @@ huaweicloud_kps_keypair
         └── local_file
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -47,7 +47,7 @@ huaweicloud_identity_user.test
     └── huaweicloud_identity_group_membership.test
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

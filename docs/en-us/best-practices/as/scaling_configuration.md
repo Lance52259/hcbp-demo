@@ -37,7 +37,7 @@ huaweicloud_kps_keypair
     └── huaweicloud_as_configuration
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -47,7 +47,7 @@ huaweicloud_kps_keypair
         └── kubernetes_namespace
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

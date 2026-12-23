@@ -55,7 +55,7 @@ kubernetes_secret
         └── kubernetes_deployment
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

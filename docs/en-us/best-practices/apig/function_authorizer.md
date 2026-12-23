@@ -45,7 +45,7 @@ huaweicloud_apig_instance
                 └── huaweicloud_fgs_function
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

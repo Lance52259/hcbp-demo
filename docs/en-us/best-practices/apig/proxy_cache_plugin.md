@@ -1,4 +1,4 @@
-# Create Proxy Cache Plugin
+# Deploy Proxy Cache Plugin
 
 ## Application Scenario
 
@@ -37,7 +37,7 @@ huaweicloud_apig_instance
     └── huaweicloud_apig_plugin
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

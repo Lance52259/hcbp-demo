@@ -1,4 +1,4 @@
-# 使用现有OBS部署Kubernetes PVC
+# 部署使用现有OBS的Kubernetes PVC
 
 ## 应用场景
 

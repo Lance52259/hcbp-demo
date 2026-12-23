@@ -1,4 +1,4 @@
-# 使用新OBS部署Kubernetes PVC
+# 部署使用新OBS的Kubernetes PVC
 
 ## 应用场景
 

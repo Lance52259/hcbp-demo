@@ -41,7 +41,7 @@ huaweicloud_networking_secgroup
         └── huaweicloud_compute_interface_attach
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -557,4 +557,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DDM Product Documentation](https://support.huaweicloud.com/ddm/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DDM Schema Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ddm/ddm-schema)
+- [Best Practice Source Code Reference For DDM Schema](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ddm/ddm-schema)

@@ -6,7 +6,7 @@ Server Migration Service (SMS) is a server migration service provided by Huawei 
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

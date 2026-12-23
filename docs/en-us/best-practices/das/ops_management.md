@@ -6,7 +6,7 @@ Data Admin Service (DAS) provides intelligent O&M capabilities for DBAs, support
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 
@@ -249,4 +249,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DAS Product Documentation](https://support.huaweicloud.com/das/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DAS Ops Management Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/ops-management)
+- [Best Practice Source Code Reference For DAS Ops Management](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/das/ops-management)

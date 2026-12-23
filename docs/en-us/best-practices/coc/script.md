@@ -8,11 +8,7 @@ Script management is one of the core functions of COC service, supporting the cr
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
-
-### Data Sources
-
-None
+This best practice involves the following main resources:
 
 ### Resources
 
