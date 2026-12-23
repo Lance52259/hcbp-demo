@@ -369,35 +369,20 @@ Each best practice document typically includes the following sections:
 
 You can browse the documentation in the following ways:
 
-1. **GitBook Method**
-
-   ```bash
-   # Install GitBook CLI
-   npm install -g gitbook-cli
-   
-   # Start service in docs directory
-   cd docs
-   gitbook serve
-   ```
-
-2. **GitHub Method**
+1. **GitHub Method**
    - Browse Markdown files directly on GitHub
    - Use GitHub's file navigation features
 
+2. **Local Directory Method**
+   - Open `docs/en-us/SUMMARY.md` and follow the table of contents
+
 ### Offline Reading
 
-1. **Download PDF Version**
+After cloning the repository, you can read the Markdown documents offline:
 
-   ```bash
-   # Generate PDF in docs directory
-   gitbook pdf ./ ./Huawei-Cloud-Best-Practices-Handbook.pdf
-   ```
-
-2. **Clone Repository Locally**
-
-   ```bash
-   git clone https://github.com/your-org/hcbp-demo.git
-   ```
+```bash
+git clone https://github.com/chnsz/hcbp-demo.git
+```
 
 ## Documentation Updates
 
