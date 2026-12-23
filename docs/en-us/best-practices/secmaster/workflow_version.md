@@ -32,7 +32,7 @@ data.huaweicloud_secmaster_workspaces
 ### 1. Script Preparation
 
 Prepare the TF file (such as main.tf) for writing the current best practice script in the specified workspace, ensuring that it (or other TF files in the same directory) contains the provider version declaration and Huawei Cloud authentication information required for deploying resources.
-For configuration details, refer to the introduction in [Preparation Before Deploying Huawei Cloud Resources](../../../introductions/prepare_before_deploy.md).
+For configuration details, refer to the introduction in [Preparation Before Deploying Huawei Cloud Resources](../../introductions/prepare_before_deploy.md).
 
 ### 2. Query Workspace (Optional)
 

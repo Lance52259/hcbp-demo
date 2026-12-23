@@ -56,7 +56,7 @@ huaweicloud_cbr_vault (accepter)
 ### 1. Script Preparation
 
 Prepare the TF file (e.g., main.tf) in the specified workspace for writing the current best practice script, ensuring that it (or other TF files in the same directory) contains the provider version declaration and Huawei Cloud authentication information required for deploying resources.
-Refer to the "Preparation Before Deploying Huawei Cloud Resources" document for configuration introduction.
+Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introductions/prepare_before_deploy.md) document for configuration introduction.
 
 > Note: This best practice requires configuring two providers, corresponding to the sharer account and accepter account respectively. In the provider configuration, you need to specify the access_key and secret_key of the two accounts separately.
 
