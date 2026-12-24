@@ -1,4 +1,4 @@
-# Create Kafka Forward Plugin
+# Deploy Kafka Forward Plugin
 
 ## Application Scenario
 

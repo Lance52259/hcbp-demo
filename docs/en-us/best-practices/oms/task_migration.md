@@ -8,7 +8,7 @@ Task migration is the core functionality of the OMS service, used to execute sin
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

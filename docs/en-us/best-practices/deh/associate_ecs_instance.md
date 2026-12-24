@@ -6,7 +6,7 @@ Dedicated Host (DEH) is a physical server resource provided by Huawei Cloud, use
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources:
+This best practice involves the following main resources and data sources:
 
 ### Data Sources
 

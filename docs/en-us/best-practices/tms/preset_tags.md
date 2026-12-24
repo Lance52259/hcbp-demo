@@ -6,7 +6,7 @@ Tag Management Service (TMS) is a tag management service provided by Huawei Clou
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

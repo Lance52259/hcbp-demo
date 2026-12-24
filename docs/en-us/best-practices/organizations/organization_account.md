@@ -6,7 +6,7 @@ Huawei Cloud Organizations service is a multi-account management service provide
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

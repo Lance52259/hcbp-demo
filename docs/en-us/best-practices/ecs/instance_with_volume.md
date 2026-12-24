@@ -41,7 +41,7 @@ huaweicloud_networking_secgroup
         └── huaweicloud_evs_volume
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

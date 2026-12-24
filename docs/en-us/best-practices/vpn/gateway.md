@@ -35,7 +35,7 @@ huaweicloud_vpc_eip
     └── huaweicloud_vpn_gateway
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

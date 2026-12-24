@@ -8,7 +8,7 @@ This best practice is suitable for scenarios where you need to submit a fine-tun
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

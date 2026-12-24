@@ -6,7 +6,7 @@ Huawei Cloud Web Application Firewall (WAF) Cloud Mode is a Web security protect
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

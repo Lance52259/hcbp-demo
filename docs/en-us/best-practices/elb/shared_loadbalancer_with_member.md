@@ -69,7 +69,7 @@ huaweicloud_networking_secgroup_rule
     └── huaweicloud_lb_monitor
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

@@ -6,7 +6,7 @@ Simple Message Notification (SMN) is a reliable and scalable message notificatio
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

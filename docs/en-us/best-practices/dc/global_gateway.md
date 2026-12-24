@@ -8,11 +8,7 @@ Global gateway is an advanced component in Direct Connect service, used to estab
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
-
-### Data Sources
-
-None
+This best practice involves the following main resources:
 
 ### Resources
 

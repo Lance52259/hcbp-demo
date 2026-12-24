@@ -53,7 +53,7 @@ huaweicloud_smn_topic
     └── huaweicloud_ces_alarmrule
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 
@@ -663,4 +663,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Auto Scaling Product Documentation](https://support.huaweicloud.com/as/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [AS Alarm Policy Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/as/alarm-policy)
+- [Best Practice Source Code Reference For AS Alarm Policy](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/as/alarm-policy)

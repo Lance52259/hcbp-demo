@@ -494,4 +494,4 @@ After completing the above script configuration, perform the following steps to 
 
 - [Huawei Cloud DBSS Product Documentation](https://support.huaweicloud.com/dbss/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DBSS Audit RDS Database Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dbss/audit-rds-database)
+- [Best Practice Source Code Reference For DBSS Audit RDS Database](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dbss/audit-rds-database)

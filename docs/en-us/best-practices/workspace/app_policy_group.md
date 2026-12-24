@@ -29,7 +29,7 @@ data.huaweicloud_workspace_service.test
             └── huaweicloud_workspace_app_policy_group.test
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

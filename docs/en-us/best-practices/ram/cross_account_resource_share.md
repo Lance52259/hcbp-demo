@@ -6,7 +6,7 @@ Resource Access Manager (RAM) is a resource sharing service provided by Huawei C
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

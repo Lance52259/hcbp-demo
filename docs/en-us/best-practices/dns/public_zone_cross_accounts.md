@@ -38,7 +38,7 @@ huaweicloud_dns_zone_authorization_verify.test
     └── huaweicloud_dns_zone.test
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 

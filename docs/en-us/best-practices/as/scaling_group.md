@@ -44,7 +44,7 @@ huaweicloud_vpc
         └── huaweicloud_as_group
 ```
 
-## Implementation Steps
+## Operation Steps
 
 ### 1. Script Preparation
 
@@ -553,4 +553,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Auto Scaling Product Documentation](https://support.huaweicloud.com/as/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [AS Scaling Group Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/as/scaling-group)
+- [Best Practice Source Code Reference For AS Scaling Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/as/scaling-group)

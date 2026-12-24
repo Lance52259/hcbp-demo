@@ -309,4 +309,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud DataArts Studio Product Documentation](https://support.huaweicloud.com/intl/en-us/dataartsstudio/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [DataArts Security Data Recognition Rule Group Best Practice Source Code Reference](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dataarts/security-data-recognition-rule-group)
+- [Best Practice Source Code Reference For DataArts Security Data Recognition Rule Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dataarts/security-data-recognition-rule-group)

@@ -6,7 +6,7 @@ Cloud Eye Service (CES) resource group is a resource grouping management functio
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources:
+This best practice involves the following main resources and data sources:
 
 ### Data Sources
 

@@ -6,7 +6,7 @@ Software Repository for Container (SWR) is a container image hosting service pro
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

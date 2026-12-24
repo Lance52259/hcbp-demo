@@ -8,7 +8,7 @@ This best practice is particularly suitable for scenarios that require long-term
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 

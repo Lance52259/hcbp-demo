@@ -8,7 +8,7 @@ This best practice is particularly suitable for scenarios that require centraliz
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main resources:
 
 ### Resources
 
@@ -166,4 +166,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Log Tank Service Product Documentation](https://support.huaweicloud.com/lts/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference LTS Log Stream](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/lts/log-stream)
+- [Best Practice Source Code Reference For LTS Log Stream](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/lts/log-stream)
