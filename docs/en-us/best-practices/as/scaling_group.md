@@ -483,7 +483,7 @@ resource "huaweicloud_as_group" "test" {
 
 > Note: `min_instance_number`, `desire_instance_number` and `max_instance_number` must satisfy the relationship: `min_instance_number <= desire_instance_number <= max_instance_number`.
 
-### 11. Preset Input Parameters Required for Resource Deployment
+### 11. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

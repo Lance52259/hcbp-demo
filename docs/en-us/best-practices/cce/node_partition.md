@@ -588,7 +588,7 @@ resource "huaweicloud_cce_node_pool" "test" {
 
 > Note: Node pools must specify the partition to which they belong, configured through the `partition` parameter. All nodes in the node pool will be deployed to the specified partition.
 
-### 11. Preset Input Parameters Required for Resource Deployment
+### 11. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

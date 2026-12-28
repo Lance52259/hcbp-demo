@@ -483,7 +483,7 @@ resource "huaweicloud_as_group" "test" {
 
 > 注意：`min_instance_number`、`desire_instance_number` 和 `max_instance_number` 必须满足关系：`min_instance_number <= desire_instance_number <= max_instance_number`。
 
-### 11. 预设资源部署所需的入参
+### 11. 预设资源部署所需的入参（可选）
 
 本实践中，部分资源、数据源使用了输入变量对配置内容进行赋值，这些输入参数在后续部署时需要手工输入。
 同时，Terraform提供了通过`tfvars`文件预设这些配置的方法，可以避免每次执行时重复输入。

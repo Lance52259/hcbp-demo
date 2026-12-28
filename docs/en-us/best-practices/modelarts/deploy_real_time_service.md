@@ -409,7 +409,7 @@ resource "huaweicloud_modelartsv2_service" "test" {
 
 > service_group_pool_id must specify an existing dedicated resource pool ID. Before deployment, ensure parameters such as SWR image path (swr_path) and unit flavor (flavor) match the actual environment.
 
-### 4. Preset Input Parameters for Resource Deployment (Optional)
+### 4. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Meanwhile, Terraform provides a method to preset these configurations through the `terraform.tfvars` file to avoid repeated input during each execution.

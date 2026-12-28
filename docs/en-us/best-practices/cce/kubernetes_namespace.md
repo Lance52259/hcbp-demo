@@ -508,7 +508,7 @@ resource "kubernetes_namespace" "test" {
 
 > Note: Kubernetes namespace is a logical grouping mechanism in Kubernetes, used to organize resources in a cluster into different namespaces. The creation of a namespace depends on the Kubernetes provider being able to successfully connect to the CCE cluster, so it is necessary to ensure that the cluster and nodes have been created.
 
-### 12. Preset Input Parameters Required for Resource Deployment
+### 12. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

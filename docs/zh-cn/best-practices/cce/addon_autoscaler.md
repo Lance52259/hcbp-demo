@@ -224,7 +224,7 @@ resource "huaweicloud_cce_addon" "test" {
 
 > 注意：插件的values配置包含三个部分：basic_json（基础配置）、custom_json（自定义配置）和flavor_json（规格配置）。本示例从插件模板中获取基础配置和规格配置，并合并自定义配置（添加了cluster_id和tenant_id）。
 
-### 7. 预设资源部署所需的入参
+### 7. 预设资源部署所需的入参（可选）
 
 本实践中，部分资源、数据源使用了输入变量对配置内容进行赋值，这些输入参数在后续部署时需要手工输入。
 同时，Terraform提供了通过`tfvars`文件预设这些配置的方法，可以避免每次执行时重复输入。

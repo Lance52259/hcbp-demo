@@ -595,7 +595,7 @@ resource "huaweicloud_as_policy" "scaling_down" {
   - **operation**：操作类型，设置为"REMOVE"表示移除实例
   - **instance_number**：实例数量，通过引用输入变量 `scaling_down_instance_number` 进行赋值，表示每次缩容时移除的实例数量
 
-### 14. 预设资源部署所需的入参
+### 14. 预设资源部署所需的入参（可选）
 
 本实践中，部分资源、数据源使用了输入变量对配置内容进行赋值，这些输入参数在后续部署时需要手工输入。
 同时，Terraform提供了通过`tfvars`文件预设这些配置的方法，可以避免每次执行时重复输入。

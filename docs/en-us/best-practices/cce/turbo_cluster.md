@@ -353,7 +353,7 @@ resource "huaweicloud_cce_cluster" "test" {
 
 > Note: Turbo clusters must use ENI network mode (`container_network_type` set to "eni"), which is the main difference between Turbo clusters and Standard clusters. ENI network mode provides higher network performance and lower latency, suitable for production environments with high network performance requirements. The `eni_subnet_id` parameter is a unique configuration for Turbo clusters and must specify an independent ENI subnet.
 
-### 8. Preset Input Parameters Required for Resource Deployment
+### 8. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

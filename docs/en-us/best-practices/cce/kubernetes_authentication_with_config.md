@@ -503,7 +503,7 @@ resource "local_file" "test" {
 
 > Note: The local_file resource saves the KubeConfig configuration of the CCE cluster to a local file, and the Kubernetes provider can connect to the CCE cluster by reading this file. The provisioner is used to clean up the configuration file when the resource is destroyed to avoid leaving sensitive information.
 
-### 12. Preset Input Parameters Required for Resource Deployment
+### 12. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

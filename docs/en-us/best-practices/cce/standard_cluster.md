@@ -299,7 +299,7 @@ resource "huaweicloud_cce_cluster" "test" {
 
 > Note: The `cluster_version` parameter is optional. If set to null, the system will automatically use the latest available version. Setting `cluster_type` to "VirtualMachine" means using virtual machine nodes, or it can be set to "BareMetal" to use bare metal nodes.
 
-### 7. Preset Input Parameters Required for Resource Deployment
+### 7. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

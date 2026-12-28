@@ -191,7 +191,7 @@ resource "huaweicloud_dataarts_studio_workspace_user" "test" {
 - **roles.id**: Workspace user role ID, assigned by referencing the input variable role_ids
 - **lifecycle.precondition**: Precondition, all role IDs in role_ids must exist in the return result of the workspace user role query data source
 
-### 6. Preset Input Parameters for Resource Deployment (Optional)
+### 6. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.

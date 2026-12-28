@@ -705,7 +705,7 @@ resource "huaweicloud_modelarts_notebook_mount_storage" "test" {
 - **storage_path**: OBS path of Parallel File System (PFS) or its folders, assigned by referencing the input variable notebook_mount_storage_path
 - **local_mount_directory**: Local mount directory, assigned by referencing the input variable notebook_mount_storage_local_directory
 
-### 19. Preset Input Parameters for Resource Deployment (Optional)
+### 19. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.

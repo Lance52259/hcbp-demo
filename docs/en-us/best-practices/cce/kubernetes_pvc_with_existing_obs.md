@@ -347,13 +347,6 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-variable "eip_address" {
-  description = "The EIP address of the CCE cluster"
-  type        = string
-  default     = ""
-  nullable    = false
-}
-
 # Create CCE cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for deploying and managing containerized applications
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
@@ -671,12 +664,6 @@ variable "pv_storage_class_name" {
 variable "region_name" {
   description = "The region where the resources are located"
   type        = string
-}
-
-variable "enterprise_project_id" {
-  description = "The enterprise project ID"
-  type        = string
-  default     = "0"
 }
 
 # Create Kubernetes Persistent Volume resource for defining OBS storage volume

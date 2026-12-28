@@ -698,7 +698,7 @@ resource "huaweicloud_modelarts_resource_pool" "test" {
 - **resources.creating_step.step**: Creation step number, assigned from the creating_step.step in the corresponding item in resource_pool_resources
 - **resources.creating_step.type**: Creation step type, assigned from the creating_step.type in the corresponding item in resource_pool_resources
 
-### 13. Preset Input Parameters for Resource Deployment (Optional)
+### 13. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Meanwhile, Terraform provides a method to preset these configurations through the `terraform.tfvars` file to avoid repeated input during each execution.

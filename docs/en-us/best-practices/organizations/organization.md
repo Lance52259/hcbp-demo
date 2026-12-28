@@ -55,7 +55,7 @@ resource "huaweicloud_organizations_organization" "test" {
 - **enabled_policy_types**: List of policy types to enable at the organization root, assigned by referencing the input variable enabled_policy_types, for example, set to ["service_control_policy"] to enable service control policies
 - **root_tags**: Tags attached to the organization root, assigned by referencing the input variable root_tags, used for classifying and managing the root organization
 
-### 3. Preset Input Parameters for Resource Deployment (Optional)
+### 3. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.

@@ -62,7 +62,7 @@ variable "image_name_regex" {
   default     = ""
 }
 
-# 查询指定region下当前用户拥有的所有私有镜像
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下当前用户拥有的所有私有镜像
 data "huaweicloud_images_images" "test" {
   visibility = "private"
   image_type = var.image_type != "" ? var.image_type : null

@@ -595,7 +595,7 @@ resource "huaweicloud_as_policy" "scaling_down" {
   - **operation**: Operation type, set to "REMOVE" for removing instances
   - **instance_number**: Instance count, assigned by referencing input variable `scaling_down_instance_number`, indicates the number of instances to remove each time when scaling down
 
-### 14. Preset Input Parameters Required for Resource Deployment
+### 14. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.
