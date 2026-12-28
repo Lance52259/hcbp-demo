@@ -68,7 +68,7 @@ huaweicloud_networking_secgroup
 在TF文件（如main.tf）中添加以下脚本以查询可用区：
 
 ```hcl
-# 查询可用区数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区数据源
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -77,7 +77,7 @@ data "huaweicloud_availability_zones" "test" {}
 在TF文件（如main.tf）中添加以下脚本以查询ECS规格：
 
 ```hcl
-# 查询ECS规格数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的ECS规格数据源
 data "huaweicloud_compute_flavors" "test" {
   availability_zone = try(data.huaweicloud_availability_zones.test.names[0], null)
   performance_type  = var.instance_flavor_performance_type
@@ -97,7 +97,7 @@ data "huaweicloud_compute_flavors" "test" {
 在TF文件（如main.tf）中添加以下脚本以查询镜像：
 
 ```hcl
-# 查询镜像数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的镜像数据源
 data "huaweicloud_images_image" "test" {
   name        = var.instance_image_name
   most_recent = var.instance_image_most_recent
@@ -113,13 +113,13 @@ data "huaweicloud_images_image" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建VPC和子网：
 
 ```hcl
-# 创建VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC资源
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网资源
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -140,7 +140,7 @@ resource "huaweicloud_vpc_subnet" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建安全组：
 
 ```hcl
-# 创建安全组资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组资源
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -154,7 +154,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建ECS实例：
 
 ```hcl
-# 创建ECS实例资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ECS实例资源
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   image_id           = data.huaweicloud_images_image.test.id
@@ -181,7 +181,7 @@ resource "huaweicloud_compute_instance" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建终端节点服务：
 
 ```hcl
-# 创建终端节点服务资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建终端节点服务资源
 resource "huaweicloud_vpcep_service" "test" {
   name        = var.endpoint_service_name
   server_type = var.endpoint_service_type
@@ -213,7 +213,7 @@ resource "huaweicloud_vpcep_service" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建终端节点：
 
 ```hcl
-# 创建终端节点资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建终端节点资源
 resource "huaweicloud_vpcep_endpoint" "test" {
   service_id = huaweicloud_vpcep_service.test.id
   vpc_id     = huaweicloud_vpc.test.id
@@ -231,7 +231,7 @@ resource "huaweicloud_vpcep_endpoint" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建终端节点审批：
 
 ```hcl
-# 创建终端节点审批资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建终端节点审批资源
 resource "huaweicloud_vpcep_approval" "test" {
   service_id = huaweicloud_vpcep_service.test.id
   endpoints  = [huaweicloud_vpcep_endpoint.test.id]

@@ -37,7 +37,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建安全组资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组资源
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -65,7 +65,7 @@ variable "security_group_rule_configurations" {
   nullable = false
 }
 
-# 创建安全组规则资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组规则资源
 resource "huaweicloud_networking_secgroup_rule" "test" {
   count = length(var.security_group_rule_configurations)
 

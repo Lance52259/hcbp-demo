@@ -63,7 +63,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to query availability zones:
 
 ```hcl
-# Query availability zones data source
+# Query availability zones data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -72,7 +72,7 @@ data "huaweicloud_availability_zones" "test" {}
 Add the following script to the TF file (such as main.tf) to query ECS flavors:
 
 ```hcl
-# Query ECS flavors data source
+# Query ECS flavors data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_compute_flavors" "test" {
   availability_zone = try(data.huaweicloud_availability_zones.test.names[0], null)
   performance_type  = var.instance_flavor_performance_type
@@ -92,7 +92,7 @@ data "huaweicloud_compute_flavors" "test" {
 Add the following script to the TF file (such as main.tf) to query image:
 
 ```hcl
-# Query image data source
+# Query image data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_images_image" "test" {
   name        = var.instance_image_name
   most_recent = var.instance_image_most_recent
@@ -108,13 +108,13 @@ data "huaweicloud_images_image" "test" {
 Add the following script to the TF file (such as main.tf) to create VPC and subnet:
 
 ```hcl
-# Create VPC resource
+# Create VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create VPC subnet resource
+# Create VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -135,7 +135,7 @@ resource "huaweicloud_vpc_subnet" "test" {
 Add the following script to the TF file (such as main.tf) to create security group:
 
 ```hcl
-# Create security group resource
+# Create security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -149,7 +149,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 Add the following script to the TF file (such as main.tf) to create ECS instance:
 
 ```hcl
-# Create ECS instance resource
+# Create ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   image_id           = data.huaweicloud_images_image.test.id
@@ -176,7 +176,7 @@ resource "huaweicloud_compute_instance" "test" {
 Add the following script to the TF file (such as main.tf) to create endpoint service:
 
 ```hcl
-# Create endpoint service resource
+# Create endpoint service resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpcep_service" "test" {
   name        = var.endpoint_service_name
   server_type = var.endpoint_service_type
@@ -208,7 +208,7 @@ resource "huaweicloud_vpcep_service" "test" {
 Add the following script to the TF file (such as main.tf) to create endpoint:
 
 ```hcl
-# Create endpoint resource
+# Create endpoint resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpcep_endpoint" "test" {
   service_id = huaweicloud_vpcep_service.test.id
   vpc_id     = huaweicloud_vpc.test.id

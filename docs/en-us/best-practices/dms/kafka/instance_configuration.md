@@ -47,12 +47,12 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../../intr
 Add the following script to the TF file (e.g., main.tf) to query availability zone and Kafka flavor information:
 
 ```hcl
-# Query availability zone information
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
 
-# Query Kafka flavor information
+# Query Kafka flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -105,13 +105,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create VPC
+# Create VPC under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create subnet
+# Create subnet under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -119,7 +119,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# Create security group
+# Create security group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true

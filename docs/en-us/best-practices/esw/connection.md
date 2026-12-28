@@ -47,7 +47,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to query ESW flavor information:
 
 ```hcl
-# Query ESW flavor information
+# Query ESW flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_esw_flavors" "test" {}
 ```
 
@@ -70,7 +70,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC
+# Create VPC under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -103,7 +103,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnets (create 2 subnets)
+# Create VPC subnets (create 2 subnets) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   count = 2
 
@@ -150,7 +150,7 @@ variable "esw_instance_tunnel_ip" {
   default     = "192.168.0.192"
 }
 
-# Create ESW instance
+# Create ESW instance under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_esw_instance" "test" {
   name        = var.esw_instance_name
   flavor_ref  = try(data.huaweicloud_esw_flavors.test.flavors[0].name, "")
@@ -209,7 +209,7 @@ variable "esw_connection_segmentation_id" {
   default     = 10000
 }
 
-# Create ESW connection
+# Create ESW connection under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_esw_connection" "test" {
   instance_id  = huaweicloud_esw_instance.test.id
   name         = var.esw_connection_name

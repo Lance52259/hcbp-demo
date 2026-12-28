@@ -167,7 +167,7 @@ resource "huaweicloud_er_instance" "test" {
 在TF文件（如main.tf）中添加以下脚本以告知Terraform进行一次数据源查询，其查询结果用于创建RAM资源共享：
 
 ```hcl
-# 获取ER实例的RAM资源权限信息，用于创建资源共享
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下ER实例的RAM资源权限信息，用于创建资源共享
 data "huaweicloud_ram_resource_permissions" "test" {
   provider = huaweicloud.owner
 
@@ -227,7 +227,7 @@ resource "huaweicloud_ram_resource_share" "test" {
 在TF文件（如main.tf）中添加以下脚本以告知Terraform进行一次数据源查询，其查询结果用于接受资源共享：
 
 ```hcl
-# 获取待接受的RAM资源共享邀请信息，用于接受资源共享
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下待接受的RAM资源共享邀请信息，用于接受资源共享
 data "huaweicloud_ram_resource_share_invitations" "test" {
   provider = huaweicloud.principal
 

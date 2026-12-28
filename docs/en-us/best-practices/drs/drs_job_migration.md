@@ -161,10 +161,10 @@ resource "huaweicloud_networking_secgroup_rule" "test" {
 Add the following script in the TF file (such as main.tf) to query the availability zone list and RDS flavor list:
 
 ```hcl
-# Query the availability zone list in the current region
+# Query the availability zone list in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {}
 
-# Query the RDS flavor list
+# Query the RDS flavor list under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 variable "rds_db_type" {
   description = "The database type for querying RDS flavors"
   type        = string

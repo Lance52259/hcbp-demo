@@ -32,7 +32,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to create VPN user:
 
 ```hcl
-# Create VPN user resource
+# Create VPN user resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpn_user" "test" {
   vpn_server_id = var.vpn_user_server_id
   name          = var.vpn_user_name

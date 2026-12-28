@@ -55,12 +55,12 @@ huaweicloud_dms_kafka_instance
 在TF文件（如main.tf）中添加以下脚本以查询可用区和Kafka规格信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = anytrue([for v in var.instance_configurations : length(v.availability_zones) == 0]) ? 1 : 0
 }
 
-# 查询Kafka规格信息（仅查询未指定flavor_id的实例配置）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的Kafka规格信息（仅查询未指定flavor_id的实例配置）
 locals {
   instance_configurations_without_flavor_id = [for v in var.instance_configurations : v if v.flavor_id == ""]
 }
@@ -117,13 +117,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -131,7 +131,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -174,7 +174,7 @@ variable "instance_configurations" {
   }
 }
 
-# 创建多个Kafka实例（至少需要2个实例用于数据复制）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建多个Kafka实例（至少需要2个实例用于数据复制）
 resource "huaweicloud_dms_kafka_instance" "test" {
   count = length(var.instance_configurations)
 
@@ -293,7 +293,7 @@ variable "topic_configs" {
   nullable = false
 }
 
-# 创建Kafka主题（仅在未指定task_topics时创建）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Kafka主题（仅在未指定task_topics时创建）
 resource "huaweicloud_dms_kafka_topic" "test" {
   count = length(var.task_topics) == 0 ? 1 : 0
 
@@ -352,7 +352,7 @@ variable "smart_connect_node_count" {
   default     = 2
 }
 
-# 创建Smart Connect
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Smart Connect
 resource "huaweicloud_dms_kafka_smart_connect" "test" {
   instance_id       = huaweicloud_dms_kafka_instance.test[0].id
   storage_spec_code = var.smart_connect_storage_spec_code
@@ -437,7 +437,7 @@ variable "task_topics_mapping" {
   default     = []
 }
 
-# 创建Smart Connect任务
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Smart Connect任务
 resource "huaweicloud_dms_kafkav2_smart_connect_task" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test[0].id
   task_name   = var.task_name

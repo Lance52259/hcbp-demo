@@ -41,7 +41,7 @@ variable "resource_share_ids" {
   default     = []
 }
 
-# 查询指定资源分享ID列表的待处理邀请
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下指定资源分享ID列表的待处理邀请
 data "huaweicloud_ram_resource_share_invitations" "test" {
   resource_share_ids = var.resource_share_ids
   status             = "pending"
@@ -68,7 +68,7 @@ variable "action" {
   }
 }
 
-# 批量处理邀请：接受或拒绝
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下批量处理邀请：接受或拒绝
 resource "huaweicloud_ram_resource_share_accepter" "test" {
   count = length(data.huaweicloud_ram_resource_share_invitations.test.resource_share_invitations)
 

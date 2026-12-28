@@ -52,7 +52,7 @@ huaweicloud_esw_instance
 在TF文件（如main.tf）中添加以下脚本以查询ESW规格信息：
 
 ```hcl
-# 查询ESW规格信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的ESW规格信息
 data "huaweicloud_esw_flavors" "test" {}
 ```
 
@@ -75,7 +75,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -108,7 +108,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# 创建VPC子网（创建2个子网）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网（创建2个子网）
 resource "huaweicloud_vpc_subnet" "test" {
   count = 2
 
@@ -155,7 +155,7 @@ variable "esw_instance_tunnel_ip" {
   default     = "192.168.0.192"
 }
 
-# 创建ESW实例
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ESW实例
 resource "huaweicloud_esw_instance" "test" {
   name        = var.esw_instance_name
   flavor_ref  = try(data.huaweicloud_esw_flavors.test.flavors[0].name, "")
@@ -214,7 +214,7 @@ variable "esw_connection_segmentation_id" {
   default     = 10000
 }
 
-# 创建ESW连接
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ESW连接
 resource "huaweicloud_esw_connection" "test" {
   instance_id  = huaweicloud_esw_instance.test.id
   name         = var.esw_connection_name
@@ -245,7 +245,7 @@ resource "huaweicloud_esw_connection" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建VPC子网私有IP：
 
 ```hcl
-# 创建VPC子网私有IP
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网私有IP
 resource "huaweicloud_vpc_subnet_private_ip" "test" {
   subnet_id    = huaweicloud_vpc_subnet.test[1].id
   device_owner = "neutron:VIP_PORT"
@@ -261,7 +261,7 @@ resource "huaweicloud_vpc_subnet_private_ip" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建ESW连接与虚拟端口绑定：
 
 ```hcl
-# 创建ESW连接虚拟端口绑定
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ESW连接虚拟端口绑定
 resource "huaweicloud_esw_connection_vport_bind" "test" {
   connection_id = huaweicloud_esw_connection.test.id
   port_id       = huaweicloud_vpc_subnet_private_ip.test.id

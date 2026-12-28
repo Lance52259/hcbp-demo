@@ -73,7 +73,7 @@ huaweicloud_compute_instance
 在TF文件中添加以下脚本以告知Terraform创建VIP资源：
 
 ```hcl
-# 创建VIP资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VIP资源
 resource "huaweicloud_networking_vip" "test" {
   network_id = huaweicloud_vpc_subnet.test.id
 }
@@ -87,7 +87,7 @@ resource "huaweicloud_networking_vip" "test" {
 在TF文件中添加以下脚本以告知Terraform创建VIP关联资源：
 
 ```hcl
-# 创建VIP关联资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VIP关联资源
 resource "huaweicloud_networking_vip_associate" "test" {
   vip_id   = huaweicloud_networking_vip.test.id
   port_ids = try([

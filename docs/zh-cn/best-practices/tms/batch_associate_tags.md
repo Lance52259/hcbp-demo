@@ -42,7 +42,7 @@ variable "region_name" {
   type        = string
 }
 
-# 查询项目列表数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的项目列表数据源
 data "huaweicloud_identity_projects" "test" {
   name = var.region_name
 }

@@ -42,7 +42,7 @@ variable "region_name" {
   type        = string
 }
 
-# Query projects list data source
+# Query projects list data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_identity_projects" "test" {
   name = var.region_name
 }

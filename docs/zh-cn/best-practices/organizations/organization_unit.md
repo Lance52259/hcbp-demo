@@ -37,6 +37,7 @@ data.huaweicloud_organizations_organization
 在TF文件（如main.tf）中添加以下脚本以查询组织信息：
 
 ```hcl
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的组织信息
 data "huaweicloud_organizations_organization" "test" {}
 ```
 
@@ -48,6 +49,7 @@ data "huaweicloud_organizations_organization" "test" {}
 在TF文件（如main.tf）中添加以下脚本以创建组织单元：
 
 ```hcl
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建组织单元资源
 resource "huaweicloud_organizations_organizational_unit" "test" {
   name      = var.organizational_unit_name
   parent_id = data.huaweicloud_organizations_organization.test.root_id

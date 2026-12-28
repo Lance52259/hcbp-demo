@@ -37,7 +37,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource
+# Create security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -65,7 +65,7 @@ variable "security_group_rule_configurations" {
   nullable = false
 }
 
-# Create security group rule resources
+# Create security group rule resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   count = length(var.security_group_rule_configurations)
 

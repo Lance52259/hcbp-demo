@@ -84,17 +84,17 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to query availability zone, ELB flavor, ECS flavor, and image information:
 
 ```hcl
-# Query availability zone information
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
 
-# Query ELB flavor information
+# Query ELB flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_elb_flavors" "test" {
   type = "L7"
 }
 
-# Query ECS flavor information (only query when flavor_id is not specified)
+# Query ECS flavor information (only query when flavor_id is not specified) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -104,7 +104,7 @@ data "huaweicloud_compute_flavors" "test" {
   availability_zone = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
 }
 
-# Query image information (only query when image_id is not specified)
+# Query image information (only query when image_id is not specified) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -162,13 +162,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create VPC
+# Create VPC under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create subnet
+# Create subnet under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -176,7 +176,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip != "" ? var.subnet_gateway_ip : cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1)
 }
 
-# Create security group
+# Create security group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -222,7 +222,7 @@ variable "loadbalancer_force_delete" {
   default     = true
 }
 
-# Create dedicated load balancer
+# Create dedicated load balancer under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_loadbalancer" "test" {
   name                  = var.loadbalancer_name
   vpc_id                = huaweicloud_vpc.test.id
@@ -284,7 +284,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create EIP
+# Create EIP under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   publicip {
     type = var.eip_type
@@ -298,7 +298,7 @@ resource "huaweicloud_vpc_eip" "test" {
   }
 }
 
-# Bind EIP to load balancer
+# Bind EIP to load balancer under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eipv3_associate" "test" {
   publicip_id             = huaweicloud_vpc_eip.test.id
   associate_instance_type = "ELB"
@@ -367,7 +367,7 @@ variable "listener_tags" {
   default     = {}
 }
 
-# Create listener
+# Create listener under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_listener" "test" {
   loadbalancer_id  = huaweicloud_elb_loadbalancer.test.id
   name             = var.listener_name
@@ -440,7 +440,7 @@ variable "pool_persistences" {
   nullable = false
 }
 
-# Create backend server group
+# Create backend server group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_pool" "test" {
   listener_id     = huaweicloud_elb_listener.test.id
   name            = var.pool_name
@@ -509,7 +509,7 @@ variable "configuration_disks" {
   nullable = false
 }
 
-# Create Auto Scaling configuration
+# Create Auto Scaling configuration under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_as_configuration" "test" {
   scaling_configuration_name = var.configuration_name
 
@@ -586,7 +586,7 @@ variable "group_force_delete" {
   default     = true
 }
 
-# Create Auto Scaling group
+# Create Auto Scaling group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_as_group" "test" {
   scaling_group_name       = var.group_name
   scaling_configuration_id = huaweicloud_as_configuration.test.id
@@ -660,7 +660,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Create ECS instance
+# Create ECS instance under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name              = var.instance_name
   image_id          = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -681,7 +681,7 @@ resource "huaweicloud_compute_instance" "test" {
   }
 }
 
-# Attach ECS instance to Auto Scaling group
+# Attach ECS instance to Auto Scaling group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_as_instance_attach" "test" {
   scaling_group_id = huaweicloud_as_group.test.id
   instance_id      = huaweicloud_compute_instance.test.id
@@ -725,7 +725,7 @@ variable "alarm_rule_conditions" {
   nullable = false
 }
 
-# Create alarm rule
+# Create alarm rule under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ces_alarmrule" "test" {
   alarm_name = var.alarm_rule_name
 
@@ -804,7 +804,7 @@ variable "policy_instance_number" {
   default     = 1
 }
 
-# Create scaling policy
+# Create scaling policy under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_as_policy" "test" {
   scaling_policy_name = var.policy_name
   scaling_policy_type = "ALARM"

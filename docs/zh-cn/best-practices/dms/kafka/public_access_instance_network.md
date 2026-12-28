@@ -53,12 +53,12 @@ huaweicloud_vpc_eip
 在TF文件（如main.tf）中添加以下脚本以查询可用区和Kafka规格信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
 
-# 查询Kafka规格信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的Kafka规格信息
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -111,13 +111,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -125,7 +125,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -148,7 +148,7 @@ variable "security_group_rule_remote_ip_prefix" {
   type        = string
 }
 
-# 创建安全组规则
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组规则
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "ingress"
@@ -207,7 +207,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# 创建弹性公网IP（根据broker数量创建对应数量的EIP）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建弹性公网IP（根据broker数量创建对应数量的EIP）
 resource "huaweicloud_vpc_eip" "test" {
   count = var.instance_broker_num
 

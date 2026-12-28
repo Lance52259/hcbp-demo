@@ -29,12 +29,12 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to query availability zone and dedicated host type information:
 
 ```hcl
-# Query availability zone information
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
 
-# Query dedicated host type information
+# Query dedicated host type information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_deh_types" "test" {
   count = var.deh_instance_host_type == "" ? 1 : 0
 

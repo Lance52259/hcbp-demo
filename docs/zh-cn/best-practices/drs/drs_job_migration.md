@@ -161,10 +161,10 @@ resource "huaweicloud_networking_secgroup_rule" "test" {
 在TF文件（如main.tf）中添加以下脚本以查询可用区列表和RDS规格列表：
 
 ```hcl
-# 查询当前region下的可用区列表
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区列表
 data "huaweicloud_availability_zones" "test" {}
 
-# 查询RDS规格列表
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的RDS规格列表
 variable "rds_db_type" {
   description = "The database type for querying RDS flavors"
   type        = string

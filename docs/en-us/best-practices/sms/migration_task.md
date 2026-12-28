@@ -45,7 +45,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to query the availability zones list:
 
 ```hcl
-# Query availability zones list data source
+# Query availability zones list data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -65,7 +65,7 @@ variable "source_server_name" {
   default     = null
 }
 
-# Query source servers list data source
+# Query source servers list data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_sms_source_servers" "test" {
   name = var.source_server_name
 }

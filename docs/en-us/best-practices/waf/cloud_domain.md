@@ -34,6 +34,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to create a WAF cloud instance:
 
 ```hcl
+# Create the WAF cloud instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_waf_cloud_instance" "test" {
   resource_spec_code = var.cloud_instance_resource_spec_code
 
@@ -88,6 +89,7 @@ resource "huaweicloud_waf_cloud_instance" "test" {
 Add the following script to the TF file (such as main.tf) to create a WAF domain:
 
 ```hcl
+# Create the WAF domain resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_waf_domain" "test" {
   domain                = var.cloud_domain
   certificate_id        = var.cloud_certificate_id

@@ -84,17 +84,17 @@ huaweicloud_as_configuration
 在TF文件（如main.tf）中添加以下脚本以查询可用区、ELB规格、ECS规格和镜像信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
 
-# 查询ELB规格信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的ELB规格信息
 data "huaweicloud_elb_flavors" "test" {
   type = "L7"
 }
 
-# 查询ECS规格信息（仅在未指定flavor_id时查询）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的ECS规格信息（仅在未指定flavor_id时查询）
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -104,7 +104,7 @@ data "huaweicloud_compute_flavors" "test" {
   availability_zone = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
 }
 
-# 查询镜像信息（仅在未指定image_id时查询）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的镜像信息（仅在未指定image_id时查询）
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -162,13 +162,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -176,7 +176,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip != "" ? var.subnet_gateway_ip : cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1)
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -222,7 +222,7 @@ variable "loadbalancer_force_delete" {
   default     = true
 }
 
-# 创建专用负载均衡器
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建专用负载均衡器
 resource "huaweicloud_elb_loadbalancer" "test" {
   name                  = var.loadbalancer_name
   vpc_id                = huaweicloud_vpc.test.id
@@ -284,7 +284,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# 创建EIP
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建EIP
 resource "huaweicloud_vpc_eip" "test" {
   publicip {
     type = var.eip_type
@@ -298,7 +298,7 @@ resource "huaweicloud_vpc_eip" "test" {
   }
 }
 
-# 将EIP绑定到负载均衡器
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下将EIP绑定到负载均衡器
 resource "huaweicloud_vpc_eipv3_associate" "test" {
   publicip_id             = huaweicloud_vpc_eip.test.id
   associate_instance_type = "ELB"
@@ -367,7 +367,7 @@ variable "listener_tags" {
   default     = {}
 }
 
-# 创建监听器
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建监听器
 resource "huaweicloud_elb_listener" "test" {
   loadbalancer_id  = huaweicloud_elb_loadbalancer.test.id
   name             = var.listener_name
@@ -440,7 +440,7 @@ variable "pool_persistences" {
   nullable = false
 }
 
-# 创建后端服务器组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建后端服务器组
 resource "huaweicloud_elb_pool" "test" {
   listener_id     = huaweicloud_elb_listener.test.id
   name            = var.pool_name
@@ -509,7 +509,7 @@ variable "configuration_disks" {
   nullable = false
 }
 
-# 创建弹性伸缩配置
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建弹性伸缩配置
 resource "huaweicloud_as_configuration" "test" {
   scaling_configuration_name = var.configuration_name
 
@@ -586,7 +586,7 @@ variable "group_force_delete" {
   default     = true
 }
 
-# 创建弹性伸缩组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建弹性伸缩组
 resource "huaweicloud_as_group" "test" {
   scaling_group_name       = var.group_name
   scaling_configuration_id = huaweicloud_as_configuration.test.id
@@ -660,7 +660,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# 创建ECS实例
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ECS实例
 resource "huaweicloud_compute_instance" "test" {
   name              = var.instance_name
   image_id          = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -681,7 +681,7 @@ resource "huaweicloud_compute_instance" "test" {
   }
 }
 
-# 将ECS实例附加到弹性伸缩组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下将ECS实例附加到弹性伸缩组
 resource "huaweicloud_as_instance_attach" "test" {
   scaling_group_id = huaweicloud_as_group.test.id
   instance_id      = huaweicloud_compute_instance.test.id
@@ -725,7 +725,7 @@ variable "alarm_rule_conditions" {
   nullable = false
 }
 
-# 创建告警规则
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建告警规则
 resource "huaweicloud_ces_alarmrule" "test" {
   alarm_name = var.alarm_rule_name
 
@@ -804,7 +804,7 @@ variable "policy_instance_number" {
   default     = 1
 }
 
-# 创建伸缩策略
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建伸缩策略
 resource "huaweicloud_as_policy" "test" {
   scaling_policy_name = var.policy_name
   scaling_policy_type = "ALARM"

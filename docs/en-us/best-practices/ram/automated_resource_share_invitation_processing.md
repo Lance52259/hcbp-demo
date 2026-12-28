@@ -41,7 +41,7 @@ variable "resource_share_ids" {
   default     = []
 }
 
-# Query pending invitations for specified resource share ID list
+# Query pending invitations for specified resource share ID list under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_ram_resource_share_invitations" "test" {
   resource_share_ids = var.resource_share_ids
   status             = "pending"
@@ -68,7 +68,7 @@ variable "action" {
   }
 }
 
-# Batch process invitations: accept or reject
+# Batch process invitations: accept or reject under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ram_resource_share_accepter" "test" {
   count = length(data.huaweicloud_ram_resource_share_invitations.test.resource_share_invitations)
 

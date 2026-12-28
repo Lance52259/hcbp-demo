@@ -53,12 +53,12 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../../intr
 Add the following script to the TF file (e.g., main.tf) to query availability zone and Kafka flavor information:
 
 ```hcl
-# Query availability zone information
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
 
-# Query Kafka flavor information (only query when flavor_id is not specified)
+# Query Kafka flavor information (only query when flavor_id is not specified) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -111,13 +111,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create VPC
+# Create VPC under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create subnet
+# Create subnet under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -125,7 +125,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# Create security group
+# Create security group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -219,7 +219,7 @@ variable "port_protocol" {
   }
 }
 
-# Create Kafka instance
+# Create Kafka instance under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_instance" "test" {
   name               = var.instance_name
   availability_zones = length(var.availability_zones) == 0 ? try(slice(data.huaweicloud_availability_zones.test[0].names, 0, 1)) : var.availability_zones
@@ -331,7 +331,7 @@ variable "topic_configs" {
   nullable = false
 }
 
-# Create Kafka topic
+# Create Kafka topic under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_topic" "test" {
   instance_id      = huaweicloud_dms_kafka_instance.test.id
   name             = var.topic_name
@@ -386,7 +386,7 @@ variable "message_properties" {
   nullable = false
 }
 
-# Create Kafka message produce
+# Create Kafka message produce under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_message_produce" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test.id
   topic       = huaweicloud_dms_kafka_topic.test.name

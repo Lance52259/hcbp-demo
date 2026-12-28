@@ -45,7 +45,7 @@ huaweicloud_sms_server_template
 在TF文件（如main.tf）中添加以下脚本以查询可用区列表：
 
 ```hcl
-# 查询可用区列表数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区列表数据源
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -65,7 +65,7 @@ variable "source_server_name" {
   default     = null
 }
 
-# 查询源服务器列表数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的源服务器列表数据源
 data "huaweicloud_sms_source_servers" "test" {
   name = var.source_server_name
 }

@@ -144,7 +144,7 @@ variable "template_content" {
   }
 }
 
-# Create message template (create when template_name is not empty)
+# Create message template (create when template_name is not empty) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_message_template" "test" {
   count    = var.template_name != "" ? 1 : 0
 

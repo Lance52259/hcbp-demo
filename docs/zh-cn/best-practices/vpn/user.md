@@ -32,7 +32,7 @@ huaweicloud_vpn_user
 在TF文件（如main.tf）中添加以下脚本以创建VPN用户：
 
 ```hcl
-# 创建VPN用户资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPN用户资源
 resource "huaweicloud_vpn_user" "test" {
   vpn_server_id = var.vpn_user_server_id
   name          = var.vpn_user_name

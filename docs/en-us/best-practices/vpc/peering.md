@@ -42,6 +42,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to query availability zone information (not directly used in this practice, but recommended to keep for future expansion):
 
 ```hcl
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -67,7 +68,7 @@ variable "vpc_configurations" {
   }
 }
 
-# Create VPC resources
+# Create VPC resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   count = length(var.vpc_configurations)
   name                  = lookup(var.vpc_configurations[count.index], "vpc_name", null)
@@ -75,7 +76,7 @@ resource "huaweicloud_vpc" "test" {
   enterprise_project_id = lookup(var.vpc_configurations[count.index], "enterprise_project_id", null)
 }
 
-# Create VPC subnet resources
+# Create VPC subnet resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   count = length(var.vpc_configurations)
   vpc_id     = huaweicloud_vpc.test[count.index].id
@@ -100,7 +101,7 @@ variable "peering_connection_name" {
   type        = string
 }
 
-# Create VPC Peering connection
+# Create VPC Peering connection under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_peering_connection" "test" {
   count = length(var.vpc_configurations) == 2 ? 1 : 0
   name        = var.peering_connection_name
@@ -118,7 +119,7 @@ resource "huaweicloud_vpc_peering_connection" "test" {
 Add the following script to the TF file to instruct Terraform to configure Peering routes for each VPC:
 
 ```hcl
-# Configure VPC Peering routes
+# Configure VPC Peering routes under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_route" "test" {
   count = length(var.vpc_configurations)
   vpc_id      = huaweicloud_vpc.test[count.index].id

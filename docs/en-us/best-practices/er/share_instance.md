@@ -167,7 +167,7 @@ resource "huaweicloud_er_instance" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create RAM resource sharing:
 
 ```hcl
-# Get ER instance RAM resource permission information, used to create resource sharing
+# Get ER instance RAM resource permission information, used to create resource sharing under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_ram_resource_permissions" "test" {
   provider = huaweicloud.owner
 
@@ -227,7 +227,7 @@ resource "huaweicloud_ram_resource_share" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to accept resource sharing:
 
 ```hcl
-# Get pending RAM resource share invitation information, used to accept resource sharing
+# Get pending RAM resource share invitation information, used to accept resource sharing under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_ram_resource_share_invitations" "test" {
   provider = huaweicloud.principal
 

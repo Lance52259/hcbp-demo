@@ -53,7 +53,7 @@ variable "query_permission_name" {
   default     = ""
 }
 
-# 查询可用的资源权限
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下可用的资源权限
 data "huaweicloud_ram_resource_permissions" "test" {
   resource_type   = var.query_resource_type != "" ? var.query_resource_type : null
   permission_type = var.query_permission_type
@@ -84,7 +84,7 @@ variable "permission_replace" {
   default     = false
 }
 
-# 批量将查询到的权限关联到资源分享
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下批量将查询到的权限关联到资源分享
 resource "huaweicloud_ram_resource_share_permission" "test" {
   count = length(data.huaweicloud_ram_resource_permissions.test.permissions)
 
