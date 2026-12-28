@@ -340,13 +340,6 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-variable "eip_address" {
-  description = "CCE集群的EIP地址"
-  type        = string
-  default     = ""
-  nullable    = false
-}
-
 # 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建CCE集群资源，用于部署和管理容器化应用
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
@@ -614,12 +607,6 @@ variable "pvc_storage_class_name" {
   description = "PVC的存储类名称"
   type        = string
   default     = "csi-obs"
-}
-
-variable "enterprise_project_id" {
-  description = "企业项目ID"
-  type        = string
-  default     = "0"
 }
 
 # 创建Kubernetes Persistent Volume Claim资源，用于请求存储资源，PVC会自动创建Persistent Volume和OBS桶

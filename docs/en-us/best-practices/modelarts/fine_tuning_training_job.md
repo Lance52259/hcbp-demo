@@ -369,7 +369,7 @@ resource "huaweicloud_modelarts_training_job" "test" {
 - **ftjob_config.checkpoint_config**: Checkpoint configuration, assigned by referencing the input variable training_job_ftjob_config.checkpoint_config, supporting fields such as checkpoint_id, save_checkpoints_max, skipped_steps, and restore_training
 - **tags**: Training job tags, assigned by referencing the input variable training_job_tags
 
-### 5. Preset Input Parameters for Resource Deployment (Optional)
+### 5. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.

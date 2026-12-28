@@ -347,13 +347,6 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-variable "eip_address" {
-  description = "CCE集群的EIP地址"
-  type        = string
-  default     = ""
-  nullable    = false
-}
-
 # 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建CCE集群资源，用于部署和管理容器化应用
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
@@ -671,12 +664,6 @@ variable "pv_storage_class_name" {
 variable "region_name" {
   description = "资源所在的region"
   type        = string
-}
-
-variable "enterprise_project_id" {
-  description = "企业项目ID"
-  type        = string
-  default     = "0"
 }
 
 # 创建Kubernetes Persistent Volume资源，用于定义OBS存储卷

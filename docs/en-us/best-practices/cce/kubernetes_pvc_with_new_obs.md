@@ -340,13 +340,6 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-variable "eip_address" {
-  description = "The EIP address of the CCE cluster"
-  type        = string
-  default     = ""
-  nullable    = false
-}
-
 # Create CCE cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for deploying and managing containerized applications
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
@@ -614,12 +607,6 @@ variable "pvc_storage_class_name" {
   description = "The name of the storage class of the PVC"
   type        = string
   default     = "csi-obs"
-}
-
-variable "enterprise_project_id" {
-  description = "The enterprise project ID"
-  type        = string
-  default     = "0"
 }
 
 # Create Kubernetes Persistent Volume Claim resource for requesting Persistent Volume, PVC will automatically create Persistent Volume and OBS bucket

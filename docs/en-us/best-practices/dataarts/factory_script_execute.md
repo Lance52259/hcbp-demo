@@ -335,7 +335,7 @@ resource "huaweicloud_dataarts_factory_script_execute" "test" {
 - **script_name**: Script name, referencing the name of the previously created Factory script resource
 - **params**: Script execution parameters, encoded as a JSON string via jsonencode when script_execute_params is not empty, otherwise null
 
-### 8. Preset Input Parameters for Resource Deployment (Optional)
+### 8. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.

@@ -419,7 +419,7 @@ resource "huaweicloud_cce_node" "test" {
 
 > Note: Node is a single compute node in a CCE cluster. Unlike node pools, nodes do not support automatic scaling functionality. If you need to manage multiple nodes with the same configuration, it is recommended to use node pools.
 
-### 10. Preset Input Parameters Required for Resource Deployment
+### 10. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration content, and these input parameters need to be manually entered during subsequent deployment.
 At the same time, Terraform provides a method to preset these configurations through `tfvars` files, which can avoid repeated input during each execution.

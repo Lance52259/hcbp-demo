@@ -299,7 +299,7 @@ resource "huaweicloud_cce_cluster" "test" {
 
 > 注意：`cluster_version` 参数为可选项，如果设置为null，系统将自动使用最新的可用版本。`cluster_type` 设置为"VirtualMachine"表示使用虚拟机节点，也可以设置为"BareMetal"使用裸金属节点。
 
-### 7. 预设资源部署所需的入参
+### 7. 预设资源部署所需的入参（可选）
 
 本实践中，部分资源、数据源使用了输入变量对配置内容进行赋值，这些输入参数在后续部署时需要手工输入。
 同时，Terraform提供了通过`tfvars`文件预设这些配置的方法，可以避免每次执行时重复输入。

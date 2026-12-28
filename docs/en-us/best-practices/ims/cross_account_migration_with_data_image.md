@@ -118,12 +118,12 @@ variable "instance_image_os" {
   default     = "Ubuntu"
 }
 
-# Get availability zone information of the sharer account in the specified region, used for creating ECS instances and data disks
+# Get availability zone information of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instances and data disks
 data "huaweicloud_availability_zones" "test" {
   provider = huaweicloud.sharer
 }
 
-# Get ECS flavor information of the sharer account in the specified region, used for creating ECS instances
+# Get ECS flavor information of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -135,7 +135,7 @@ data "huaweicloud_compute_flavors" "test" {
   memory_size       = var.instance_flavor_memory_size
 }
 
-# Get image information of the sharer account in the specified region, used for creating ECS instances
+# Get image information of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -197,7 +197,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create VPC resource of the sharer account in the specified region
+# Create VPC resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   provider = huaweicloud.sharer
 
@@ -206,7 +206,7 @@ resource "huaweicloud_vpc" "test" {
   enterprise_project_id = var.enterprise_project_id
 }
 
-# Create VPC subnet resource of the sharer account in the specified region
+# Create VPC subnet resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   provider = huaweicloud.sharer
 
@@ -216,7 +216,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip != "" ? var.subnet_gateway_ip : cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1)
 }
 
-# Create security group resource of the sharer account in the specified region
+# Create security group resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   provider = huaweicloud.sharer
 
@@ -263,7 +263,7 @@ variable "data_volume_size" {
   default     = 10
 }
 
-# Create ECS instance resource of the sharer account in the specified region
+# Create ECS instance resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   provider = huaweicloud.sharer
 
@@ -290,7 +290,7 @@ resource "huaweicloud_compute_instance" "test" {
   }
 }
 
-# Create data disk resource of the sharer account in the specified region
+# Create data disk resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_evs_volume" "test" {
   provider = huaweicloud.sharer
 
@@ -323,7 +323,7 @@ variable "data_image_description" {
   default     = ""
 }
 
-# Create data disk image resource of the sharer account in the specified region
+# Create data disk image resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ims_evs_data_image" "test" {
   provider = huaweicloud.sharer
 
@@ -348,7 +348,7 @@ resource "huaweicloud_ims_evs_data_image" "test" {
 Add the following script to the TF file (e.g., main.tf) to share the image to the accepter account:
 
 ```hcl
-# Get project information of the accepter account in the specified region, used for image sharing
+# Get project information of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for image sharing
 data "huaweicloud_identity_auth_projects" "test" {
   provider = huaweicloud.accepter
 }
@@ -357,7 +357,7 @@ locals {
   accepter_project_ids = [for project in data.huaweicloud_identity_auth_projects.test.projects : project.id if project.name == var.region_name]
 }
 
-# Create image share resource of the sharer account in the specified region
+# Create image share resource of the sharer account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_images_image_share" "test" {
   provider = huaweicloud.sharer
 
@@ -378,7 +378,7 @@ resource "huaweicloud_images_image_share" "test" {
 Add the following script to the TF file (e.g., main.tf) to accept the shared image in the accepter account:
 
 ```hcl
-# Create image share accepter resource of the accepter account in the specified region
+# Create image share accepter resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_images_image_share_accepter" "test" {
   provider = huaweicloud.accepter
 
@@ -457,12 +457,12 @@ variable "accepter_data_volume_size" {
   default     = 20
 }
 
-# Get availability zone information of the accepter account in the specified region
+# Get availability zone information of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "accepter" {
   provider = huaweicloud.accepter
 }
 
-# Create VPC resource of the accepter account in the specified region
+# Create VPC resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "accepter" {
   provider = huaweicloud.accepter
 
@@ -470,7 +470,7 @@ resource "huaweicloud_vpc" "accepter" {
   cidr = var.accepter_vpc_cidr
 }
 
-# Create VPC subnet resource of the accepter account in the specified region
+# Create VPC subnet resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "accepter" {
   provider = huaweicloud.accepter
 
@@ -480,7 +480,7 @@ resource "huaweicloud_vpc_subnet" "accepter" {
   gateway_ip = cidrhost(cidrsubnet(huaweicloud_vpc.accepter.cidr, 8, 0), 1)
 }
 
-# Create security group resource of the accepter account in the specified region
+# Create security group resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "accepter" {
   provider = huaweicloud.accepter
 
@@ -488,7 +488,7 @@ resource "huaweicloud_networking_secgroup" "accepter" {
   delete_default_rules = true
 }
 
-# Get ECS flavor information of the accepter account in the specified region
+# Get ECS flavor information of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_compute_flavors" "accepter" {
   count = var.accepter_instance_flavor_id == "" ? 1 : 0
 
@@ -500,7 +500,7 @@ data "huaweicloud_compute_flavors" "accepter" {
   memory_size       = var.instance_flavor_memory_size
 }
 
-# Get image information of the accepter account in the specified region
+# Get image information of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_images_images" "accepter" {
   count = var.accepter_instance_image_id == "" ? 1 : 0
 
@@ -511,7 +511,7 @@ data "huaweicloud_images_images" "accepter" {
   os         = var.instance_image_os
 }
 
-# Create ECS instance resource of the accepter account in the specified region
+# Create ECS instance resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "accepter" {
   provider = huaweicloud.accepter
 
@@ -539,7 +539,7 @@ resource "huaweicloud_compute_instance" "accepter" {
   }
 }
 
-# Create data disk resource of the accepter account in the specified region (using shared image)
+# Create data disk resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) (using shared image)
 resource "huaweicloud_evsv3_volume" "accepter" {
   provider = huaweicloud.accepter
 
@@ -550,7 +550,7 @@ resource "huaweicloud_evsv3_volume" "accepter" {
   image_id          = huaweicloud_images_image_share_accepter.test.image_id
 }
 
-# Create volume attach resource of the accepter account in the specified region
+# Create volume attach resource of the accepter account in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_volume_attach" "accepter" {
   provider = huaweicloud.accepter
 

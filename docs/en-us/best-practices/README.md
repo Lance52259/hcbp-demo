@@ -10,7 +10,7 @@ Advanced Anti-DDoS (AAD) is a professional DDoS protection service provided by H
 
 ### [Anti-DDoS Best Practices](anti-ddos/index.md)
 
-Anti-DDoS (Anti-Distributed Denial of Service) is a distributed denial-of-service attack protection service provided by Huawei Cloud, which can effectively protect public IPs from DDoS attacks and ensure stable business operations.
+Anti-DDoS (Anti-Distributed Denial of Service) is a distributed denial-of-service attack protection service provided by Huawei Cloud, which can effectively protect public IPs from DDoS attacks and ensure stable business operations. Anti-DDoS service provides two protection modes: Basic Protection and Professional Protection. Basic Protection provides free DDoS attack protection capabilities for Huawei Cloud users. When a DDoS attack is detected, the system will automatically start traffic cleaning, filter out attack traffic, and only forward normal traffic to the origin server.
 
 ### [Application Operations Management (AOM) Best Practices](aom/index.md)
 
@@ -18,11 +18,11 @@ Application Operations Management (AOM) is a one-stop application operations man
 
 ### [API Gateway (APIG) Best Practices](apig/index.md)
 
-API Gateway (APIG) is a high-performance, high-availability, and high-security cloud-native gateway service provided for enterprises and developers.
+API Gateway is a high-performance, high-availability, and high-security cloud-native gateway service for enterprises and developers. It can quickly package enterprise service capabilities into standard API interfaces, helping you easily build, manage, and deploy APIs of any scale, and supports API listing on the cloud store for sale. With API Gateway, you can simply, quickly, cost-effectively, and with low risk achieve internal system integration and business capability exposure.
 
 ### [Auto Scaling (AS) Best Practices](as/index.md)
 
-Auto Scaling (AS) is a service that automatically adjusts computing resources based on user business needs and strategies, helping you achieve dynamic resource allocation and cost optimization.
+Auto Scaling is a service that automatically adjusts computing resources. It can automatically adjust the number of elastic computing instances based on business needs and policies, ensuring you have the right amount of computing resources to meet business requirements. Through Auto Scaling, you can dynamically adjust resources based on business load, reducing operational costs while ensuring service quality.
 
 ### [Application Service Mesh (ASM) Best Practices](asm/index.md)
 
@@ -34,27 +34,27 @@ Blockchain Service (BCS) is a blockchain technology service platform for enterpr
 
 ### [Bare Metal Server (BMS) Best Practices](bms/index.md)
 
-Bare Metal Server (BMS) is a physical server that can be obtained at any time, with high performance and high availability, providing dedicated physical server resources without virtualization overhead, meeting business scenarios with high performance requirements such as high-performance computing, databases, and big data analysis.
+Bare Metal Server (BMS) is a dedicated physical server provided by Huawei Cloud, offering secure and reliable dedicated computing resources without virtualization overhead, meeting business scenarios with high performance requirements such as high-performance computing, databases, and big data analysis. BMS provides complete control over physical servers, supports custom operating systems, network configurations, and security policies, and is suitable for application scenarios with strict requirements for performance, security, and compliance.
 
 ### [Business Recovery Service (BRS) Best Practices](brs/index.md)
 
-Business Recovery Service (BRS) is a disaster recovery service for Elastic Cloud Server (ECS) and Elastic Volume Service (EVS). Through host-level replication, data redundancy, and cache acceleration technologies, it provides users with high-level data reliability and business continuity.
+Business Recovery Service (BRS, named as SDRS before) is a disaster recovery service for Elastic Cloud Server (ECS) and Elastic Volume Service (EVS). Through host-level replication, data redundancy, and cache acceleration technologies, it provides users with high-level data reliability and business continuity, known as Business Recovery Service.
 
 ### [Cloud Bastion Host (CBH) Best Practices](cbh/index.md)
 
-Cloud Bastion Host (CBH) is a secure operation and maintenance management service provided by Huawei Cloud, offering enterprises a unified secure operation and maintenance entry point. CBH helps enterprises establish secure and compliant operation and maintenance management systems through centralized identity authentication, permission management, operation auditing, and other functions.
+Cloud Bastion Host (CBH) is a security operation and maintenance management service provided by Huawei Cloud, offering enterprises a unified security operation and maintenance entry point. CBH helps enterprises establish secure and compliant operation and maintenance management systems through centralized identity authentication, permission management, and operation auditing.
 
 ### [Cloud Backup and Recovery (CBR) Best Practices](cbr/index.md)
 
-Cloud Backup and Recovery (CBR) is a data protection service provided by Huawei Cloud, offering simple and easy-to-use backup services for cloud and on-premises resources. When events such as virus intrusion, human error deletion, or hardware/software failures occur, data can be restored to any backup point.
+Cloud Backup and Recovery (CBR) is a data protection service provided by Huawei Cloud, offering simple and easy-to-use backup services for both cloud and on-premises resources. When events such as virus intrusion, accidental deletion, or hardware/software failures occur, data can be restored to any backup point. CBR service supports multiple backup types, including cloud server backup, cloud disk backup, SFS Turbo backup, cloud desktop backup, etc., meeting data protection needs for different scenarios.
 
 ### [Cloud Connect (CC) Best Practices](cc/index.md)
 
-Cloud Connect (CC) is a global network connection service provided by Huawei Cloud, supporting multiple network instance access, helping customers build a global network. Cloud Connect service provides full network interconnection capabilities, enabling any two points in the cloud network to interconnect, ensuring one-hop network forwarding without transit.
+Cloud Connect (CC) is a global network connection service provided by Huawei Cloud, supporting multiple network instance access, helping customers build a global network. Cloud Connect service provides full network interconnection capabilities, enabling any two points in the cloud network to interconnect, ensuring one-hop network forwarding without transit. Through Cloud Connect, enterprises can simply and quickly build a unified network architecture across regions and networks.
 
 ### [Cloud Container Engine (CCE) Best Practices](cce/index.md)
 
-Cloud Container Engine (CCE) is a highly reliable and high-performance enterprise-grade container management service that supports Kubernetes community-native applications and tools, providing full lifecycle management capabilities for containerized applications.
+Cloud Container Engine (CCE) is a high-reliability, high-performance enterprise-grade container management service that supports Kubernetes community native applications and tools. It provides multiple types of container clusters, making it convenient for users to deploy, manage, and scale containerized applications. Through CCE, you can easily build Kubernetes-based containerized applications and implement microservices architecture.
 
 ### [Cloud Container Engine (CCE) Autopilot Best Practices](cceautopilot/index.md)
 
@@ -62,11 +62,11 @@ Cloud Container Engine (CCE) Autopilot is a serverless Kubernetes cluster mode p
 
 ### [Cloud Container Instance (CCI) Best Practices](cci/index.md)
 
-Cloud Container Instance (CCI) is a Serverless container service provided by Huawei Cloud, allowing you to run container applications directly without creating and managing server clusters. CCI provides second-level startup, pay-as-you-go, and per-second billing container services, supporting Kubernetes native APIs.
+Cloud Container Instance (CCI) is a Serverless container service provided by Huawei Cloud, allowing you to run container applications directly without creating and managing server clusters. CCI provides second-level startup, pay-as-you-go, and per-second billing container services, supporting Kubernetes native APIs, enabling you to focus on application development without worrying about infrastructure operation and maintenance management.
 
 ### [Content Delivery Network (CDN) Best Practices](cdn/index.md)
 
-Content Delivery Network (CDN) is a content acceleration and distribution service provided by Huawei Cloud, which provides users with nearby access acceleration experience by caching content to globally distributed edge nodes. CDN service supports multiple scenarios such as static content acceleration, dynamic content acceleration, video on-demand and live streaming acceleration, helping users improve website access speed and reduce origin server pressure.
+Content Delivery Network (CDN) is a content acceleration and distribution service provided by Huawei Cloud, which provides users with nearby access acceleration experience by caching content to globally distributed edge nodes. CDN service supports multiple scenarios such as static content acceleration, dynamic content acceleration, video on-demand and live streaming acceleration, helping users improve website access speed, reduce origin server pressure, and enhance user experience.
 
 ### [Cloud Eye Service (CES) Best Practices](ces/index.md)
 
@@ -74,7 +74,7 @@ Cloud Eye Service (CES) is a monitoring and alarm service provided by Huawei Clo
 
 ### [Cloud Firewall (CFW) Best Practices](cfw/index.md)
 
-Cloud Firewall (CFW) is a new-generation cloud-native firewall that provides protection for internet boundaries and VPC boundaries on the cloud, including real-time intrusion detection and prevention, global unified access control, full traffic analysis visualization, and log auditing and traceability analysis. It also supports on-demand elastic scaling and AI-enhanced intelligent defense, providing fundamental network security protection for cloud workloads.
+Cloud Firewall (CFW) is a new-generation cloud-native firewall that provides protection for internet boundaries and VPC boundaries on the cloud, including real-time intrusion detection and prevention, global unified access control, full traffic analysis visualization, log auditing and traceability analysis. It also supports on-demand elastic scaling, AI-enhanced intelligent defense, and flexible expansion to meet changing and expanding cloud business requirements, enabling users to quickly and flexibly respond to threats.
 
 ### [Cloud Operations Center (COC) Best Practices](coc/index.md)
 
@@ -82,7 +82,7 @@ Cloud Operations Center (COC) is a one-stop operation and maintenance management
 
 ### [Config Best Practices](config/index.md)
 
-Config, named as Resource Management Service (RMS) before, it is a one-stop compliance management service provided by Huawei Cloud, helping users continuously monitor and evaluate the configuration compliance of cloud resources. Config service provides pre-configured compliance rule packages and custom rules, supporting multiple compliance frameworks and standards, helping enterprises establish comprehensive compliance management systems.
+Config, named as Resource Management Service (RMS) before, it is a one-stop compliance management service provided by Huawei Cloud, helping users continuously monitor and evaluate the configuration compliance of cloud resources. Config service provides pre-built compliance rule packages and custom rules, supporting multiple compliance frameworks and standards, helping enterprises establish a comprehensive compliance management system.
 
 ### [Cloud Performance Test Service (CPTS) Best Practices](cpts/index.md)
 
@@ -90,35 +90,35 @@ Cloud Performance Test Service (CPTS) is a performance testing service provided 
 
 ### [Cloud Search Service (CSS) Best Practices](css/index.md)
 
-Cloud Search Service (CSS) is a fully managed online distributed search service built on Elasticsearch and OpenSearch by Huawei Cloud. It supports efficient retrieval and analysis of structured, unstructured text, and AI vectors, and is suitable for scenarios such as log analysis, intelligent customer service, knowledge base Q&A, and personalized recommendations.
+Cloud Search Service (CSS) is a collection of software in the Huawei Cloud ELK ecosystem. It is a fully managed online distributed search service based on Elasticsearch and OpenSearch, providing richer and more flexible retrieval and analysis capabilities. It can handle multi-condition retrieval, statistics, and reporting for structured and unstructured text as well as AI vector-based data.
 
 ### [Cloud Trace Service (CTS) Best Practices](cts/index.md)
 
-Cloud Trace Service (CTS) is a security service provided by Huawei Cloud for recording all operations performed by users in cloud service accounts, providing operation record query, auditing, and problem positioning functions to meet security auditing and compliance check requirements.
+Cloud Trace Service (CTS) is a security service provided by Huawei Cloud for recording all operations performed by users in cloud service accounts, including operations through the console, API, SDK, and other methods. CTS provides operation record query, audit, and problem location functions, supports saving operation records to OBS buckets, and meets security audit, compliance check, and other requirements.
 
 ### [Data Admin Service (DAS) Best Practices](das/index.md)
 
-Data Admin Service (DAS) is a Web service for logging in to and operating databases on Huawei Cloud. It provides a one-stop cloud database management platform for database development, O&M, and intelligent diagnosis, and supports visualized management and O&M for databases such as RDS, GaussDB, and DDS.
+Data Admin Service (DAS) is a Web service for logging in to and operating databases on Huawei Cloud. It provides a one-stop cloud database management platform for database development, O&M, and intelligent diagnosis, making it easier to use and maintain databases.
 
 ### [DataArts Studio Best Practices](dataarts/index.md)
 
-DataArts Studio is a one-stop data operations and governance platform provided by Huawei Cloud, offering full lifecycle data management and intelligent data management capabilities, supporting data integration, data development, data architecture, data quality, data catalog, data service, and data security to help enterprises build end-to-end intelligent data systems.
+DataArts Studio is a one-stop data operations and governance platform provided by Huawei Cloud, offering full lifecycle data management and intelligent data management capabilities, with support for intelligent industry knowledge base construction. DataArts Studio supports integration with Huawei Cloud data lakes and database cloud services, helping enterprises quickly build end-to-end intelligent data systems from data ingestion to data analysis, eliminating data silos, unifying data standards, and accelerating data monetization.
 
 ### [Database Security Service (DBSS) Best Practices](dbss/index.md)
 
-Database Security Service (DBSS) provides database security audit, database security encryption, and database security O&M capabilities. It supports bypass auditing for Huawei Cloud RDS and self-built databases on ECS/BMS, helping enterprises locate improper operations and protect data assets.
+Database Security Service (DBSS) provides database security audit, database security encryption, and database security O&M capabilities. Database audit records user access behaviors to databases in real time, generates fine-grained audit reports, and sends real-time alarms for risky and attack behaviors.
 
 ### [Direct Connect (DC) Best Practices](dc/index.md)
 
-Direct Connect (DC) is a high-performance, low-latency, secure and reliable dedicated line access service provided by Huawei Cloud, offering enterprises dedicated network connections from local data centers to Huawei Cloud. DC service supports multiple access methods, including physical dedicated lines and virtual dedicated lines, meeting network connection requirements for different scales and scenarios.
+Direct Connect (DC) is a high-performance, low-latency, secure, and reliable dedicated line access service provided by Huawei Cloud, offering enterprises dedicated network connections from local data centers to Huawei Cloud. Direct Connect service supports multiple access methods, including physical dedicated lines and virtual dedicated lines, meeting network connection requirements for different scales and scenarios.
 
 ### [Distributed Cache Service (DCS) Best Practices](dcs/index.md)
 
-Distributed Cache Service (DCS) is a high-performance, high-availability in-memory database service provided by Huawei Cloud, supporting mainstream cache engines such as Redis and Memcached. DCS service provides multiple instance specifications and deployment modes, including single-node, master-standby, and cluster, meeting cache requirements for different scales and scenarios.
+Distributed Cache Service (DCS) is a high-performance, highly available in-memory database service provided by Huawei Cloud, supporting mainstream cache engines such as Redis and Memcached. DCS service provides multiple instance specifications and deployment modes, including single-node, master-standby, and cluster, meeting cache requirements for different scales and scenarios.
 
 ### [Distributed Database Middleware (DDM) Best Practices](ddm/index.md)
 
-Distributed Database Middleware (DDM) is a MySQL-compatible distributed relational database middleware that focuses on solving database distributed scaling issues. It provides capabilities such as database and table sharding, read/write splitting, and elastic scaling to enable highly concurrent access to massive volumes of data.
+Distributed Database Middleware (DDM) is a distributed relational database middleware. It is compatible with the MySQL protocol and focuses on solving database distributed scaling issues, breaking through capacity and performance bottlenecks of traditional databases to enable highly concurrent access to massive volumes of data.
 
 ### [Document Database Service (DDS) Best Practices](dds/index.md)
 
@@ -142,11 +142,11 @@ Data Lake Insight (DLI) is a big data computing and analysis service provided by
 
 ### [Distributed Message Service (DMS) Best Practices](dms/index.md)
 
-Distributed Message Service (DMS) is a message middleware service based on distributed architecture design, with the core function of implementing asynchronous communication, decoupling system components, peak shaving and valley filling in distributed systems, and ensuring reliable message transmission and efficient flow.
+Huawei Cloud Distributed Message Service (DMS) is a highly available, highly reliable, and high-performance distributed message middleware service that is fully compatible with open-source RocketMQ, RabbitMQ, and Kafka, providing message sending and receiving, message storage, message routing, and other functions.
 
 ### [Domain Name Service (DNS) Best Practices](dns/index.md)
 
-Domain Name Service (DNS) is a high-availability, high-performance domain name resolution service provided by Huawei Cloud, supporting public and private domain name resolution. DNS service provides intelligent resolution, load balancing, health check, and other functions, helping users achieve intelligent domain scheduling and failover.
+Domain Name Service (DNS) is a highly available, high-performance domain name resolution service provided by Huawei Cloud, supporting both public and private domain name resolution. DNS service provides intelligent resolution, load balancing, health check, and other functions, helping users achieve intelligent scheduling and failover of domain names.
 
 ### [Data Replication Service (DRS) Best Practices](drs/index.md)
 
@@ -158,15 +158,15 @@ Data Security Center (DSC) is a one-stop data security governance service provid
 
 ### [Data Warehouse Service (DWS) Best Practices](dws/index.md)
 
-Data Warehouse Service (DWS) is an online analytical processing (OLAP) enterprise-level data warehouse service provided by Huawei Cloud. Built on Huawei Cloud infrastructure and designed for massive data analysis scenarios, DWS delivers high-performance, highly reliable, and easily scalable data warehouse capabilities.
+Data Warehouse Service (DWS) is an online analytical processing (OLAP) enterprise-level data warehouse service provided by Huawei Cloud. Built on Huawei Cloud infrastructure and designed for massive data analysis scenarios, DWS delivers high-performance, highly reliable, and easily scalable data warehouse capabilities. Adopting a distributed massively parallel processing (MPP) architecture with columnar storage and a vectorized execution engine, DWS enables fast query and analysis of trillions of records, helping enterprises quickly build data warehouse and business intelligence (BI) applications on the cloud.
 
 ### [Elastic Cloud Server (ECS) Best Practices](ecs/index.md)
 
-Elastic Cloud Server (ECS) is a basic computing component composed of CPU, memory, operating system, and cloud disk, providing reliable, secure, flexible, and efficient computing environment for your applications.
+Elastic Cloud Server (ECS) is a fundamental computing component composed of CPU, memory, operating system, and cloud disks. As one of Huawei Cloud's core services, ECS provides scalable, high-performance computing resources, supporting multiple specification families and operating systems to meet the needs of different application scenarios.
 
 ### [EventGrid (EG) Best Practices](eg/index.md)
 
-EventGrid (EG) is an event-driven architecture service provided by Huawei Cloud, supporting event production, routing, transformation, and consumption, helping enterprises build loosely coupled and scalable distributed application systems.
+EventGrid (EG) is an event-driven architecture service provided by Huawei Cloud, supporting event production, routing, transformation, and consumption. Through EventGrid, you can build loosely coupled, scalable distributed application systems, implementing event-driven microservice architectures.
 
 ### [Elastic IP (EIP) Best Practices](eip/index.md)
 
@@ -182,7 +182,7 @@ Enterprise Project Management Service (EPS) is an enterprise-level resource mana
 
 ### [Enterprise Router (ER) Best Practices](er/index.md)
 
-Enterprise Router (ER) is a high-performance, high-availability enterprise-grade router service provided by Huawei Cloud, supporting enterprise-level network functions such as multi-VPC interconnection, dedicated line access, and VPN connections.
+Enterprise Router (ER) is a high-performance, highly available enterprise-grade router service provided by Huawei Cloud, supporting enterprise-level network functions such as multi-VPC interconnection, dedicated line access, and VPN connections. As one of the core components of Huawei Cloud's network services, ER provides flexible routing policies and rich network connectivity capabilities, meeting complex enterprise network architecture requirements.
 
 ### [Enterprise Switch (ESW) Best Practices](esw/index.md)
 
@@ -190,11 +190,11 @@ Enterprise Switch (ESW) is a high-performance, highly available enterprise-grade
 
 ### [Elastic Volume Service (EVS) Best Practices](evs/index.md)
 
-Elastic Volume Service (EVS) is a high-performance, highly reliable, and scalable block storage service provided by Huawei Cloud, providing persistent storage for ECS instances. EVS supports multiple storage types, including SSD, SAS, and SATA, meeting storage requirements for different business scenarios.
+Elastic Volume Service (EVS) is a high-performance, highly reliable, and scalable block storage service provided by Huawei Cloud, providing persistent storage for ECS instances. EVS supports multiple storage types, including SSD, SAS, SATA, etc., meeting storage requirements for different business scenarios.
 
 ### [FunctionGraph Best Practices](fgs/index.md)
 
-FunctionGraph is an event-driven serverless computing service that supports multiple programming languages and trigger methods, allowing you to quickly build applications without managing servers.
+FunctionGraph is an event-driven serverless computing service. It provides three development approaches: zero-code, low-code, and custom code, supporting multiple programming languages. You can run tasks elastically and reliably without managing infrastructure such as servers, just by writing business function code and setting execution conditions. Through FunctionGraph, you can quickly build flexible data processing workflows and application integration solutions.
 
 ### [Global Accelerator (GA) Best Practices](ga/index.md)
 
@@ -234,11 +234,11 @@ IoT Device Access (IoTDA) is an IoT platform service provided by Huawei Cloud, o
 
 ### [Log Tank Service (LTS) Best Practices](lts/index.md)
 
-Log Tank Service (LTS) is a one-stop log management service provided by Huawei Cloud, supporting log collection, storage, query, and analysis, helping enterprises achieve efficient log management and monitoring.
+Log Tank Service (LTS) is a one-stop log management service provided by Huawei Cloud, designed to help users efficiently collect, store, query, and analyze log data. LTS supports multiple log collection methods, provides powerful log search and analysis capabilities, and can meet various enterprise-level log management needs. LTS service features high reliability, high performance, and ease of use, supporting real-time log monitoring, alert notifications, log auditing, and other functions.
 
 ### [ModelArts Best Practices](modelarts/index.md)
 
-ModelArts is a model training and inference platform provided by Huawei Cloud for AI developers, offering end-to-end AI development capabilities from data processing, algorithm development, model training to model deployment, supporting dedicated resource pools, distributed training, and enterprise AI workflow management.
+ModelArts is a model training and inference platform provided by Huawei Cloud for AI developers, offering end-to-end AI development capabilities from data processing, algorithm development, model training to model deployment. ModelArts supports multiple deep learning frameworks and provides Notebook development environments, distributed training, AutoLearning, model management, and other features to help developers quickly build, train, and deploy AI models.
 
 ### [Media Processing Center (MPC) Best Practices](mpc/index.md)
 
@@ -250,11 +250,11 @@ NAT Gateway is a network address translation service provided by Huawei Cloud. I
 
 ### [Object Storage Service (OBS) Best Practices](obs/index.md)
 
-Object Storage Service (OBS) is a high-availability, highly reliable, high-performance, secure, and low-cost object storage service provided by Huawei Cloud, providing massive, secure, highly reliable, and low-cost data storage capabilities.
+Object Storage Service (OBS) is a highly available, highly reliable, high-performance, secure, and low-cost object storage service provided by Huawei Cloud. OBS provides massive, secure, highly reliable, and low-cost data storage capabilities, supporting multiple storage types, including standard storage, infrequent access storage, archive storage, etc., meeting storage requirements for different business scenarios.
 
 ### [Object Storage Migration Service (OMS) Best Practices](oms/index.md)
 
-Object Storage Migration Service (OMS) is a one-stop data migration service provided by Huawei Cloud, helping users quickly, securely, and efficiently migrate data from other cloud service providers or local environments to Huawei Cloud Object Storage Service (OBS). OMS service supports multiple data sources, including mainstream cloud storage services such as AWS S3, Alibaba Cloud OSS, Tencent Cloud COS, and local file systems.
+Object Storage Migration Service (OMS) is a one-stop data migration service provided by Huawei Cloud, helping users quickly, securely, and efficiently migrate data from other cloud service providers or local environments to Huawei Cloud Object Storage Service (OBS). OMS service supports multiple data sources, including mainstream cloud storage services such as AWS S3, Alibaba Cloud OSS, Tencent Cloud COS, as well as local file systems.
 
 ### [Organizations Best Practices](organizations/index.md)
 
@@ -266,7 +266,7 @@ Resource Access Manager (RAM) is a resource sharing service provided by Huawei C
 
 ### [Relational Database Service (RDS) Best Practices](rds/index.md)
 
-Relational Database Service (RDS) is a highly available, high-performance, and easily scalable relational database cloud service provided by Huawei Cloud, supporting multiple database engines such as MySQL, PostgreSQL, and SQL Server, providing enterprise-level functions such as automatic backup and monitoring alerts.
+Relational Database Service (RDS) is a highly available, high-performance, and easily scalable relational database cloud service provided by Huawei Cloud, supporting multiple database engines such as MySQL, PostgreSQL, SQL Server, MariaDB, etc. RDS provides automatic backup, monitoring alerts, elastic scaling, read-write separation, and other functions, meeting the database requirements of enterprise applications. RDS features high availability, data security, and ease of use, supporting seamless integration with ECS, CCE, FunctionGraph, and other services.
 
 ### [Resource Formation Service (RFS) Best Practices](rfs/index.md)
 
@@ -286,7 +286,7 @@ ServiceStage is a one-stop application hosting platform provided by Huawei Cloud
 
 ### [Scalable File Service Turbo (SFS Turbo) Best Practices](sfs-turbo/index.md)
 
-Scalable File Service Turbo (SFS Turbo) is a high-performance file storage service provided by Huawei Cloud, specifically designed for high-performance computing and AI/ML workloads, supporting seamless integration with OBS object storage.
+Scalable File Service Turbo (SFS Turbo) is a high-performance file storage service provided by Huawei Cloud, specifically designed for high-performance computing (HPC) and AI/ML workloads. SFS Turbo provides high IOPS, low-latency file storage capabilities, supporting NFS and CIFS protocols, meeting the requirements of large-scale data processing, machine learning training, scientific computing, and other scenarios. SFS Turbo features high availability, elastic scaling, and ease of use, supporting seamless integration with OBS object storage.
 
 ### [Simple Message Notification (SMN) Best Practices](smn/index.md)
 
@@ -314,7 +314,7 @@ Video on Demand (VOD) is a one-stop video on-demand service provided by Huawei C
 
 ### [Virtual Private Cloud (VPC) Best Practices](vpc/index.md)
 
-Virtual Private Cloud (VPC) is a logically isolated network environment provided by Huawei Cloud for users, supporting custom subnets, routes, ACLs, and other network resources, meeting enterprise-level network security and flexible networking requirements.
+Virtual Private Cloud (VPC) allows you to provision logically isolated virtual private networks for cloud resources, such as cloud servers, containers, and databases. You can create subnets, security groups, network ACLs, route tables, and more to manage cloud resources flexibly. You can also use EIPs to connect cloud resources in VPCs to the Internet, and use Direct Connect and VPN to connect on-premises data centers to VPCs to build a hybrid cloud network.
 
 ### [VPC Endpoint (VPCEP) Best Practices](vpcep/index.md)
 
@@ -326,11 +326,11 @@ Virtual Private Network (VPN) is a secure and reliable network connection servic
 
 ### [Web Application Firewall (WAF) Best Practices](waf/index.md)
 
-Web Application Firewall (WAF) provides one-stop security protection for web applications, supporting multiple attack detection and interception, meeting enterprise-level security and compliance requirements.
+Web Application Firewall (WAF) is a one-stop security protection service provided by Huawei Cloud for Web applications, which can effectively defend against various Web security threats such as SQL injection, XSS cross-site scripting, web trojan upload, command injection, malicious crawlers, CC attacks, and more. It supports cloud mode and dedicated instances (Professional Edition), meeting enterprise-level high-performance and compliance requirements.
 
 ### [Cloud Desktop (Workspace) Best Practices](workspace/index.md)
 
-Cloud Desktop (Workspace) is a cloud computing-based desktop virtualization service that provides secure and convenient cloud office solutions for enterprise users, supporting multiple operating systems and terminal access methods.
+Huawei Cloud Cloud Desktop (Workspace) is a cloud computing-based desktop virtualization service that provides enterprise users with secure and convenient cloud office solutions. It supports multiple operating systems such as Windows and Linux, provides flexible billing modes and rich terminal access methods, helping enterprises quickly build secure and efficient remote office environments.
 
 ## Documentation Features
 

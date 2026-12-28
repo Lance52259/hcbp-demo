@@ -114,12 +114,12 @@ variable "instance_image_os" {
   default     = "Ubuntu"
 }
 
-# 获取指定region下共享账号的可用区信息，用于创建ECS实例
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下共享账号的可用区信息，用于创建ECS实例
 data "huaweicloud_availability_zones" "test" {
   provider = huaweicloud.sharer
 }
 
-# 获取指定region下共享账号的ECS规格信息，用于创建ECS实例
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下共享账号的ECS规格信息，用于创建ECS实例
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -131,7 +131,7 @@ data "huaweicloud_compute_flavors" "test" {
   memory_size       = var.instance_flavor_memory_size
 }
 
-# 获取指定region下共享账号的镜像信息，用于创建ECS实例
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下共享账号的镜像信息，用于创建ECS实例
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -187,7 +187,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# 在指定region下创建共享账号的VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的VPC资源
 resource "huaweicloud_vpc" "test" {
   provider = huaweicloud.sharer
 
@@ -195,7 +195,7 @@ resource "huaweicloud_vpc" "test" {
   cidr = var.vpc_cidr
 }
 
-# 在指定region下创建共享账号的VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的VPC子网资源
 resource "huaweicloud_vpc_subnet" "test" {
   provider = huaweicloud.sharer
 
@@ -205,7 +205,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip != "" ? var.subnet_gateway_ip : cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1)
 }
 
-# 在指定region下创建共享账号的安全组资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的安全组资源
 resource "huaweicloud_networking_secgroup" "test" {
   provider = huaweicloud.sharer
 
@@ -245,7 +245,7 @@ variable "instance_data_disks" {
   nullable = true
 }
 
-# 在指定region下创建共享账号的ECS实例资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的ECS实例资源
 resource "huaweicloud_compute_instance" "test" {
   provider = huaweicloud.sharer
 
@@ -321,7 +321,7 @@ variable "vault_size" {
   default     = 200
 }
 
-# 在指定region下创建共享账号的CBR备份库资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的CBR备份库资源
 resource "huaweicloud_cbr_vault" "test" {
   provider = huaweicloud.sharer
 
@@ -359,7 +359,7 @@ variable "whole_image_description" {
   default     = ""
 }
 
-# 在指定region下创建共享账号的ECS整机镜像资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的ECS整机镜像资源
 resource "huaweicloud_ims_ecs_whole_image" "test" {
   provider = huaweicloud.sharer
 
@@ -389,7 +389,7 @@ variable "accepter_project_ids" {
   type        = list(string)
 }
 
-# 在指定region下创建共享账号的镜像共享资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建共享账号的镜像共享资源
 resource "huaweicloud_images_image_share" "test" {
   provider = huaweicloud.sharer
 
@@ -439,7 +439,7 @@ variable "accepter_vault_size" {
   default     = 200
 }
 
-# 在指定region下创建接受账号的CBR备份库资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的CBR备份库资源
 resource "huaweicloud_cbr_vault" "accepter" {
   provider = huaweicloud.accepter
 
@@ -450,7 +450,7 @@ resource "huaweicloud_cbr_vault" "accepter" {
   size             = var.accepter_vault_size
 }
 
-# 在指定region下创建接受账号的镜像共享接受资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的镜像共享接受资源
 resource "huaweicloud_images_image_share_accepter" "accepter" {
   provider = huaweicloud.accepter
 
@@ -479,12 +479,12 @@ variable "accepter_instance_name" {
   type        = string
 }
 
-# 获取指定region下接受账号的可用区信息
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下接受账号的可用区信息
 data "huaweicloud_availability_zones" "accepter" {
   provider = huaweicloud.accepter
 }
 
-# 获取指定region下接受账号的ECS规格信息
+# 获取指定region（region参数缺省时默认继承当前provider块中所指定的region）下接受账号的ECS规格信息
 data "huaweicloud_compute_flavors" "accepter" {
   provider = huaweicloud.accepter
 
@@ -494,7 +494,7 @@ data "huaweicloud_compute_flavors" "accepter" {
   memory_size       = var.instance_flavor_memory_size
 }
 
-# 在指定region下创建接受账号的VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的VPC资源
 resource "huaweicloud_vpc" "accepter" {
   provider = huaweicloud.accepter
 
@@ -502,7 +502,7 @@ resource "huaweicloud_vpc" "accepter" {
   cidr = var.vpc_cidr
 }
 
-# 在指定region下创建接受账号的VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的VPC子网资源
 resource "huaweicloud_vpc_subnet" "accepter" {
   provider = huaweicloud.accepter
 
@@ -512,7 +512,7 @@ resource "huaweicloud_vpc_subnet" "accepter" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.accepter.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 在指定region下创建接受账号的安全组资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的安全组资源
 resource "huaweicloud_networking_secgroup" "accepter" {
   provider = huaweicloud.accepter
 
@@ -520,7 +520,7 @@ resource "huaweicloud_networking_secgroup" "accepter" {
   delete_default_rules = true
 }
 
-# 在指定region下创建接受账号的ECS实例资源（使用共享镜像）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建接受账号的ECS实例资源（使用共享镜像）
 resource "huaweicloud_compute_instance" "accepter" {
   provider = huaweicloud.accepter
 

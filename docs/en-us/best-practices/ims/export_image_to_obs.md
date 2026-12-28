@@ -62,7 +62,7 @@ variable "image_name_regex" {
   default     = ""
 }
 
-# Query all private images owned by the current user in the specified region
+# Query all private images owned by the current user in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_images_images" "test" {
   visibility = "private"
   image_type = var.image_type != "" ? var.image_type : null

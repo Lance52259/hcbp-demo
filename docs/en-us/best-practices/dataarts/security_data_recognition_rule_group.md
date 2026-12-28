@@ -262,7 +262,7 @@ data "huaweicloud_dataarts_security_data_recognition_rule_groups" "test" {
 - **workspace_id**: Workspace ID, referencing local variable local.workspace_id
 - **name**: Rule group name, assigned by referencing the input variable rule_group_name, used to filter query results
 
-### 8. Preset Input Parameters for Resource Deployment (Optional)
+### 8. Preset Input Parameters Required for Resource Deployment (Optional)
 
 In this practice, some resources and data sources use input variables to assign configuration values. These input parameters need to be entered manually during subsequent deployment.
 Terraform also provides a method to preset these configurations through a `terraform.tfvars` file to avoid repeated input during each execution.
