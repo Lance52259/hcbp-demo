@@ -33,13 +33,9 @@
 
 3. **查看文档**
 
-   本项目使用GitBook组织文档，您可以：
+   您可以通过以下方式浏览文档：
    - 直接在GitHub上浏览Markdown文档
-   - 使用GitBook本地服务器查看文档
-   ```bash
-   npm install -g gitbook-cli
-   gitbook serve
-   ```
+   - 打开 `docs/zh-cn/SUMMARY.md` 或 `docs/en-us/SUMMARY.md`，按目录阅读对应文档
 
 4. **运行示例**
 

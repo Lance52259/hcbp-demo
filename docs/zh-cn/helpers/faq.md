@@ -2,7 +2,7 @@
 
 ## 如何下载并部署本地华为云Provider
 
-在本地执行机网络能正常访问 registry.terraform.io 网络的情况下，我们可以通过 terraform init 命令将华为云 provider下载到工作目录下。但对于部分网络受管控的用户来说，使用该命令会消耗较长时间甚至失败，而通过本地部署华为云 Provider 并加载可大大加快初始化的速度。
+在本地执行机网络能正常访问 registry.terraform.io 网络的情况下，我们可以通过 terraform init 命令将华为云 provider 下载到工作目录下。但对于部分网络受管控的用户来说，使用该命令会消耗较长时间甚至失败，而通过本地部署华为云 Provider 并加载可大大加快初始化的速度。
 
 通过以下步骤可快速在本地搭建一个可用的 Provider 环境：
 
@@ -76,7 +76,7 @@ $ export TF_LOG=DEBUG
 $ export TF_LOG_PATH=./terraform.log
 ```
 
-Windows用户可在 **此电脑 - 属性 - 高级系统设置 - 环境变量** 中（不用版本的操作系统入口会有不同，这里以Win11举例）配置用户环境变量或系统环境变量或通过 PowerShell 命令行键入以下命令进行配置。
+Windows用户可在 **此电脑 - 属性 - 高级系统设置 - 环境变量** 中（不同版本的操作系统入口会有不同，这里以Win11举例）配置用户环境变量或系统环境变量或通过 PowerShell 命令行键入以下命令进行配置。
 
 ```bash
 > $env:TF_LOG="DEBUG"
