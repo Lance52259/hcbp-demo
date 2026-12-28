@@ -48,7 +48,7 @@ variable "account_ids" {
   default     = []
 }
 
-# Create a resource aggregator resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a resource aggregator resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rms_resource_aggregator" "test" {
   name        = var.aggregator_name
   type        = var.aggregator_type

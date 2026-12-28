@@ -45,7 +45,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the cloud disk volume
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the cloud disk volume
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -79,7 +79,7 @@ variable "volume_device_type" {
   default     = "VBD"
 }
 
-# Create a cloud disk volume resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a cloud disk volume resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_evs_volume" "test" {
   availability_zone = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test.names[0], null) : var.availability_zone
   volume_type       = var.volume_type
@@ -129,7 +129,7 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-# Create a CBR vault resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CBR vault resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbr_vault" "test" {
   name                  = var.name
   type                  = var.type

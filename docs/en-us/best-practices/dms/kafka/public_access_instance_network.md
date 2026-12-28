@@ -10,8 +10,8 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Availability Zones Data Source (huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [Kafka Flavors Data Source (huaweicloud_dms_kafka_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/dms_kafka_flavors)
+- [Availability Zones Data Source (data.huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [Kafka Flavors Data Source (data.huaweicloud_dms_kafka_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/dms_kafka_flavors)
 
 ### Resources
 
@@ -321,7 +321,7 @@ variable "instance_public_sasl_plaintext_enable" {
   default     = false
 }
 
-# Create Kafka instance resource that supports public network access in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Kafka instance resource that supports public network access in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_instance" "test" {
   name               = var.instance_name
   availability_zones = length(var.availability_zones) == 0 ? try(slice(data.huaweicloud_availability_zones.test[0].names, 0, 3)) : var.availability_zones
@@ -433,4 +433,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Distributed Message Service Kafka Product Documentation](https://support.huaweicloud.com/kafka/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Public Access Instance Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/kafka/public-access-instance-network)
+- [Best Practice Source Code Reference For DMS Kafka Public Access Instance Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/kafka/public-access-instance-network)

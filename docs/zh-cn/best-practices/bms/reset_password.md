@@ -94,4 +94,4 @@ bms_instance_new_password = "your_new_password"
 
 - [华为云BMS产品文档](https://support.huaweicloud.com/bms/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [实例密码重置最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-reset-password)
+- [BMS实例密码重置最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-reset-password)

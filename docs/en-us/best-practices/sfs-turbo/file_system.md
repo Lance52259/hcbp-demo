@@ -50,7 +50,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to query availability zone information:
 
 ```hcl
-# Get all available availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create SFS Turbo file systems
+# Get all available availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create SFS Turbo file systems
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -73,7 +73,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -108,7 +108,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -133,7 +133,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -221,7 +221,7 @@ variable "auto_renew" {
   default     = "false"
 }
 
-# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sfs_turbo" "test" {
   vpc_id                = huaweicloud_vpc.test.id
   subnet_id             = huaweicloud_vpc_subnet.test.id

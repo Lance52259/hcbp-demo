@@ -63,7 +63,7 @@ variable "availability_zones" {
   nullable    = false
 }
 
-# Get all RocketMQ availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create RocketMQ instances
+# Get all RocketMQ availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create RocketMQ instances
 data "huaweicloud_dms_rocketmq_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
@@ -97,7 +97,7 @@ variable "availability_zones_count" {
   default     = 1
 }
 
-# Get all RocketMQ flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create RocketMQ instances
+# Get all RocketMQ flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create RocketMQ instances
 data "huaweicloud_dms_rocketmq_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -129,7 +129,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -165,7 +165,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -191,7 +191,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -290,7 +290,7 @@ variable "instance_configs" {
   default  = []
 }
 
-# Create a RocketMQ instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a RocketMQ instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_rocketmq_instance" "test" {
   name                  = var.instance_name
   flavor_id             = var.instance_flavor_id != "" ? var.instance_flavor_id : try(data.huaweicloud_dms_rocketmq_flavors.test[0].flavors[0].id, null)
@@ -391,7 +391,7 @@ variable "migration_task_subscription_groups" {
   nullable = false
 }
 
-# Create a RocketMQ migration task resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a RocketMQ migration task resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_rocketmq_migration_task" "test" {
   instance_id = huaweicloud_dms_rocketmq_instance.test.id
   name        = var.migration_task_name
@@ -485,7 +485,7 @@ variable "migration_task_bindings" {
   nullable = false
 }
 
-# Create a RocketMQ migration task resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a RocketMQ migration task resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_rocketmq_migration_task" "test" {
   instance_id = huaweicloud_dms_rocketmq_instance.test.id
   name        = var.migration_task_name
@@ -617,4 +617,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Distributed Message Service RocketMQ Product Documentation](https://support.huaweicloud.com/hrm/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For RocketMQ Migration Task](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/rocketmq/migration-task)
+- [Best Practice Source Code Reference For DMS RocketMQ Migration Task](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/rocketmq/migration-task)

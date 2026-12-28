@@ -14,7 +14,7 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Organizations Organization Data Source (huaweicloud_organizations_organization)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/organizations_organization)
+- [Organizations Organization Data Source (data.huaweicloud_organizations_organization)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/organizations_organization)
 
 ### Resource/Data Source Dependencies
 
@@ -104,4 +104,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Organizations Product Documentation](https://support.huaweicloud.com/intl/en-us/organizations/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Organizational Unit](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/organizations/organization-unit)
+- [Best Practice Source Code Reference For Organizations Organizational Unit](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/organizations/organization-unit)

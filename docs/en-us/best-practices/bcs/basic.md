@@ -144,7 +144,7 @@ variable "channels" {
   ]
 }
 
-# Create BCS instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create BCS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_bcs_instance" "test" {
   name                  = var.instance_name
   edition               = var.edition

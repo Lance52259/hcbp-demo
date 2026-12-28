@@ -59,7 +59,7 @@ variable "alarm_template_policies" {
   default = []
 }
 
-# Create CES alarm template resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CES alarm template resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ces_alarm_template" "test" {
   name        = var.alarm_template_name
   description = var.alarm_template_description
@@ -178,4 +178,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CES Product Documentation](https://support.huaweicloud.com/ces/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Alarm Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/alarm-template)
+- [Best Practice Source Code Reference For CES Alarm Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/alarm-template)

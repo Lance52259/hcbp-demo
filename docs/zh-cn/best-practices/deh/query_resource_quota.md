@@ -10,7 +10,7 @@
 
 ### 数据源
 
-- [DEH配额数据源（huaweicloud_deh_quotas）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_quotas)
+- [DEH配额数据源（data.huaweicloud_deh_quotas）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_quotas)
 
 ## 操作步骤
 
@@ -111,4 +111,4 @@ host_type = "s6"
 
 - [华为云DEH产品文档](https://support.huaweicloud.com/deh/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [查询资源配额最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/query-resource-quota)
+- [DEH查询资源配额最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/query-resource-quota)

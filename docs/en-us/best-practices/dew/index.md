@@ -6,13 +6,13 @@ Data Encryption Workshop (DEW) is a data security service provided by Huawei Clo
 
 DEW service provides core functions such as CSMS (Cloud Secret Management Service), KMS (Key Management Service), etc., supports full lifecycle management of keys including creation, rotation, deletion, etc., with high availability and high reliability. Through DEW service, enterprises can securely manage sensitive information, achieve unified management and secure access to secrets, and improve application security.
 
-## Best Practice Overview
+## Best Practices Overview
 
 This section provides best practice examples for using Terraform to automatically deploy and manage Huawei Cloud Data Encryption Workshop (DEW) resources, helping you understand how to efficiently manage DEW resources on the cloud using Infrastructure as Code (IaC).
 
 Through the best practices in this section, you can learn the deployment process of main DEW resources. These best practices will help you quickly get started with DEW automated deployment and lay a solid foundation for subsequent DEW management and operation work.
 
-## Best Practice List
+## Best Practices List
 
 This section contains the following best practices:
 

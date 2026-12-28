@@ -65,7 +65,7 @@ variable "secret_tags" {
   default     = {}
 }
 
-# Create CSMS secret resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CSMS secret resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_csms_secret" "test" {
   name                  = var.secret_name
   secret_text           = var.secret_text

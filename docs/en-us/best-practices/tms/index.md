@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy Preset Tags](preset_tags.md) - Introduces how to use Terraform to automatically deploy preset tags, including preset tag creation and configuration.
 * [Deploy Query Resource Types](query_resource_types.md) - Introduces how to use Terraform to automatically deploy resource type queries, including exact matching and fuzzy matching of service names, fuzzy matching of resource type names, and other query methods.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud TMS Product Documentation](https://support.huaweicloud.com/tms/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

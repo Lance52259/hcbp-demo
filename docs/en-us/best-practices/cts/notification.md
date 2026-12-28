@@ -40,7 +40,7 @@ variable "topic_name" {
   type        = string
 }
 
-# Create an SMN topic resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SMN topic resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name = var.topic_name
 }
@@ -102,7 +102,7 @@ variable "notification_operation_users" {
   nullable = false
 }
 
-# Create a CTS notification resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CTS notification resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cts_notification" "test" {
   name           = var.notification_name
   operation_type = var.notification_operation_type

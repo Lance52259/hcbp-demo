@@ -64,7 +64,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy WAF Professional Edition instances
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy WAF Professional Edition instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -86,7 +86,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create WAF Professional Edition instances
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create WAF Professional Edition instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -117,7 +117,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy WAF Professional Edition instances
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy WAF Professional Edition instances
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -163,7 +163,7 @@ variable "dedicated_instance_memory_size" {
   default     = 8
 }
 
-# Get all compute flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) that meets specific conditions, used to create WAF Professional Edition instances
+# Get all compute flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) that meets specific conditions, used to create WAF Professional Edition instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.dedicated_instance_flavor_id == "" ? 1 : 0
 
@@ -191,7 +191,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy WAF Professional Edition instances
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy WAF Professional Edition instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -218,7 +218,7 @@ variable "dedicated_instance_specification_code" {
   default     = "waf.instance.professional"
 }
 
-# Create a WAF Professional Edition instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a WAF Professional Edition instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_waf_dedicated_instance" "test" {
   name               = var.dedicated_instance_name
   specification_code = var.dedicated_instance_specification_code

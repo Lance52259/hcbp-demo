@@ -56,7 +56,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -91,7 +91,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -116,7 +116,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -163,7 +163,7 @@ variable "ecs_tags" {
   }
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.ecs_instance_name
   image_name         = var.ecs_image_name
@@ -241,7 +241,7 @@ variable "policy_assignment_tags" {
   }
 }
 
-# Create a compliance rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a compliance rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rms_policy_assignment" "test" {
   name                 = var.policy_assignment_name
   description          = var.policy_assignment_description
@@ -285,7 +285,7 @@ resource "huaweicloud_rms_policy_assignment" "test" {
 Add the following script to the TF file to instruct Terraform to evaluate the compliance rule:
 
 ```hcl
-# Evaluate the compliance rule under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Evaluate the compliance rule under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rms_policy_assignment_evaluate" "test" {
   policy_assignment_id = huaweicloud_rms_policy_assignment.test.id
 }

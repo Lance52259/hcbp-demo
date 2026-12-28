@@ -70,7 +70,7 @@ variable "global_connection_bandwidth_tags" {
   }
 }
 
-# Create Cloud Connect global connection bandwidth resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Cloud Connect global connection bandwidth resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cc_global_connection_bandwidth" "test" {
   name        = var.global_connection_bandwidth_name
   type        = var.bandwidth_type
@@ -135,4 +135,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Cloud Connect Product Documentation](https://support.huaweicloud.com/cc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Global Connection Bandwidth](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/global-connection-bandwidth)
+- [Best Practice Source Code Reference For CC Global Connection Bandwidth](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/global-connection-bandwidth)

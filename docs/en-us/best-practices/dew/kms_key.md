@@ -71,7 +71,7 @@ variable "key_schedule_time" {
   default     = "7"
 }
 
-# Create KMS key resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create KMS key resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kms_key" "test" {
   key_alias             = var.key_name
   key_algorithm         = var.key_algorithm

@@ -81,7 +81,7 @@ variable "function_description" {
   default     = ""
 }
 
-# Create a FunctionGraph function resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a FunctionGraph function resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_fgs_function" "test" {
   name        = var.function_name
   app         = "default"
@@ -147,7 +147,7 @@ variable "trigger_schedule" {
   default     = "@every 1h30m"
 }
 
-# Create a FunctionGraph timer trigger resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a FunctionGraph timer trigger resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_fgs_function_trigger" "test" {
   function_urn = huaweicloud_fgs_function.test.urn
   type         = "TIMER"

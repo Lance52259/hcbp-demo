@@ -256,4 +256,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud VPCEP Product Documentation](https://support.huaweicloud.com/intl/en-us/vpcep/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Endpoint Service](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/vpcep/service)
+- [Best Practice Source Code Reference For VPCEP Endpoint Service](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/vpcep/service)

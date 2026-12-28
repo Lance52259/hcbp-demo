@@ -53,7 +53,7 @@ variable "enterprise_project_id" {
   default     = ""
 }
 
-# Create Simple Message Notification topic resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.smn_topic_name
   enterprise_project_id = var.enterprise_project_id != "" ? var.enterprise_project_id : null
@@ -79,7 +79,7 @@ variable "alarm_callback_urls" {
   }
 }
 
-# Create Simple Message Notification subscription resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification subscription resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_subscription" "test" {
   count = length(var.alarm_callback_urls) > 0 ? 1 : 0
 
@@ -151,7 +151,7 @@ Remediation Suggestion: $${alarm_fix_suggestion_zh};
   EOT
 }
 
-# Create AOM message template resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM message template resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_message_template" "test" {
   name                  = var.alarm_notification_template_name
   locale                = var.alarm_notification_template_locale
@@ -196,7 +196,7 @@ variable "alarm_action_rule_type" {
   default     = "1" # notification
 }
 
-# Create AOM alarm action rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm action rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_alarm_action_rule" "test" {
   depends_on = [huaweicloud_aom_message_template.test]
 

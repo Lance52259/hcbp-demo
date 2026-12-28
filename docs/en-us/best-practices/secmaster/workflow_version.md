@@ -138,7 +138,7 @@ variable "workflow_version_description" {
   default     = ""
 }
 
-# Create workflow version resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create workflow version resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_workflow_version" "test" {
   workspace_id  = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   workflow_id    = var.workflow_id != "" ? var.workflow_id : try(data.huaweicloud_secmaster_workflows.test[0].workflows[0].id, null)
@@ -208,4 +208,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SecMaster Product Documentation](https://support.huaweicloud.com/secmaster/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Workflow Version](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/secmaster/workflow-version)
+- [Best Practice Source Code Reference For SecMaster Workflow Version](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/secmaster/workflow-version)

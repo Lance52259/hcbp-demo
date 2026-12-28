@@ -65,7 +65,7 @@ variable "quota_tags" {
   default     = null
 }
 
-# Create HSS quota resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create HSS quota resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_hss_quota" "test" {
   version               = var.quota_version
   period_unit           = var.period_unit
@@ -141,4 +141,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud HSS Product Documentation](https://support.huaweicloud.com/hss/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Quota](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/prepaid-quota)
+- [Best Practice Source Code Reference For HSS Quota](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/prepaid-quota)

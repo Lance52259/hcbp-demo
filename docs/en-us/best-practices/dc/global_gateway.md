@@ -69,7 +69,7 @@ variable "global_gateway_tags" {
   }
 }
 
-# Create a DC global gateway resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DC global gateway resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dc_global_gateway" "test" {
   name                  = var.global_gateway_name
   description           = var.global_gateway_description

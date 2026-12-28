@@ -40,7 +40,7 @@ variable "bucket_name" {
   type        = string
 }
 
-# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "test" {
   bucket        = var.bucket_name
   acl           = "private"
@@ -94,7 +94,7 @@ variable "is_lts_enabled" {
   default     = true
 }
 
-# Create a CTS system tracker resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CTS system tracker resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cts_tracker" "test" {
   enabled        = var.tracker_enabled
   tags           = var.tracker_tags

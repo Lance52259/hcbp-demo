@@ -89,7 +89,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating alarm policy related resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating alarm policy related resources
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -101,7 +101,7 @@ This data source does not require additional parameters and queries all availabl
 Add the following script to the TF file to inform Terraform to query instance flavors that meet the conditions:
 
 ```hcl
-# Get all instance flavor information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating alarm policy related resources
+# Get all instance flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating alarm policy related resources
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -130,7 +130,7 @@ variable "instance_image_id" {
   default     = ""
 }
 
-# Get all image information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating alarm policy related resources
+# Get all image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating alarm policy related resources
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -162,7 +162,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for AS group
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for AS group
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -200,7 +200,7 @@ variable "subnet_gateway_ip" {
   }
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for AS group
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for AS group
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -225,7 +225,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing security protection for AS group
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing security protection for AS group
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -252,7 +252,7 @@ variable "keypair_public_key" {
   default     = ""
 }
 
-# Create key pair resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for accessing AS instances
+# Create key pair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for accessing AS instances
 resource "huaweicloud_kps_keypair" "test" {
   name       = var.keypair_name
   public_key = var.keypair_public_key != "" ? var.keypair_public_key : null
@@ -289,7 +289,7 @@ variable "disk_configurations" {
   }
 }
 
-# Create AS configuration resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for defining templates for AS instances
+# Create AS configuration resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for defining templates for AS instances
 resource "huaweicloud_as_configuration" "test" {
   scaling_configuration_name = var.configuration_name
 
@@ -364,7 +364,7 @@ variable "is_delete_instances" {
   default     = true
 }
 
-# Create AS group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for managing AS instances
+# Create AS group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for managing AS instances
 resource "huaweicloud_as_group" "test" {
   scaling_configuration_id = huaweicloud_as_configuration.test.id
   vpc_id                   = huaweicloud_vpc.test.id
@@ -409,7 +409,7 @@ variable "topic_name" {
   type        = string
 }
 
-# Create SMN topic resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for receiving alarm notifications
+# Create SMN topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for receiving alarm notifications
 resource "huaweicloud_smn_topic" "test" {
   name = var.topic_name
 }
@@ -449,7 +449,7 @@ variable "rule_conditions" {
   }
 }
 
-# Create CES alarm rule resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for monitoring AS group metrics and triggering alarms
+# Create CES alarm rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for monitoring AS group metrics and triggering alarms
 resource "huaweicloud_ces_alarmrule" "test" {
   alarm_name = var.alarm_rule_name
 
@@ -546,7 +546,7 @@ variable "scaling_down_instance_number" {
   default     = 1
 }
 
-# Create AS scaling up policy resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for automatically scaling up when alarm is triggered
+# Create AS scaling up policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for automatically scaling up when alarm is triggered
 resource "huaweicloud_as_policy" "scaling_up" {
   scaling_policy_name = var.scaling_up_policy_name
   scaling_policy_type = "ALARM"
@@ -560,7 +560,7 @@ resource "huaweicloud_as_policy" "scaling_up" {
   }
 }
 
-# Create AS scaling down policy resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for automatically scaling down when alarm is triggered
+# Create AS scaling down policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for automatically scaling down when alarm is triggered
 resource "huaweicloud_as_policy" "scaling_down" {
   scaling_policy_name = var.scaling_down_policy_name
   scaling_policy_type = "ALARM"

@@ -19,14 +19,14 @@ GaussDB完全兼容主流数据库生态，支持标准SQL以及存储过程、�
 本章节包含以下最佳实践：
 
 * [部署委托权限策略](gaussdb_agency_permission_policy.md) - 介绍如何使用Terraform自动化部署委托权限策略，包括委托名称指定、权限策略绑定和权限策略解绑。
-* [部署ASP采集](gaussdb_asp_collect.md) - 介绍如何使用Terraform自动化部署ASP采集，包括可用区列表（data.）、VPC创建、子网配置、安全组配置和随机密码（random_password）。
+* [部署ASP采集](gaussdb_asp_collect.md) - 介绍如何使用Terraform自动化部署ASP采集，包括可用区列表、VPC创建、子网配置、安全组配置和随机密码（random_password）。
 * [部署备份下载授权](gaussdb_download_backups_authorize.md) - 介绍如何使用Terraform自动化部署备份下载授权，包括备份策略。
-* [部署备份停止](gaussdb_instance_backup_stop.md) - 介绍如何使用Terraform自动化部署备份停止，包括可用区列表（data.）、GaussDB规格列表（data.）、VPC创建、子网配置和安全组配置。
+* [部署备份停止](gaussdb_instance_backup_stop.md) - 介绍如何使用Terraform自动化部署备份停止，包括可用区列表、GaussDB规格列表、VPC创建、子网配置和安全组配置。
 * [部署客户端接入认证配置](gaussdb_client_auth_config.md) - 介绍如何使用Terraform自动化部署客户端接入认证配置，包括GaussDB客户端接入认证配置。
 * [部署客户端接入认证配置恢复](client_auth_config_restore.md) - 介绍如何使用Terraform自动化部署客户端接入认证配置恢复，包括GaussDB实例指定、历史记录版本选择以及默认配置恢复。
 * [部署数据备份](data_backup.md) - 介绍如何使用Terraform自动化部署数据备份，包括VPC创建、子网配置、安全组规则、GaussDB实例配置和手动备份创建。
-* [部署数据库](gaussdb_database.md) - 介绍如何使用Terraform自动化部署GaussDB数据库，包括可用区列表（data.）、VPC创建、子网配置、安全组配置和随机密码（random_password）。
-* [部署容灾架构](dr_architecture.md) - 介绍如何使用Terraform自动化部署容灾架构，包括IAM项目（data.）、VPC创建、子网配置、安全组配置和云连接。
+* [部署数据库](gaussdb_database.md) - 介绍如何使用Terraform自动化部署GaussDB数据库，包括可用区列表、VPC创建、子网配置、安全组配置和随机密码（random_password）。
+* [部署容灾架构](dr_architecture.md) - 介绍如何使用Terraform自动化部署容灾架构，包括IAM项目、VPC创建、子网配置、安全组配置和云连接。
 * [部署空闲会话查询与清理](idle_sessions_query_and_kill.md) - 介绍如何使用Terraform自动化部署空闲会话查询与清理，包括GaussDB实例节点信息查询和指定节点空闲会话清理。
 * [部署实例账号权限](gaussdb_instance_account_permission.md) - 介绍如何使用Terraform自动化部署GaussDB实例账号权限，包括VPC创建、子网配置、安全组配置、GaussDB实例创建、数据库创建、数据库账号创建、Schema创建和账号权限设置。
 * [部署实例数据库账号](gaussdb_instance_database_account.md) - 介绍如何使用Terraform自动化部署GaussDB实例数据库账号，包括VPC创建、子网配置、安全组配置、GaussDB实例创建和数据库账号创建。

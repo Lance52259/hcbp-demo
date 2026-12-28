@@ -44,7 +44,7 @@ variable "root_tags" {
   type        = map(string)
 }
 
-# Create an Organizations organization resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an Organizations organization resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_organizations_organization" "test" {
   enabled_policy_types = var.enabled_policy_types
   root_tags            = var.root_tags

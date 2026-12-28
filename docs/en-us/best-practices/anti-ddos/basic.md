@@ -68,7 +68,7 @@ variable "vpc_eip_bandwidth_charge_mode" {
   default     = null
 }
 
-# Create Elastic IP resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Elastic IP resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   publicip {
     type = var.vpc_eip_publicip_type
@@ -106,7 +106,7 @@ variable "smn_topic_display_name" {
   default     = null
 }
 
-# Create Simple Message Notification topic resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name         = var.smn_topic_name
   display_name = var.smn_topic_display_name
@@ -138,7 +138,7 @@ variable "smn_subscription_remark" {
   default     = null
 }
 
-# Create Simple Message Notification subscription resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification subscription resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_subscription" "test" {
   topic_urn = huaweicloud_smn_topic.test.id
   endpoint  = var.smn_subscription_endpoint
@@ -163,7 +163,7 @@ variable "antiddos_traffic_threshold" {
   type        = number
 }
 
-# Create Anti-DDoS Basic Protection resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Anti-DDoS Basic Protection resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_antiddos_basic" "test" {
   traffic_threshold = var.antiddos_traffic_threshold
   eip_id            = huaweicloud_vpc_eip.test.id

@@ -62,7 +62,7 @@ variable "availability_zones_count" {
   default     = 1
 }
 
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating API Gateway instances
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating API Gateway instances
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
@@ -87,7 +87,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -120,7 +120,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -145,7 +145,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -178,7 +178,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create API Gateway instance resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create API Gateway instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_instance" "test" {
   name                  = var.instance_name
   edition               = var.instance_edition
@@ -215,7 +215,7 @@ variable "plugin_description" {
   default     = null
 }
 
-# Create API Gateway plugin resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create API Gateway plugin resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_plugin" "test" {
   instance_id = huaweicloud_apig_instance.test.id
   name        = var.plugin_name

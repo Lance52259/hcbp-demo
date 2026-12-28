@@ -59,7 +59,7 @@ variable "vpn_gateway_attachment_type" {
   default     = "vpc"
 }
 
-# Query all VPN gateway availability zone information that meets the conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating VPN gateway resources
+# Query all VPN gateway availability zone information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating VPN gateway resources
 data "huaweicloud_vpn_gateway_availability_zones" "test" {
   flavor          = var.vpn_gateway_flavor
   attachment_type = var.vpn_gateway_attachment_type
@@ -86,7 +86,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying VPN gateway
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying VPN gateway
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -119,7 +119,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying VPN gateway
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying VPN gateway
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -168,7 +168,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create EIP resources in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying VPN gateway
+# Create EIP resources in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying VPN gateway
 resource "huaweicloud_vpc_eip" "test" {
   count = 2
 
@@ -213,7 +213,7 @@ variable "vpn_gateway_delete_eip_on_termination" {
   default     = false
 }
 
-# Create a VPN gateway resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a VPN gateway resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpn_gateway" "test" {
   name               = var.vpn_gateway_name
   vpc_id             = huaweicloud_vpc.test.id

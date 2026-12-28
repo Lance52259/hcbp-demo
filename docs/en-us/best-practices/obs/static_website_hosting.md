@@ -69,7 +69,7 @@ variable "key_usage" {
   default     = "ENCRYPT_DECRYPT"
 }
 
-# Create a KMS key resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a KMS key resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kms_key" "test" {
   count = var.bucket_encryption && var.bucket_encryption_key_id == "" ? 1 : 0
 
@@ -155,7 +155,7 @@ variable "bucket_tags" {
   default     = {}
 }
 
-# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "test" {
   bucket        = var.bucket_name
   storage_class = var.bucket_storage_class
@@ -204,7 +204,7 @@ resource "huaweicloud_obs_bucket" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an OBS bucket policy resource:
 
 ```hcl
-# Create an OBS bucket policy resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket policy resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket_policy" "test" {
   bucket = huaweicloud_obs_bucket.test.id
   policy = <<POLICY
@@ -232,7 +232,7 @@ POLICY
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an OBS bucket object resource:
 
 ```hcl
-# Create an OBS bucket object resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket object resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket_object" "test" {
   count = length(local.website_page_names)
 

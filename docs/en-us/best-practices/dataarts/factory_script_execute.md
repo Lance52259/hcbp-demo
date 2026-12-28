@@ -77,7 +77,7 @@ variable "workspace_name" {
   nullable    = false
 }
 
-# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Factory scripts and execute scripts
+# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Factory scripts and execute scripts
 # Query workspaces under the specified DataArts Studio instance.
 data "huaweicloud_dataarts_studio_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
@@ -114,7 +114,7 @@ variable "connection_name" {
   nullable    = false
 }
 
-# Get DLI data connection information in the DataArts Studio workspace under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Factory scripts
+# Get DLI data connection information in the DataArts Studio workspace under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Factory scripts
 # Query data connections in the workspace to obtain the DLI connection name.
 data "huaweicloud_dataarts_studio_data_connections" "test" {
   count = var.connection_name == "" ? 1 : 0
@@ -145,7 +145,7 @@ variable "dli_database_description" {
   default     = ""
 }
 
-# Create a DLI database resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) as the data source for the Factory script
+# Create a DLI database resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) as the data source for the Factory script
 # Create a DLI database as the data source for the script.
 resource "huaweicloud_dli_database" "test" {
   name        = var.dli_database_name
@@ -192,7 +192,7 @@ variable "dli_table_columns" {
   ]
 }
 
-# Create a DLI table resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) as the data source for the Factory script
+# Create a DLI table resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) as the data source for the Factory script
 # Create a DLI table as the data source for the script.
 resource "huaweicloud_dli_table" "test" {
   database_name = huaweicloud_dli_database.test.name
@@ -265,7 +265,7 @@ variable "script_content" {
   nullable    = false
 }
 
-# Create a DataArts Factory script resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DataArts Factory script resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 # Create a DataArts Factory script that queries the DLI table.
 resource "huaweicloud_dataarts_factory_script" "test" {
   depends_on = [
@@ -316,7 +316,7 @@ variable "script_execute_params" {
   }
 }
 
-# Execute a DataArts Factory script under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Execute a DataArts Factory script under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 # Execute the DataArts Factory script once.
 resource "huaweicloud_dataarts_factory_script_execute" "test" {
   depends_on = [

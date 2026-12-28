@@ -47,7 +47,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -80,7 +80,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -111,7 +111,7 @@ variable "dns_endpoint_direction" {
   default     = "inbound"
 }
 
-# Create a DNS endpoint resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DNS endpoint resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dns_endpoint" "test" {
   name      = var.dns_endpoint_name
   direction = var.dns_endpoint_direction

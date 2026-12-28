@@ -10,8 +10,8 @@
 
 ### 数据源
 
-- [可用区数据源（huaweicloud_availability_zones）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [专属主机类型数据源（huaweicloud_deh_types）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
+- [可用区数据源（data.huaweicloud_availability_zones）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [专属主机类型数据源（data.huaweicloud_deh_types）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
 
 ### 资源
 
@@ -170,4 +170,4 @@ instance_name = "tf_test_deh_instance"
 
 - [华为云DEH产品文档](https://support.huaweicloud.com/deh/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [实例最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/instance)
+- [DEH实例最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/instance)

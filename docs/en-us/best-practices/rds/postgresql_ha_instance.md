@@ -96,7 +96,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -124,7 +124,7 @@ variable "availability_zones" {
   }
 }
 
-# Query availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) < 1 ? 1 : 0
 }
@@ -156,7 +156,7 @@ variable "gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -220,7 +220,7 @@ variable "instance_flavor_memory" {
   default     = 8
 }
 
-# Query RDS flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Query RDS flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_rds_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -254,7 +254,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -276,7 +276,7 @@ variable "instance_db_port" {
   default     = 5432
 }
 
-# Create a security group rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "ingress"
@@ -306,7 +306,7 @@ variable "instance_password" {
   default     = ""
 }
 
-# Create a random password resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a random password resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "random_password" "test" {
   count = var.instance_password == "" ? 1 : 0
 
@@ -360,7 +360,7 @@ variable "instance_backup_keep_days" {
   type        = number
 }
 
-# Create an RDS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_instance" "test" {
   name                = var.instance_name
   flavor              = var.instance_flavor_id != "" ? var.instance_flavor_id : try(data.huaweicloud_rds_flavors.test[0].flavors[0].name, null)
@@ -426,7 +426,7 @@ variable "account_password" {
   default     = ""
 }
 
-# Create an RDS PostgreSQL account resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS PostgreSQL account resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_pg_account" "test" {
   instance_id = huaweicloud_rds_instance.test.id
   name        = var.account_name
@@ -444,7 +444,7 @@ resource "huaweicloud_rds_pg_account" "test" {
 Add the following script to the TF file to instruct Terraform to create an RDS PostgreSQL account privileges resource:
 
 ```hcl
-# Create an RDS PostgreSQL account privileges resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS PostgreSQL account privileges resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_pg_account_privileges" "test" {
   instance_id            = huaweicloud_rds_instance.test.id
   user_name              = huaweicloud_rds_pg_account.test.name
@@ -469,7 +469,7 @@ variable "database_name" {
   type        = string
 }
 
-# Create an RDS PostgreSQL database resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS PostgreSQL database resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_pg_database" "test" {
   instance_id = huaweicloud_rds_instance.test.id
   name        = var.database_name
@@ -490,7 +490,7 @@ variable "schema_name" {
   type        = string
 }
 
-# Create an RDS PostgreSQL schema resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS PostgreSQL schema resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_pg_schema" "test" {
   instance_id = huaweicloud_rds_instance.test.id
   db_name     = huaweicloud_rds_pg_database.test.name
@@ -515,7 +515,7 @@ variable "backup_name" {
   type        = string
 }
 
-# Create an RDS backup resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS backup resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_backup" "test" {
   instance_id = huaweicloud_rds_instance.test.id
   name        = var.backup_name

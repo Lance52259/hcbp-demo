@@ -41,7 +41,7 @@ variable "bms_instance_new_password" {
   sensitive   = true
 }
 
-# Create BMS instance password reset resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create BMS instance password reset resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_bms_instance_password_reset" "test" {
   server_id    = var.bms_instance_id
   new_password = var.bms_instance_new_password
@@ -94,4 +94,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud BMS Product Documentation](https://support.huaweicloud.com/bms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Reset Instance Password](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-reset-password)
+- [Best Practice Source Code Reference For BMS Reset Instance Password](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-reset-password)

@@ -112,4 +112,4 @@ enterprise_project_id = "0"
 
 - [华为云云连接产品文档](https://support.huaweicloud.com/cc/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [中心网络最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/central-network)
+- [CC中心网络最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/central-network)

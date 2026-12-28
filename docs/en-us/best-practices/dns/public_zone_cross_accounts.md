@@ -87,7 +87,7 @@ variable "main_domain_name" {
   type        = string
 }
 
-# Query DNS zones information that meets the conditions in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to create DNS zone authorization resources
+# Query DNS zones information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create DNS zone authorization resources
 data "huaweicloud_dns_zones" "test" {
   provider = huaweicloud.domain_master
 
@@ -113,7 +113,7 @@ variable "sub_domain_prefix" {
   type        = string
 }
 
-# Create DNS zone authorization resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create DNS zone authorization resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dns_zone_authorization" "test" {
   depends_on = [data.huaweicloud_dns_zones.test]
 
@@ -144,7 +144,7 @@ variable "recordset_ttl" {
   default     = 300
 }
 
-# Create DNS recordset resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for authorization verification
+# Create DNS recordset resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for authorization verification
 resource "huaweicloud_dns_recordset" "test" {
   provider = huaweicloud.domain_master
 
@@ -176,7 +176,7 @@ resource "huaweicloud_dns_recordset" "test" {
 Add the following script to the TF file to instruct Terraform to create DNS zone authorization verification resources:
 
 ```hcl
-# Create DNS zone authorization verify resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to verify the authorization
+# Create DNS zone authorization verify resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to verify the authorization
 resource "huaweicloud_dns_zone_authorization_verify" "test" {
   depends_on = [huaweicloud_dns_recordset.test]
 
@@ -195,7 +195,7 @@ resource "huaweicloud_dns_zone_authorization_verify" "test" {
 Add the following script to the TF file to instruct Terraform to create DNS public zone resources:
 
 ```hcl
-# Create DNS public zone resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create DNS public zone resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dns_zone" "test" {
   depends_on = [huaweicloud_dns_zone_authorization_verify.test]
 

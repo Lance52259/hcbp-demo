@@ -10,8 +10,8 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Availability Zones Data Source (huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [Dedicated Host Types Data Source (huaweicloud_deh_types)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
+- [Availability Zones Data Source (data.huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [Dedicated Host Types Data Source (data.huaweicloud_deh_types)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
 
 ### Resources
 
@@ -104,7 +104,7 @@ variable "deh_instance_auto_renew" {
   default     = "false"
 }
 
-# Create dedicated host instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create dedicated host instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_deh_instance" "test" {
   name                  = var.instance_name
   availability_zone     = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
@@ -170,4 +170,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud DEH Product Documentation](https://support.huaweicloud.com/deh/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/instance)
+- [Best Practice Source Code Reference For DEH Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/instance)

@@ -62,14 +62,14 @@ variable "target_bucket_name" {
   type        = string
 }
 
-# Create a source OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a source OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "source" {
   bucket        = var.source_bucket_name
   acl           = "private"
   force_destroy = true
 }
 
-# Create a target OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a target OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "target" {
   bucket        = var.target_bucket_name
   acl           = "private"
@@ -87,7 +87,7 @@ resource "huaweicloud_obs_bucket" "target" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create FunctionGraph functions:
 
 ```hcl
-# Get all FunctionGraph public dependency information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create FunctionGraph function resources
+# Get all FunctionGraph public dependency information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create FunctionGraph function resources
 data "huaweicloud_fgs_dependencies" "test" {
   type = "public"
   name = "pillow-7.1.2"
@@ -111,7 +111,7 @@ data "huaweicloud_fgs_dependency_versions" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create FunctionGraph EG triggers:
 
 ```hcl
-# Get all EventGrid event channel information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create FunctionGraph EG trigger resources
+# Get all EventGrid event channel information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create FunctionGraph EG trigger resources
 data "huaweicloud_eg_event_channels" "test" {
   provider_type = "OFFICIAL"
   name          = "default"
@@ -335,7 +335,7 @@ variable "function_description" {
   default     = ""
 }
 
-# Create a FunctionGraph function resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a FunctionGraph function resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_fgs_function" "test" {
   name        = var.function_name
   agency      = var.function_agency_name
@@ -393,7 +393,7 @@ variable "trigger_agency_name" {
   default     = "fgs_to_eg"
 }
 
-# Create a FunctionGraph EG trigger resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a FunctionGraph EG trigger resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_fgs_function_trigger" "test" {
   depends_on = [huaweicloud_obs_bucket.source]
 

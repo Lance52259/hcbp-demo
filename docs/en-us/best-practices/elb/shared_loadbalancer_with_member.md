@@ -88,7 +88,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Query all availability zone information in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -127,7 +127,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Query all ECS flavor information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all ECS flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -169,7 +169,7 @@ variable "instance_image_os" {
   default     = "Ubuntu"
 }
 
-# Query all IMS image information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all IMS image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -201,7 +201,7 @@ variable "vpc_cidr" {
   default     = "172.16.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying load balancer
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying load balancer
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -240,7 +240,7 @@ variable "subnet_dns_list" {
   default     = null
 }
 
-# Create a VPC subnet resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying load balancer
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying load balancer
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -267,7 +267,7 @@ variable "loadbalancer_name" {
   type        = string
 }
 
-# Create a Shared Load Balancer resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a Shared Load Balancer resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_loadbalancer" "test" {
   name          = var.loadbalancer_name
   vip_subnet_id = huaweicloud_vpc_subnet.test.ipv4_subnet_id
@@ -326,7 +326,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create an EIP resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create an EIP resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   count = var.is_associate_eip && var.eip_address == "" ? 1 : 0
 
@@ -358,7 +358,7 @@ resource "huaweicloud_vpc_eip" "test" {
 Add the following script to the TF file to instruct Terraform to associate an EIP with the load balancer:
 
 ```hcl
-# Create an EIP association resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create an EIP association resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eipv3_associate" "test" {
   count = var.is_associate_eip ? 1 : 0
 
@@ -426,7 +426,7 @@ variable "listener_server_certificate_certificate" {
   }
 }
 
-# Create a load balancer certificate resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a load balancer certificate resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_certificate" "test" {
   count = var.listener_protocol == "TERMINATED_HTTPS" && var.listener_default_tls_container_ref == "" ? 1 : 0
 
@@ -504,7 +504,7 @@ variable "listener_insert_headers" {
   nullable = false
 }
 
-# Create a listener resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a listener resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_listener" "test" {
   loadbalancer_id             = huaweicloud_lb_loadbalancer.test.id
   name                        = var.listener_name
@@ -584,7 +584,7 @@ variable "pool_persistence" {
   default = null
 }
 
-# Create a backend server group resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a backend server group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_pool" "test" {
   listener_id = huaweicloud_lb_listener.test.id
   name        = var.pool_name
@@ -625,7 +625,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying ECS instances
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying ECS instances
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -644,7 +644,7 @@ variable "instance_name" {
   type        = string
 }
 
-# Create an ECS instance resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create an ECS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name              = var.instance_name
   image_id          = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -697,7 +697,7 @@ variable "member_weight" {
   default     = 1
 }
 
-# Create a backend member resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a backend member resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_member" "test" {
   pool_id       = huaweicloud_lb_pool.test.id
   address       = huaweicloud_compute_instance.test.access_ip_v4
@@ -731,7 +731,7 @@ variable "security_group_rule_remote_ip_prefix" {
   default     = "100.125.0.0/16"
 }
 
-# Create a security group rule resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security group rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   direction         = "ingress"
   ethertype         = "IPv4"
@@ -809,7 +809,7 @@ variable "health_check_domain_name" {
   default     = null
 }
 
-# Create a health check resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a health check resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lb_monitor" "test" {
   pool_id        = huaweicloud_lb_pool.test.id
   name           = var.health_check_name

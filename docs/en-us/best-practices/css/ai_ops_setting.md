@@ -62,7 +62,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Query all availability zones in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for creating CSS cluster
+# Query all availability zones in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating CSS cluster
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -87,7 +87,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for deploying CSS cluster
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying CSS cluster
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -122,7 +122,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create VPC subnet resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for deploying CSS cluster
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying CSS cluster
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -147,7 +147,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for deploying CSS cluster
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying CSS cluster
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -170,7 +170,7 @@ variable "cluster_flavor" {
   nullable    = false
 }
 
-# Query all CSS flavor information in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for creating CSS cluster
+# Query all CSS flavor information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating CSS cluster
 data "huaweicloud_css_flavors" "test" {
   count = var.cluster_flavor == "" ? 1 : 0
 }
@@ -213,7 +213,7 @@ variable "cluster_volume_size" {
   default     = 40
 }
 
-# Create CSS cluster resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CSS cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_css_cluster" "test" {
   name              = var.cluster_name
   engine_version    = var.cluster_engine_version
@@ -271,7 +271,7 @@ variable "ai_ops_check_items" {
   default     = null
 }
 
-# Create CSS AI Ops setting resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CSS AI Ops setting resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_css_ai_ops_setting" "test" {
   cluster_id  = huaweicloud_css_cluster.test.id
   check_type  = var.ai_ops_check_type

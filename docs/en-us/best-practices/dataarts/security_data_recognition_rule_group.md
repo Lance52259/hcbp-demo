@@ -78,7 +78,7 @@ variable "workspace_name" {
   nullable    = false
 }
 
-# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create data recognition rule groups
+# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create data recognition rule groups
 # Query workspaces under the specified DataArts Studio instance.
 data "huaweicloud_dataarts_studio_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
@@ -126,7 +126,7 @@ variable "data_recognition_rule_count" {
   default     = 1
 }
 
-# Get data category information in the DataArts Studio workspace under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create data recognition rules
+# Get data category information in the DataArts Studio workspace under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create data recognition rules
 # Query data categories in the workspace to resolve category IDs for data recognition rules.
 data "huaweicloud_dataarts_security_data_categories" "test" {
   workspace_id = local.workspace_id
@@ -157,7 +157,7 @@ variable "rule_group_name" {
   nullable    = false
 }
 
-# Create DataArts data secrecy level resources under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) for data recognition rules
+# Create DataArts data secrecy level resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for data recognition rules
 # Create data secrecy levels for data recognition rules.
 resource "huaweicloud_dataarts_security_data_secrecy_level" "test" {
   count = var.data_recognition_rule_count
@@ -177,7 +177,7 @@ resource "huaweicloud_dataarts_security_data_secrecy_level" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create data recognition rule resources:
 
 ```hcl
-# Create DataArts data recognition rule resources under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create DataArts data recognition rule resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 # Create data recognition rules that will be grouped together.
 resource "huaweicloud_dataarts_security_data_recognition_rule" "test" {
   count = var.data_recognition_rule_count
@@ -219,7 +219,7 @@ variable "rule_group_description" {
   default     = ""
 }
 
-# Create a DataArts data recognition rule group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DataArts data recognition rule group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 # Create a data recognition rule group that contains the created rules.
 resource "huaweicloud_dataarts_security_data_recognition_rule_group" "test" {
   depends_on = [
@@ -245,7 +245,7 @@ resource "huaweicloud_dataarts_security_data_recognition_rule_group" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to query the created data recognition rule group information to verify the rule group creation result:
 
 ```hcl
-# Get DataArts data recognition rule group information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) to verify the rule group creation result
+# Get DataArts data recognition rule group information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) to verify the rule group creation result
 # Query the created rule group to verify the group metadata after creation.
 data "huaweicloud_dataarts_security_data_recognition_rule_groups" "test" {
   depends_on = [

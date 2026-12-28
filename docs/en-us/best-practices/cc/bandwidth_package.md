@@ -81,7 +81,7 @@ variable "bandwidth_package_tags" {
   }
 }
 
-# Create Cloud Connect bandwidth package resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Cloud Connect bandwidth package resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cc_bandwidth_package" "test" {
   name                  = var.bandwidth_package_name
   local_area_id         = var.local_area_id
@@ -151,4 +151,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Cloud Connect Product Documentation](https://support.huaweicloud.com/cc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Bandwidth Package](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/bandwidth-package)
+- [Best Practice Source Code Reference For CC Bandwidth Package](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/bandwidth-package)

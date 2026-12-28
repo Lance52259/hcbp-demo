@@ -95,7 +95,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating related resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating related resources
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -132,7 +132,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for cluster
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for cluster
 resource "huaweicloud_vpc" "test" {
   count = var.vpc_id == "" && var.subnet_id == "" ? 1 : 0
 
@@ -180,7 +180,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for cluster
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for cluster
 resource "huaweicloud_vpc_subnet" "test" {
   count = var.subnet_id == "" ? 1 : 0
 
@@ -241,7 +241,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create Elastic IP resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing public network access capability for cluster
+# Create Elastic IP resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing public network access capability for cluster
 resource "huaweicloud_vpc_eip" "test" {
   count = var.eip_address == "" ? 1 : 0
 
@@ -315,7 +315,7 @@ variable "delete_all_resources_on_terminal" {
   default     = true
 }
 
-# Create CCE cluster resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying and managing containerized applications
+# Create CCE cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying and managing containerized applications
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
   flavor_id              = var.cluster_flavor_id
@@ -371,7 +371,7 @@ variable "node_memory_size" {
   default     = 8
 }
 
-# Get all instance flavor information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating related resources
+# Get all instance flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating related resources
 data "huaweicloud_compute_flavors" "test" {
   count = var.node_flavor_id == "" ? 1 : 0
 
@@ -399,7 +399,7 @@ variable "keypair_name" {
   type        = string
 }
 
-# Create key pair resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for accessing the node
+# Create key pair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for accessing the node
 resource "huaweicloud_kps_keypair" "test" {
   name = var.keypair_name
 }
@@ -440,7 +440,7 @@ variable "data_volumes_configuration" {
   default = []
 }
 
-# Create CCE node resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing compute capacity to the cluster
+# Create CCE node resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing compute capacity to the cluster
 resource "huaweicloud_cce_node" "test" {
   cluster_id        = huaweicloud_cce_cluster.test.id
   name              = var.node_name

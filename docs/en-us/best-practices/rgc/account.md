@@ -67,7 +67,7 @@ variable "parent_organizational_unit_id" {
   type        = string
 }
 
-# Create account resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create account resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rgc_account" "test" {
   name                            = var.account_name
   email                           = var.account_email
@@ -139,4 +139,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud RGC Product Documentation](https://support.huaweicloud.com/rgc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Account](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/account)
+- [Best Practice Source Code Reference For RGC Account](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/account)

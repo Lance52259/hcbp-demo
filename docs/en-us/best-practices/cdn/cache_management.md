@@ -56,7 +56,7 @@ variable "enterprise_project_id" {
   default     = "0"
 }
 
-# Create CDN cache refresh resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CDN cache refresh resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cdn_cache_refresh" "test" {
   count = length(var.refresh_file_urls) > 0 ? 1 : 0
 
@@ -93,7 +93,7 @@ variable "preheat_urls" {
   }
 }
 
-# Create CDN cache preheat resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CDN cache preheat resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cdn_cache_preheat" "test" {
   count = length(var.preheat_urls) > 0 ? 1 : 0
 
@@ -163,4 +163,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CDN Product Documentation](https://support.huaweicloud.com/cdn/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Cache Management](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/cache-management)
+- [Best Practice Source Code Reference For CDN Cache Management](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/cache-management)

@@ -182,4 +182,4 @@ dashboard_extend_info = [
 
 - [华为云CES产品文档](https://support.huaweicloud.com/ces/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [仪表板最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/dashboard)
+- [CES仪表板最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/dashboard)

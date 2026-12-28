@@ -1,13 +1,27 @@
 ---
-description: 
-globs: 
+description: 华为云最佳实践中英双语文档生成与维护规则
+globs: docs/zh-cn/**/*.md,docs/en-us/**/*.md,templates/**/*.md
 alwaysApply: true
 ---
+# 生成顺序
+
+- 先根据 B 仓 `examples/` 脚本编写中文最佳实践正文，再翻译并约束英文正文。英文稿不得脱离中文独立创作，也不得臆造中文稿中不存在的资源、参数或步骤。
+- 导航先处理英文侧，再让中文侧跟随英文路径顺序。不要先改中文导航再反推英文顺序。
+- 中英文使用相同的 `{service}`、`{practice}` 文件名；仅标题与正文语言不同。
+
 # Markdown文档风格
 
-- 涉及概述的部分结合华为云提供的产品说明文档适当补充部分内容
+- 涉及产品介绍的部分结合华为云提供的产品说明文档适当补充部分内容
 - 涉及数据源/资源介绍的参数定义和介绍的部分严格按照对应脚本进行生成，不要凭空捏造不存在的参数定义
 - 注意文档中各个部分的排序，比如数据源/资源的顺序、参数顺序
+- 正文 H1：中文以「部署」开头且不以「最佳实践」结尾；英文以 `Deploy` 开头
+- 资源章节 H2 固定为 `## 相关资源/数据源` / `## Related Resources/Data Sources`，不随有无数据源改名
+- 导语和小节按实际资源三选一：同时有资源和数据源、只有资源、只有数据源。只有数据源时，英文导语使用复数 `main data sources`
+- 数据源显示名必须带 `data.` 前缀；资源显示名不带 `data.`。分类页和 SUMMARY 一句话只写产品语义，禁止出现 `huaweicloud_`、`data.`、`（data.）`、`(data.)`
+- 无 `region` 参数时，中文注释使用完整句 `region参数缺省时默认继承当前provider块中所指定的region`；英文注释使用完整句 `if the region parameter is omitted, it inherits the region specified in the current provider block`
+- 源码锚文本：中文 `{服务名}{场景}最佳实践源码参考`；英文 `Best Practice Source Code Reference For {ServiceName} {PracticeObject}`，且不含 `Deploy`
+- 准备工作链接：服务级实践用 `../../introductions/prepare_before_deploy.md`；嵌套实践用 `../../../introductions/prepare_before_deploy.md`
+- 同一 `variable "name"` 全文只声明一次
 
 # Terraform代码风格
 
@@ -16,9 +30,14 @@ alwaysApply: true
 # 公共部分
 
 - 每当提到需要生成最佳实践时，你需要参考的最佳实践脚本来源于该链接中的某个目录：@https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples
-- 每次生成最佳实践时，其脚本严格按照最佳实践生成模板 [best_practice.md](mdc:templates/best_practice.md) 的要求进行生成，不要自由发挥、胡编乱造，更不要自行新增标题。
-- 如果生成最佳实践时，其服务分类目录未创建，则根据对应服务在华为云上定义的简称生成一个全小写字母的目录。
-- 新增服务目录后在其中添加一个index.md文件，其内容严格按照模板 [category_index.md](mdc:templates/category_index.md) 的要求进行生成，不要自由发挥、胡编乱造，更不要自行新增标题。
-- 新增服务目录后将其跳转信息同步在 [README.md](mdc:docs/zh-cn/best-practices/README.md) 下的## 文档导航 一栏中，注意根据跳转链接的英文升序进行排列。
-- 如果生成最佳实践时其服务目录存在，则仅需在对应目录下的index.md 文件中的## 最佳实践列表 一栏添加对应最佳实践的跳转链接，注意根据跳转链接的英文升序进行排列。
-- 新增最佳实践时，注意同步更新 [SUMMARY.md](mdc:docs/zh-cn/SUMMARY.md) 中关于新最佳实践的跳转链接（如果缺失index的话也需要同步新增简介）。
+- 每次生成中文最佳实践时，严格按照 [best_practice.md](mdc:templates/best_practice.md) 生成，不要自由发挥、胡编乱造，更不要自行新增标题。
+- 每次生成英文最佳实践时，严格按照 [best_practice_en.md](mdc:templates/best_practice_en.md) 翻译和约束，不要自由发挥、胡编乱造，更不要自行新增标题。
+- 如果生成最佳实践时，其服务分类目录未创建，则根据对应服务在华为云上定义的简称生成一个全小写字母的目录，并同时创建中英 `index.md`。
+- 中文分类页严格按照 [category_index.md](mdc:templates/category_index.md) 生成；英文分类页严格按照 [category_index_en.md](mdc:templates/category_index_en.md) 生成。
+- 英文分类页标题使用 `## Best Practices Overview`、`## Best Practices List`、`## Reference Materials`。
+- 有子产品时，分类页使用 `###` 分组；已有分组必须保留，并把新条目插入匹配分组。SUMMARY 保持扁平列表，不加 `###`。
+- 新增服务目录后，将其跳转信息同步到中英 `best-practices/README.md` 的文档导航中。README 简介从对应语言 `index.md` 的「什么是 / What is」首段截取。
+- 如果服务目录已存在，则仅在对应 `index.md` 列表中添加本条实践，并同步更新中英 `SUMMARY.md`。
+- 英文 index / SUMMARY 中，同一服务下的实践按英文标题（与 H1 一致）大小写不敏感字母序排列；不要按 `{practice}.md` 文件名排序。Introduction / 简介（`index.md`）始终固定在该服务下第一项。
+- 中文 index / SUMMARY 的实践路径顺序跟随英文侧，不要按中文标题拼音或汉字顺序重排。
+- 中英 `SUMMARY.md` 一定存在，只定点插入，禁止整文件重写。

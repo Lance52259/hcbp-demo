@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy Migration Task](migration_task.md) - Introduces how to use Terraform to automatically deploy migration tasks, including querying availability zones and source servers, creating server templates, and creating migration tasks.
 * [Deploy Server Template](server_template.md) - Introduces how to use Terraform to automatically deploy server templates, including querying availability zones and creating server templates.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud SMS Product Documentation](https://support.huaweicloud.com/sms/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

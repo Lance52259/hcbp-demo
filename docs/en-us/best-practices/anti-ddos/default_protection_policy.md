@@ -37,7 +37,7 @@ variable "antiddos_traffic_threshold" {
   type        = number
 }
 
-# Create Anti-DDoS default protection policy resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Anti-DDoS default protection policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_antiddos_default_protection_policy" "test" {
   traffic_threshold = var.antiddos_traffic_threshold
 }

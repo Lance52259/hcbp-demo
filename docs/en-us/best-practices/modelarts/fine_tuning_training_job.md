@@ -56,7 +56,7 @@ variable "workspace_id" {
   description = "The existing workspace ID. Cannot be configured together with workspace_name."
 }
 
-# Create a ModelArts workspace resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts workspace resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_workspace" "test" {
   count = var.workspace_name != "" ? 1 : 0
 
@@ -105,7 +105,7 @@ variable "training_job_notification_events" {
   }
 }
 
-# Create an SMN topic resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SMN topic resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   count = var.topic_name != "" ? 1 : 0
 
@@ -241,7 +241,7 @@ variable "training_job_tags" {
   description = "The tags of the training job"
 }
 
-# Create a ModelArts fine-tuning training job resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts fine-tuning training job resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_training_job" "test" {
   kind       = "job"
   train_type = var.training_job_train_type

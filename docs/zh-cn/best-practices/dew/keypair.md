@@ -134,4 +134,4 @@ keypair_description = "This is a KPS keypair created by Terraform"
 
 - [华为云DEW产品文档](https://support.huaweicloud.com/dew/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [密钥对最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dew/kps-keypair)
+- [DEW密钥对最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dew/kps-keypair)

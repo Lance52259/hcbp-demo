@@ -62,7 +62,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling group related resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling group related resources
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -100,7 +100,7 @@ variable "configuration_flavor_memory_size" {
   default     = 4
 }
 
-# Get all instance flavor information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling group related resources
+# Get all instance flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling group related resources
 data "huaweicloud_compute_flavors" "test" {
   count = var.configuration_flavor_id == "" ? 1 : 0
 
@@ -141,7 +141,7 @@ variable "configuration_image_os" {
   default     = "Ubuntu"
 }
 
-# Get all image information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling group related resources
+# Get all image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling group related resources
 data "huaweicloud_images_images" "test" {
   count = var.configuration_image_id == "" ? 1 : 0
 
@@ -167,7 +167,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing security protection for scaling group
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing security protection for scaling group
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -194,7 +194,7 @@ variable "keypair_public_key" {
   default     = ""
 }
 
-# Create key pair resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for accessing AS instances
+# Create key pair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for accessing AS instances
 resource "huaweicloud_kps_keypair" "test" {
   name       = var.keypair_name
   public_key = var.keypair_public_key != "" ? var.keypair_public_key : null
@@ -251,7 +251,7 @@ variable "configuration_public_eip_settings" {
   default  = []
 }
 
-# Create AS configuration resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for defining templates for AS instances
+# Create AS configuration resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for defining templates for AS instances
 resource "huaweicloud_as_configuration" "test" {
   scaling_configuration_name = var.configuration_name
 
@@ -345,7 +345,7 @@ variable "scaling_group_vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for scaling group
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for scaling group
 resource "huaweicloud_vpc" "test" {
   count = var.scaling_group_vpc_id == "" && var.scaling_group_subnet_id == "" ? 1 : 0
 
@@ -394,7 +394,7 @@ variable "scaling_group_subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for scaling group
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for scaling group
 resource "huaweicloud_vpc_subnet" "test" {
   count = var.scaling_group_subnet_id == "" ? 1 : 0
 
@@ -452,7 +452,7 @@ variable "is_delete_scaling_group_instances" {
   default     = "yes"
 }
 
-# Create AS group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for managing AS instances
+# Create AS group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for managing AS instances
 resource "huaweicloud_as_group" "test" {
   scaling_group_name       = var.scaling_group_name
   scaling_configuration_id = huaweicloud_as_configuration.test.id

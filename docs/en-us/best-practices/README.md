@@ -341,27 +341,26 @@ Cloud Desktop (Workspace) is a cloud computing-based desktop virtualization serv
 
 ## Documentation Structure
 
-Each best practice document typically includes the following sections:
+Each best practice document includes the following sections:
 
-1. **Overview**
-   - Application scenarios
-   - Solution advantages
-   - Related products
+1. **Application Scenario**
+   - Introduces the problem this practice solves, using Huawei Cloud product context
+   - States the goal of automated deployment with Terraform
 
-2. **Resource Design**
-   - Resource inventory
-   - Architecture description
-   - Dependencies
+2. **Related Resources/Data Sources**
+   - Lists data sources, resources, and their dependencies according to the source scripts
+   - Data source display names include the `data.` prefix
 
-3. **Implementation Steps**
-   - Preparation work
-   - Detailed steps
-   - Verification testing
+3. **Operation Steps**
+   - Script preparation
+   - Creates data sources and resources in script order
+   - Preset input parameters (optional)
+   - Initializes and applies the Terraform configuration
 
-4. **Best Practices**
-   - Security recommendations
-   - Performance optimization
-   - Cost control
+4. **Reference Information**
+   - Huawei Cloud product documentation
+   - Huawei Cloud Provider documentation
+   - Best practice source code reference
 
 ## Usage Guide
 

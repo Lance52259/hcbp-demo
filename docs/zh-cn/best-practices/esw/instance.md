@@ -10,7 +10,7 @@
 
 ### 数据源
 
-- [ESW规格数据源（huaweicloud_esw_flavors）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/esw_flavors)
+- [ESW规格数据源（data.huaweicloud_esw_flavors）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/esw_flavors)
 
 ### 资源
 
@@ -227,4 +227,4 @@ esw_instance_ha_mode = "ha"
 
 - [华为云ESW产品文档](https://support.huaweicloud.com/esw/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [实例最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/esw/instance)
+- [ESW实例最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/esw/instance)

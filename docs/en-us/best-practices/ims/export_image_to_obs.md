@@ -10,7 +10,7 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Images Data Source (huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
+- [Images Data Source (data.huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
 
 ### Resources
 
@@ -207,4 +207,4 @@ After completing the above script configuration, execute the following steps to 
 - [Huawei Cloud IMS Product Documentation](https://support.huaweicloud.com/ims/index.html)
 - [Huawei Cloud OBS Product Documentation](https://support.huaweicloud.com/obs/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Export Image to OBS](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ims/export-image-to-obs)
+- [Best Practice Source Code Reference For IMS Export Image to OBS](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ims/export-image-to-obs)

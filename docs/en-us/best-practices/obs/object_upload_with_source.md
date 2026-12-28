@@ -67,7 +67,7 @@ variable "key_usage" {
   default     = "ENCRYPT_DECRYPT"
 }
 
-# Create a KMS key resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a KMS key resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kms_key" "test" {
   count = var.bucket_encryption && var.bucket_encryption_key_id == "" ? 1 : 0
 
@@ -154,7 +154,7 @@ variable "object_upload_content" {
   type        = string
 }
 
-# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "test" {
   bucket        = var.bucket_name
   storage_class = var.bucket_storage_class
@@ -200,7 +200,7 @@ resource "huaweicloud_obs_bucket" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an OBS bucket object resource:
 
 ```hcl
-# Create an OBS bucket object resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket object resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket_object" "test" {
   bucket = huaweicloud_obs_bucket.test.id
   key    = local.upload_zip_file_name

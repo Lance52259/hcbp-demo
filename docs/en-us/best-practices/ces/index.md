@@ -6,13 +6,13 @@ Cloud Eye Service (CES) is a monitoring and alarm service provided by Huawei Clo
 
 CES service provides real-time monitoring, historical data query, alarm management, custom monitoring and other functions, supports multiple alarm notification methods, including email, SMS, HTTP/HTTPS callback, etc., with high availability and high reliability. Through CES service, enterprises can fully grasp the running status of cloud resources, achieve proactive operation and intelligent alarm, improve business availability and user experience.
 
-## Best Practice Overview
+## Best Practices Overview
 
 This section provides best practice examples for using Terraform to automatically deploy and manage Huawei Cloud Cloud Eye Service (CES) resources, helping you understand how to efficiently manage CES resources on the cloud using Infrastructure as Code (IaC).
 
 Through the best practices in this section, you can learn the deployment process of main CES resources. These best practices will help you quickly get started with CES automated deployment and lay a solid foundation for subsequent CES management and operation work.
 
-## Best Practice List
+## Best Practices List
 
 This section contains the following best practices:
 

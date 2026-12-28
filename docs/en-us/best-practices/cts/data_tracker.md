@@ -48,14 +48,14 @@ variable "transfer_bucket_name" {
   type        = string
 }
 
-# Create a source OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a source OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "source" {
   bucket        = var.source_bucket_name
   acl           = "private"
   force_destroy = true
 }
 
-# Create a transfer OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a transfer OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "transfer" {
   bucket        = var.transfer_bucket_name
   acl           = "private"
@@ -108,7 +108,7 @@ variable "is_lts_enabled" {
   default     = true
 }
 
-# Create a CTS data tracker resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CTS data tracker resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cts_data_tracker" "test" {
   depends_on = [
     huaweicloud_obs_bucket.source,

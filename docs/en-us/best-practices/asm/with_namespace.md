@@ -56,7 +56,7 @@ variable "namespace_name" {
   }
 }
 
-# Create CCE namespace resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for ASM mesh sidecar injection
+# Create CCE namespace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for ASM mesh sidecar injection
 resource "huaweicloud_cce_namespace" "test" {
   count = length(var.namespaces) == 0 ? 1 : 0
 
@@ -105,7 +105,7 @@ variable "node_id" {
   type        = string
 }
 
-# Create ASM mesh resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create ASM mesh resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_asm_mesh" "test" {
   name    = var.mesh_name
   type    = var.mesh_type

@@ -58,7 +58,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -93,7 +93,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -120,7 +120,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create DCS instances
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create DCS instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -152,7 +152,7 @@ variable "instance_engine_version" {
   default     = "7.0"
 }
 
-# Get all DCS flavor information that meets the conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create DCS instances
+# Get all DCS flavor information that meets the conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create DCS instances
 data "huaweicloud_dcs_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -215,7 +215,7 @@ variable "auto_renew" {
   default     = "false"
 }
 
-# Create a DCS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DCS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dcs_instance" "test" {
   name                  = var.instance_name
   engine                = "Redis"

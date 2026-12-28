@@ -61,7 +61,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Query all availability zones in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the DBSS instance
+# Query all availability zones in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the DBSS instance
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -86,7 +86,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DBSS instance
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DBSS instance
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -121,7 +121,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DBSS instance
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DBSS instance
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -146,7 +146,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DBSS instance
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DBSS instance
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -169,7 +169,7 @@ variable "instance_flavor" {
   nullable    = false
 }
 
-# Query all DBSS flavors in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the DBSS instance
+# Query all DBSS flavors in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the DBSS instance
 data "huaweicloud_dbss_flavors" "test" {
   count = var.instance_flavor == "" ? 1 : 0
 }
@@ -259,7 +259,7 @@ locals {
   )
 }
 
-# Create a DBSS instance resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a DBSS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dbss_instance" "test" {
   name                  = var.instance_name
   availability_zone     = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test[0].names[0], null) : var.availability_zone
@@ -341,7 +341,7 @@ variable "database_charset" {
   default     = "UTF8"
 }
 
-# Create an ECS self-built database resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create an ECS self-built database resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dbss_ecs_database" "test" {
   instance_id = huaweicloud_dbss_instance.test.instance_id
   name        = var.database_name

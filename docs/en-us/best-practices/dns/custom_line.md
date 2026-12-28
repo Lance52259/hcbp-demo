@@ -42,7 +42,7 @@ variable "dns_custom_line_ip_segments" {
   type        = list(string)
 }
 
-# Create a DNS custom line resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DNS custom line resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dns_custom_line" "test" {
   name        = var.dns_custom_line_name
   ip_segments = var.dns_custom_line_ip_segments

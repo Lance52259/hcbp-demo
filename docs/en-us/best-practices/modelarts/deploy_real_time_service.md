@@ -6,7 +6,7 @@ The ModelArts online inference service supports deploying trained models as real
 
 This best practice applies to deploying a real-time inference service on a ModelArts dedicated resource pool, covering V2 resource pool query, online inference service creation, instance group and unit configuration, runtime configuration, upgrade strategy, and log configuration. This best practice introduces how to use Terraform to automatically deploy the above resources and manage real-time inference services with Infrastructure as Code.
 
-## Related Resources and Data Sources
+## Related Resources/Data Sources
 
 This best practice involves the following main resources and data sources:
 
@@ -42,7 +42,7 @@ variable "service_group_pool_id" {
   description = "The ID of the dedicated resource pool for the instance group"
 }
 
-# Query ModelArts V2 resource pool information in the specified region (inherits the region from the current provider block when the region parameter is omitted), used to obtain workspace ID and instance group pool_id
+# Query ModelArts V2 resource pool information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to obtain workspace ID and instance group pool_id
 data "huaweicloud_modelartsv2_resource_pools" "test" {}
 
 locals {
@@ -216,7 +216,7 @@ variable "service_tags" {
   description = "The key/value tags to associate with the service"
 }
 
-# Create a ModelArts V2 real-time inference service resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a ModelArts V2 real-time inference service resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelartsv2_service" "test" {
   name         = var.service_name
   version      = var.service_version

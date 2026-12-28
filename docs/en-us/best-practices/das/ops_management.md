@@ -51,7 +51,7 @@ variable "ops_group_description" {
   type        = string
 }
 
-# Create an instance group resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create an instance group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_instance_group" "test" {
   datastore_type = var.ops_datastore_type
   group_name     = var.ops_group_name
@@ -74,7 +74,7 @@ variable "ops_group_instance_ids" {
   type        = list(string)
 }
 
-# Create an instance group assign resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create an instance group assign resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_instance_group_assign" "test" {
   group_id     = huaweicloud_das_instance_group.test.id
   instance_ids = var.ops_group_instance_ids
@@ -141,7 +141,7 @@ variable "ops_email_obs_bucket_name" {
   default     = null
 }
 
-# Create an email template resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create an email template resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_email_template" "test" {
   datastore_type  = var.ops_datastore_type
   name            = var.ops_email_template_name
@@ -182,7 +182,7 @@ variable "ops_email_subscribe" {
   type        = bool
 }
 
-# Create an email templates batch action resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create an email templates batch action resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_email_templates_batch_action" "test" {
   subscribe          = var.ops_email_subscribe
   email_template_ids = [huaweicloud_das_email_template.test.id]

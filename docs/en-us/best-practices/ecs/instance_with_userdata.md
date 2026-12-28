@@ -83,7 +83,7 @@ variable "keypair_public_key" {
   default     = null
 }
 
-# Create a key pair resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a key pair resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kps_keypair" "test" {
   name       = var.keypair_name
   public_key = var.keypair_public_key
@@ -123,7 +123,7 @@ variable "security_group_names" {
   nullable    = false
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   image_id           = var.instance_image_id == "" ? try(data.huaweicloud_images_images.test[0].images[0].id, null) : var.instance_image_id

@@ -56,7 +56,7 @@ variable "server_template_name" {
   type        = string
 }
 
-# Create server template resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create server template resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sms_server_template" "test" {
   name              = var.server_template_name
   availability_zone = try(data.huaweicloud_availability_zones.test.names[0], null)
@@ -108,4 +108,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SMS Product Documentation](https://support.huaweicloud.com/sms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Server Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/sms/server-template)
+- [Best Practice Source Code Reference For SMS Server Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/sms/server-template)

@@ -37,7 +37,7 @@ variable "namespace_name" {
   type        = string
 }
 
-# Create CCI namespace resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI namespace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_namespace" "test" {
   name = var.namespace_name
 }
@@ -92,7 +92,7 @@ variable "image_pull_secret_name" {
   default     = "imagepull-secret"
 }
 
-# Create CCI stateless workload resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI stateless workload resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_deployment" "test" {
   namespace = huaweicloud_cciv2_namespace.test.name
   name      = var.deployment_name
@@ -202,4 +202,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CCI Product Documentation](https://support.huaweicloud.com/cci/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Stateless Workload](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/deployment)
+- [Best Practice Source Code Reference For CCI Stateless Workload](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/deployment)

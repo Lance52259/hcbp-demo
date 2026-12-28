@@ -45,7 +45,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create SMN topic resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create SMN topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.smn_topic_name
   enterprise_project_id = var.enterprise_project_id
@@ -136,7 +136,7 @@ variable "alarm_rule_effective_timezone" {
   default     = null
 }
 
-# Create CES alarm rule resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create CES alarm rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ces_alarmrule" "test" {
   alarm_name            = var.alarm_rule_name
   alarm_description     = var.alarm_rule_description
@@ -272,4 +272,4 @@ After completing the above script configuration, execute the following steps to 
 - [Huawei Cloud SMN Product Documentation](https://support.huaweicloud.com/smn/index.html)
 - [Huawei Cloud CES Product Documentation](https://support.huaweicloud.com/ces/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For CES Event Alarm Rule](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/ces-event-alarm-rule)
+- [Best Practice Source Code Reference For SMN CES Event Alarm Rule](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/ces-event-alarm-rule)

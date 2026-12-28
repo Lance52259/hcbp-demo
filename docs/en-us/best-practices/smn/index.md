@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy Message Publish](publish_message.md) - Introduces how to use Terraform to automatically deploy message publishing, including creating SMN topics, subscriptions, message templates (optional), and publishing messages.
 * [Deploy Topic with AOM Alarm Notification](topic_with_aom_alarm_notification.md) - Introduces how to use Terraform to automatically deploy topics with AOM alarm notifications, including creating SMN topics, LTS log groups and streams, SMN log tank configuration, and AOM alarm action rule configuration.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud SMN Product Documentation](https://support.huaweicloud.com/smn/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

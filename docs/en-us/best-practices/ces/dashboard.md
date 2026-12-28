@@ -70,7 +70,7 @@ variable "is_favorite" {
   default     = false
 }
 
-# Create CES dashboard resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CES dashboard resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ces_dashboard" "test" {
   name           = var.dashboard_name
   row_widget_num = var.dashboard_row_widget_num
@@ -182,4 +182,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CES Product Documentation](https://support.huaweicloud.com/ces/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Dashboard](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/dashboard)
+- [Best Practice Source Code Reference For CES Dashboard](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/dashboard)

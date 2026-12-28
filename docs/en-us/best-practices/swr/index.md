@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy Repository](repository.md) - Introduces how to use Terraform to automatically deploy image repositories, including creating organizations and creating image repositories.
 * [Deploy Retention Policy](retention_policy.md) - Introduces how to use Terraform to automatically deploy retention policies, including creating organizations, creating image repositories, and configuring image retention policies.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud SWR Product Documentation](https://support.huaweicloud.com/swr/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

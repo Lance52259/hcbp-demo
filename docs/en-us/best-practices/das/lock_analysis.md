@@ -52,7 +52,7 @@ variable "full_dead_lock_retention_hours" {
   default     = null
 }
 
-# Create a full dead lock switch resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a full dead lock switch resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_full_dead_lock_switch" "test" {
   instance_id = var.lock_analysis_instance_id
 
@@ -86,7 +86,7 @@ variable "lock_analysis_datastore_type" {
   default     = "MySQL"
 }
 
-# Create a history transaction switch resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a history transaction switch resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_history_transaction_switch" "test" {
   instance_id    = var.lock_analysis_instance_id
   status         = var.history_transaction_status
@@ -157,7 +157,7 @@ variable "history_transaction_last_sec_max" {
   default     = 100
 }
 
-# Create a history transaction export task resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a history transaction export task resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_history_transaction_export_task" "test" {
   instance_id = var.lock_analysis_instance_id
   bucket_name = var.history_transaction_bucket_name

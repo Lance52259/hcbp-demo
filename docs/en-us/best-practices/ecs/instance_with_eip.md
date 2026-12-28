@@ -79,7 +79,7 @@ After completing the above steps, continue with the subsequent steps of this bes
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create security group rule resources:
 
 ```hcl
-# Create a security group rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "egress"
@@ -137,7 +137,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create an EIP resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EIP resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   count = var.associate_eip_address == "" ? 1 : 0
 
@@ -175,7 +175,7 @@ resource "huaweicloud_vpc_eip" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an EIP binding resource:
 
 ```hcl
-# Create an EIP binding resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EIP binding resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_eip_associate" "test" {
   instance_id = huaweicloud_compute_instance.test.id
   public_ip   = var.associate_eip_address == "" ? try(huaweicloud_vpc_eip.test[0].address, null) : var.associate_eip_address

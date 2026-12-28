@@ -60,7 +60,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Query all availability zone information in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -99,7 +99,7 @@ variable "instance_memory_size" {
   default     = 4
 }
 
-# Query all ECS flavor information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all ECS flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -141,7 +141,7 @@ variable "instance_image_os" {
   default     = "Ubuntu"
 }
 
-# Query all IMS image information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all IMS image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -173,7 +173,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying ECS instances
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying ECS instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -198,7 +198,7 @@ variable "subnet_configurations" {
   }))
 }
 
-# Create multiple VPC subnet resources in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying ECS instances
+# Create multiple VPC subnet resources in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying ECS instances
 resource "huaweicloud_vpc_subnet" "test" {
   count = length(var.subnet_configurations)
 
@@ -228,7 +228,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying ECS instances
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying ECS instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -255,7 +255,7 @@ variable "instance_admin_password" {
   sensitive   = true
 }
 
-# Create an ECS instance resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create an ECS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   image_id           = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -318,7 +318,7 @@ variable "attached_security_group_ids" {
   default     = null
 }
 
-# Create a network interface attachment resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a network interface attachment resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_interface_attach" "test" {
   instance_id        = huaweicloud_compute_instance.test.id
   network_id         = var.attached_network_id != "" ? var.attached_network_id : try(huaweicloud_vpc_subnet.test[1].id, null)

@@ -10,9 +10,9 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Availability Zones Data Source (huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [Dedicated Host Types Data Source (huaweicloud_deh_types)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
-- [Images Data Source (huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
+- [Availability Zones Data Source (data.huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [Dedicated Host Types Data Source (data.huaweicloud_deh_types)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_types)
+- [Images Data Source (data.huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
 
 ### Resources
 
@@ -131,7 +131,7 @@ variable "deh_instance_auto_renew" {
   default     = "false"
 }
 
-# Create dedicated host instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create dedicated host instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_deh_instance" "test" {
   name                  = var.deh_instance_name
   availability_zone     = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
@@ -255,7 +255,7 @@ variable "ecs_instance_admin_pass" {
   sensitive   = true
 }
 
-# Create ECS instance resource associated with dedicated host in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create ECS instance resource associated with dedicated host in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.ecs_instance_name
   availability_zone  = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
@@ -338,4 +338,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud DEH Product Documentation](https://support.huaweicloud.com/deh/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Associate ECS Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/associate-ecs-instance)
+- [Best Practice Source Code Reference For DEH Associate ECS Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/associate-ecs-instance)

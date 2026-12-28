@@ -186,7 +186,7 @@ variable "domain_tags" {
   default     = {}
 }
 
-# Create CDN domain resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CDN domain resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cdn_domain" "test" {
   name         = var.domain_name
   type         = var.domain_type
@@ -359,4 +359,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CDN Product Documentation](https://support.huaweicloud.com/cdn/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For HTTPS and Cache Domain](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/domain-with-https-and-cache)
+- [Best Practice Source Code Reference For CDN HTTPS and Cache Domain](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/domain-with-https-and-cache)

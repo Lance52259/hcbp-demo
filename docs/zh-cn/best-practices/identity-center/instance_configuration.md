@@ -10,7 +10,7 @@
 
 ### 数据源
 
-- [身份中心实例数据源（huaweicloud_identitycenter_instance）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identitycenter_instance)
+- [身份中心实例数据源（data.huaweicloud_identitycenter_instance）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identitycenter_instance)
 
 ### 资源
 
@@ -250,4 +250,4 @@ configuration_max_authentication_age      = "PT12H"
 
 - [华为云Identity Center产品文档](https://support.huaweicloud.com/identity-center/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [实例配置最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/identity-center/instance-configuration)
+- [身份中心实例配置最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/identity-center/instance-configuration)

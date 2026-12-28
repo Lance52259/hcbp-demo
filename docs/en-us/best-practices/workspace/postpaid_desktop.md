@@ -79,7 +79,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create cloud desktop instances
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create cloud desktop instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -117,7 +117,7 @@ variable "desktop_flavor_memory_size" {
   default     = 8
 }
 
-# Get all cloud desktop flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) that meets specific conditions, used to create cloud desktop instances
+# Get all cloud desktop flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) that meets specific conditions, used to create cloud desktop instances
 data "huaweicloud_workspace_flavors" "test" {
   count = var.desktop_flavor_id == "" ? 1 : 0
 
@@ -158,7 +158,7 @@ variable "desktop_image_visibility" {
   default     = "market"
 }
 
-# Get all cloud desktop image information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) that meets specific conditions, used to create cloud desktop instances
+# Get all cloud desktop image information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) that meets specific conditions, used to create cloud desktop instances
 data "huaweicloud_images_images" "test" {
   count = var.desktop_image_id == "" ? 1 : 0
 
@@ -179,7 +179,7 @@ data "huaweicloud_images_images" "test" {
 Add the following script to the TF file to instruct Terraform to query the current cloud desktop service status:
 
 ```hcl
-# Get cloud desktop service status information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to determine whether to create related network resources
+# Get cloud desktop service status information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to determine whether to create related network resources
 data "huaweicloud_workspace_service" "test" {}
 ```
 
@@ -201,7 +201,7 @@ variable "vpc_cidr" {
   type        = string
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
 resource "huaweicloud_vpc" "test" {
   count = data.huaweicloud_workspace_service.test.status == "CLOSED" ? 1 : 0
 
@@ -237,7 +237,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
 resource "huaweicloud_vpc_subnet" "test" {
   count = data.huaweicloud_workspace_service.test.status == "CLOSED" ? 1 : 0
 
@@ -260,7 +260,7 @@ resource "huaweicloud_vpc_subnet" "test" {
 Add the following script to the TF file to instruct Terraform to conditionally create cloud desktop service resources based on cloud desktop service status:
 
 ```hcl
-# Create a cloud desktop service resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
+# Create a cloud desktop service resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
 resource "huaweicloud_workspace_service" "test" {
   count = data.huaweicloud_workspace_service.test.status == "CLOSED" ? 1 : 0
 
@@ -288,7 +288,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
 resource "huaweicloud_networking_secgroup" "test" {
   count = data.huaweicloud_workspace_service.test.status == "CLOSED" ? 1 : 0
 
@@ -307,7 +307,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 Add the following script to the TF file to instruct Terraform to conditionally create security group rule resources based on cloud desktop service status:
 
 ```hcl
-# Create a security group rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
+# Create a security group rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) conditionally based on cloud desktop service status, used to deploy cloud desktop instances
 resource "huaweicloud_networking_secgroup_rule" "test" {
   count = data.huaweicloud_workspace_service.test.status == "CLOSED" ? 1 : 0
 
@@ -342,7 +342,7 @@ variable "desktop_user_email" {
   type        = string
 }
 
-# Create a cloud desktop user resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy cloud desktop instances
+# Create a cloud desktop user resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy cloud desktop instances
 resource "huaweicloud_workspace_user" "test" {
   depends_on = [huaweicloud_workspace_service.test]
 
@@ -408,7 +408,7 @@ variable "desktop_data_volumes" {
   ]
 }
 
-# Create a cloud desktop instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a cloud desktop instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_desktop" "test" {
   depends_on = [huaweicloud_workspace_user.test]
 

@@ -10,7 +10,7 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Identity Center Instance Data Source (huaweicloud_identitycenter_instance)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identitycenter_instance)
+- [Identity Center Instance Data Source (data.huaweicloud_identitycenter_instance)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identitycenter_instance)
 
 ### Resources
 
@@ -49,7 +49,7 @@ variable "is_instance_create" {
   default     = true
 }
 
-# Get Identity Center instance information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for creating groups
+# Get Identity Center instance information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating groups
 data "huaweicloud_identitycenter_instance" "test" {
   count = var.is_instance_create ? 0 : 1
 }
@@ -74,7 +74,7 @@ variable "region_name" {
   type        = string
 }
 
-# Create Identity Center registered region resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Identity Center registered region resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identitycenter_registered_region" "test" {
   count = var.is_instance_create ? var.is_region_need_register ? 1 : 0 : 0
 
@@ -97,7 +97,7 @@ variable "instance_store_id_alias" {
   default     = ""
 }
 
-# Create Identity Center instance resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Identity Center instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identitycenter_instance" "test" {
   count = var.is_instance_create ? 1 : 0
 
@@ -128,7 +128,7 @@ variable "group_description" {
   default     = ""
 }
 
-# Create Identity Center group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Identity Center group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identitycenter_group" "test" {
   identity_store_id = var.is_instance_create ? huaweicloud_identitycenter_instance.test[0].identity_store_id : data.huaweicloud_identitycenter_instance.test[0].identity_store_id
   name              = var.group_name
@@ -189,4 +189,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Identity Center Product Documentation](https://support.huaweicloud.com/identity-center/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/identity-center/group)
+- [Best Practice Source Code Reference For Identity Center Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/identity-center/group)

@@ -41,7 +41,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Create cloud bastion host change instance type resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create cloud bastion host change instance type resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbh_change_instance_type" "test" {
   server_id         = var.server_id
   availability_zone = var.availability_zone
@@ -93,4 +93,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Cloud Bastion Host Product Documentation](https://support.huaweicloud.com/cbh/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Change Instance Type](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cbh/change-instance-type)
+- [Best Practice Source Code Reference For Cloud Bastion Host Change Instance Type](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cbh/change-instance-type)

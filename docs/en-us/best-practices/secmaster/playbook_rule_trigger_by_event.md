@@ -87,7 +87,7 @@ variable "workspace_name" {
   }
 }
 
-# Query all workspace information that meets the conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating security playbook resources
+# Query all workspace information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating security playbook resources
 data "huaweicloud_secmaster_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
 
@@ -109,7 +109,7 @@ variable "playbook_name" {
   type        = string
 }
 
-# Create a security playbook resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   name         = var.playbook_name
@@ -133,7 +133,7 @@ resource "huaweicloud_secmaster_playbook" "test" {
 Add the following script to the TF file to instruct Terraform to query data class information:
 
 ```hcl
-# Query all data class information in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating security playbook version resources
+# Query all data class information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating security playbook version resources
 data "huaweicloud_secmaster_data_classes" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
 }
@@ -147,7 +147,7 @@ data "huaweicloud_secmaster_data_classes" "test" {
 Add the following script to the TF file to instruct Terraform to create a security playbook version resource:
 
 ```hcl
-# Create a security playbook version resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook version resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_version" "test" {
   workspace_id      = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   playbook_id       = huaweicloud_secmaster_playbook.test.id
@@ -202,7 +202,7 @@ variable "rule_conditions" {
   }
 }
 
-# Create a security playbook rule resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_rule" "test" {
   workspace_id    = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   version_id      = huaweicloud_secmaster_playbook_version.test.id
@@ -248,7 +248,7 @@ resource "huaweicloud_secmaster_playbook_rule" "test" {
 Add the following script to the TF file to instruct Terraform to query workflow information:
 
 ```hcl
-# Query all workflow information that meets the conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating security playbook action resources
+# Query all workflow information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating security playbook action resources
 data "huaweicloud_secmaster_workflows" "test" {
   workspace_id  = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   data_class_id = try(data.huaweicloud_secmaster_data_classes.test.data_classes[0].id, null)
@@ -264,7 +264,7 @@ data "huaweicloud_secmaster_workflows" "test" {
 Add the following script to the TF file to instruct Terraform to create a security playbook action resource:
 
 ```hcl
-# Create a security playbook action resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook action resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_action" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   version_id   = huaweicloud_secmaster_playbook_version.test.id
@@ -299,7 +299,7 @@ resource "huaweicloud_secmaster_playbook_action" "test" {
 Add the following script to the TF file to instruct Terraform to create a security playbook version action resource:
 
 ```hcl
-# Create a security playbook version action resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook version action resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_version_action" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   version_id   = huaweicloud_secmaster_playbook_version.test.id
@@ -335,7 +335,7 @@ variable "approval_content" {
   default     = "Approved for production use"
 }
 
-# Create a security playbook approval resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook approval resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_approval" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   version_id   = huaweicloud_secmaster_playbook_version.test.id
@@ -368,7 +368,7 @@ resource "huaweicloud_secmaster_playbook_approval" "test" {
 Add the following script to the TF file to instruct Terraform to create a security playbook enable resource:
 
 ```hcl
-# Create a security playbook enable resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a security playbook enable resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_playbook_enable" "test" {
   workspace_id      = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_secmaster_workspaces.test[0].workspaces[0].id, null)
   playbook_id       = huaweicloud_secmaster_playbook.test.id

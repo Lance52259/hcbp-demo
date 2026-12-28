@@ -57,7 +57,7 @@ variable "enterprise_project_id" {
   default     = ""
 }
 
-# Create Log Tank Service log group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name            = var.lts_group_name
   ttl_in_days           = 30
@@ -80,7 +80,7 @@ variable "lts_stream_name" {
   type        = string
 }
 
-# Create Log Tank Service log stream resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log stream resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id              = huaweicloud_lts_group.test.id
   stream_name           = var.lts_stream_name
@@ -103,7 +103,7 @@ variable "smn_topic_name" {
   type        = string
 }
 
-# Create Simple Message Notification topic resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.smn_topic_name
   enterprise_project_id = var.enterprise_project_id != "" ? var.enterprise_project_id : null
@@ -119,7 +119,7 @@ resource "huaweicloud_smn_topic" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create a Simple Message Notification log tank resource:
 
 ```hcl
-# Create Simple Message Notification log tank resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification log tank resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_logtank" "test" {
   topic_urn     = huaweicloud_smn_topic.test.topic_urn
   log_group_id  = huaweicloud_lts_group.test.id
@@ -154,7 +154,7 @@ variable "alarm_action_rule_type" {
   default     = "1"
 }
 
-# Create AOM alarm action rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm action rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_alarm_action_rule" "test" {
   name                  = var.alarm_action_rule_name
   user_name             = var.alarm_action_rule_user_name
@@ -229,7 +229,7 @@ variable "alarm_group_rule_condition_matching_rules" {
   ]
 }
 
-# Create AOM alarm group rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm group rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_alarm_group_rule" "test" {
   depends_on = [huaweicloud_aom_alarm_action_rule.test]
 
@@ -304,7 +304,7 @@ variable "alarm_rule_trigger_conditions" {
   }))
 }
 
-# Create AOM alarm rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aomv4_alarm_rule" "test" {
   name             = var.alarm_rule_name
   type             = "metric"

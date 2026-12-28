@@ -67,7 +67,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating ECS instance resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instance resources
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -103,7 +103,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Get all ECS flavor information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating ECS instances
+# Get all ECS flavor information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -144,7 +144,7 @@ variable "instance_image_visibility" {
   default     = "public"
 }
 
-# Get all image information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating ECS instances
+# Get all image information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -171,7 +171,7 @@ variable "sdrs_domain_name" {
   default     = null
 }
 
-# Get all SDRS domain information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating SDRS protection groups
+# Get all SDRS domain information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating SDRS protection groups
 data "huaweicloud_sdrs_domain" "test" {
   name = var.sdrs_domain_name
 }
@@ -196,7 +196,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -229,7 +229,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -256,7 +256,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -277,7 +277,7 @@ variable "ecs_instance_name" {
   type        = string
 }
 
-# Create ECS instance resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create ECS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.ecs_instance_name
   availability_zone  = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test.names[0], null) : var.availability_zone
@@ -329,7 +329,7 @@ variable "target_availability_zone" {
   default     = ""
 }
 
-# Create SDRS protection group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create SDRS protection group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sdrs_protection_group" "test" {
   name                     = var.protection_group_name
   source_availability_zone = var.source_availability_zone != "" ? var.source_availability_zone : try(data.huaweicloud_availability_zones.test.names[0], null)
@@ -392,7 +392,7 @@ variable "protected_instance_tags" {
   default     = null
 }
 
-# Create SDRS protected instance resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create SDRS protected instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sdrs_protected_instance" "test" {
   name                 = var.protected_instance_name
   group_id             = huaweicloud_sdrs_protection_group.test.id

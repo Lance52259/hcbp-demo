@@ -10,7 +10,7 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [ESW Flavors Data Source (huaweicloud_esw_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/esw_flavors)
+- [ESW Flavors Data Source (data.huaweicloud_esw_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/esw_flavors)
 
 ### Resources
 
@@ -326,4 +326,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud ESW Product Documentation](https://support.huaweicloud.com/esw/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Connection with Virtual Port Binding](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/esw/connection-vport-bind)
+- [Best Practice Source Code Reference For ESW Connection with Virtual Port Binding](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/esw/connection-vport-bind)

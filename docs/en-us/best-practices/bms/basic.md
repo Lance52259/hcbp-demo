@@ -64,7 +64,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Query all availability zone information in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create BMS instances
+# Query all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create BMS instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -89,7 +89,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy BMS instances
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy BMS instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -122,7 +122,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy BMS instances
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy BMS instances
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -147,7 +147,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy BMS instances
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy BMS instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -169,7 +169,7 @@ variable "instance_flavor_id" {
   default     = ""
 }
 
-# Query BMS flavor information that meets specific conditions in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create BMS instances
+# Query BMS flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create BMS instances
 data "huaweicloud_bms_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -194,7 +194,7 @@ variable "instance_image_id" {
   default     = ""
 }
 
-# Query IMS image information that meets specific conditions in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create BMS instances
+# Query IMS image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create BMS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -218,7 +218,7 @@ variable "keypair_name" {
   type        = string
 }
 
-# Create KPS keypair resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used for SSH login to BMS instances
+# Create KPS keypair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for SSH login to BMS instances
 resource "huaweicloud_kps_keypair" "test" {
   name = var.keypair_name
 }
@@ -278,7 +278,7 @@ variable "auto_renew" {
   default     = "false"
 }
 
-# Create BMS instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create BMS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_bms_instance" "test" {
   name                  = var.instance_name
   user_id               = var.instance_user_id
@@ -383,4 +383,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud BMS Product Documentation](https://support.huaweicloud.com/bms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Basic Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-instance)
+- [Best Practice Source Code Reference For BMS Basic Instance](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/bms-instance)

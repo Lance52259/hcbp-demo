@@ -57,7 +57,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create a log group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name            = var.group_name
   ttl_in_days           = var.group_log_expiration_days
@@ -100,7 +100,7 @@ variable "stream_is_favorite" {
   default     = false
 }
 
-# Create a log stream resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log stream resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id              = huaweicloud_lts_group.test.id
   stream_name           = var.stream_name

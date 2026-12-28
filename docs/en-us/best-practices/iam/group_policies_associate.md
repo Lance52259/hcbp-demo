@@ -10,7 +10,7 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [IAM Policies Data Source (huaweicloud_identityv5_policies)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identityv5_policies)
+- [IAM Policies Data Source (data.huaweicloud_identityv5_policies)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identityv5_policies)
 
 ### Resources
 
@@ -50,7 +50,7 @@ variable "policy_names" {
   type        = list(string)
 }
 
-# Get all IAM policy information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for associating with user groups
+# Get all IAM policy information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for associating with user groups
 data "huaweicloud_identityv5_policies" "test" {
   policy_type = var.policy_type
 }
@@ -82,7 +82,7 @@ variable "group_description" {
   default     = ""
 }
 
-# Create IAM user group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM user group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identityv5_group" "test" {
   group_name  = var.group_name
   description = var.group_description
@@ -98,7 +98,7 @@ resource "huaweicloud_identityv5_group" "test" {
 Add the following script to the TF file (e.g., main.tf) to associate policies with user groups:
 
 ```hcl
-# Create IAM policy group attach resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM policy group attach resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identityv5_policy_group_attach" "test" {
   count = length(local.filtered_policies)
 
@@ -167,4 +167,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud IAM Product Documentation](https://support.huaweicloud.com/iam/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Group Policies Associate](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/group-policies-associate)
+- [Best Practice Source Code Reference For IAM Group Policies Associate](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/group-policies-associate)

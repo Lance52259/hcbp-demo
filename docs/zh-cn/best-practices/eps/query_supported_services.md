@@ -8,7 +8,7 @@
 
 ## 相关资源/数据源
 
-本最佳实践涉及以下主要资源和数据源：
+本最佳实践涉及以下主要数据源：
 
 ### 数据源
 
@@ -132,4 +132,4 @@ exact_service_name = "ServiceStage"
 
 - [华为云企业项目管理服务产品文档](https://support.huaweicloud.com/eps/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [企业项目支持服务查询最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/eps/query-supported-services)
+- [EPS企业项目支持服务查询最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/eps/query-supported-services)

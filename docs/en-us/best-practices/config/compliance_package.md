@@ -43,7 +43,7 @@ variable "template_key" {
   default     = ""
 }
 
-# Get all rule package template information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the compliance package
+# Get all rule package template information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the compliance package
 data "huaweicloud_rms_assignment_package_templates" "test" {
   template_key = var.template_key
 }
@@ -62,7 +62,7 @@ variable "assignment_package_name" {
   type        = string
 }
 
-# Create a compliance package resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a compliance package resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rms_assignment_package" "test" {
   name         = var.assignment_package_name
   template_key = data.huaweicloud_rms_assignment_package_templates.test.templates.0.template_key

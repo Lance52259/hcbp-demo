@@ -85,7 +85,7 @@ variable "role_name" {
   }
 }
 
-# Query IAM role information that meets the conditions in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to create IAM role assignment resources
+# Query IAM role information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create IAM role assignment resources
 data "huaweicloud_identity_role" "test" {
   count = var.role_id == "" && var.role_policy == "" ? 1 : 0
 
@@ -119,7 +119,7 @@ variable "role_description" {
   }
 }
 
-# Create IAM role resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM role resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identity_role" "test" {
   count = var.role_id == "" && var.role_policy != "" ? 1 : 0
 
@@ -167,7 +167,7 @@ variable "group_description" {
   default     = ""
 }
 
-# Create IAM user group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM user group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identity_group" "test" {
   count = var.group_id == "" ? 1 : 0
 
@@ -205,7 +205,7 @@ variable "authorized_project_name" {
   }
 }
 
-# Query IAM project information that meets the conditions in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to create IAM role assignment resources
+# Query IAM project information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create IAM role assignment resources
 data "huaweicloud_identity_projects" "test" {
   count = var.authorized_project_id == "" ? 1 : 0
 
@@ -229,7 +229,7 @@ variable "authorized_domain_id" {
   nullable    = false
 }
 
-# Create IAM role assignment resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM role assignment resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identity_role_assignment" "test" {
   group_id   = var.group_id != "" ? var.group_id : huaweicloud_identity_group.test[0].id
   role_id    = var.role_id != "" ? var.role_id : var.role_policy != "" ? huaweicloud_identity_role.test[0].id : try(data.huaweicloud_identity_role.test[0].id, "NOT_FOUND")
@@ -251,7 +251,7 @@ resource "huaweicloud_identity_role_assignment" "test" {
 Add the following script to the TF file to instruct Terraform to create random password resources (automatically generated when users do not specify a password):
 
 ```hcl
-# Create random password resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to generate random passwords for users who have not specified a password
+# Create random password resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to generate random passwords for users who have not specified a password
 resource "random_password" "test" {
   count = length([for v in var.users_configuration : true if v.password == "" || v.password == null]) > 0 ? 1 : 0
 
@@ -281,7 +281,7 @@ variable "users_configuration" {
   nullable    = false
 }
 
-# Create IAM user resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM user resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identity_user" "test" {
   count = length(var.users_configuration)
 
@@ -300,7 +300,7 @@ resource "huaweicloud_identity_user" "test" {
 Add the following script to the TF file to instruct Terraform to create IAM user group membership resources:
 
 ```hcl
-# Create IAM user group membership resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), adding users to the user group
+# Create IAM user group membership resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), adding users to the user group
 resource "huaweicloud_identity_group_membership" "test" {
   group = var.group_id != "" ? var.group_id : huaweicloud_identity_group.test[0].id
   users = huaweicloud_identity_user.test[*].id
