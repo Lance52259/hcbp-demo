@@ -81,7 +81,7 @@ variable "availability_zones" {
   }
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create VPC subnets and RDS instances
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create VPC subnets and RDS instances
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) < 1 ? 1 : 0
 }
@@ -121,7 +121,7 @@ variable "instance_flavors_filter" {
   }
 }
 
-# Get all RDS flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create RDS instances and read replica instances
+# Get all RDS flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create RDS instances and read replica instances
 data "huaweicloud_rds_flavors" "test" {
   count = length(var.instance_flavors_filter)
 
@@ -161,7 +161,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -194,7 +194,7 @@ variable "gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -221,7 +221,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -243,7 +243,7 @@ variable "instance_db_port" {
   default     = 5432
 }
 
-# Create a security group rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "ingress"
@@ -273,7 +273,7 @@ variable "instance_password" {
   default     = ""
 }
 
-# Create a random password resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a random password resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "random_password" "test" {
   count = var.instance_password == "" ? 1 : 0
 
@@ -333,7 +333,7 @@ variable "instance_backup_keep_days" {
   type        = number
 }
 
-# Create an RDS primary-standby instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS primary-standby instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_instance" "test" {
   name                = var.instance_name
   flavor              = var.instance_flavor_id != "" ? var.instance_flavor_id : try([for o in data.huaweicloud_rds_flavors.test : o.flavors[0].name if o.instance_mode == "ha"][0], null)
@@ -410,7 +410,7 @@ variable "replica_instance_volume_size" {
   default     = 40
 }
 
-# Create an RDS read replica instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an RDS read replica instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rds_read_replica_instance" "test" {
   primary_instance_id = huaweicloud_rds_instance.test.id
   name                = var.replica_instance_name

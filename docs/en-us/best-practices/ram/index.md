@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy Cross-Account Resource Share](cross_account_resource_share.md) - Introduces how to use Terraform to automatically deploy cross-account resource sharing, including resource share instance creation, principal configuration, resource URN configuration, and permission configuration.
 * [Deploy Fine-Grained Permission Management](fine_grained_permission_management.md) - Introduces how to use Terraform to automatically deploy fine-grained permission management, including querying available permissions and associating permissions with resource shares.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud RAM Product Documentation](https://support.huaweicloud.com/ram/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

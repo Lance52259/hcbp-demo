@@ -35,7 +35,7 @@ variable "organization_name" {
   type        = string
 }
 
-# Create organization resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create organization resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_swr_organization" "test" {
   name = var.organization_name
 }
@@ -85,4 +85,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SWR Product Documentation](https://support.huaweicloud.com/swr/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Organization](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/swr/organization)
+- [Best Practice Source Code Reference For SWR Organization](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/swr/organization)

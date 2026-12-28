@@ -43,7 +43,7 @@ Refer to the introduction in [Preparation Before Deploying Huawei Cloud Resource
 Add the following script to the TF file (such as main.tf) to instruct Terraform to perform a data source query, the query results are used to create cloud application server groups:
 
 ```hcl
-# Query all Workspace service information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used to create cloud application server groups
+# Query all Workspace service information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create cloud application server groups
 data "huaweicloud_workspace_service" "test" {}
 ```
 
@@ -104,7 +104,7 @@ variable "app_server_group_system_disk_size" {
   }
 }
 
-# Create Workspace cloud application server group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Workspace cloud application server group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_app_server_group" "test" {
   name             = var.app_server_group_name
   app_type         = var.app_server_group_app_type
@@ -145,7 +145,7 @@ variable "app_group_name" {
   type        = string
 }
 
-# Create Workspace cloud application group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Workspace cloud application group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_app_group" "test" {
   depends_on = [huaweicloud_workspace_app_server_group.test]
 
@@ -224,7 +224,7 @@ variable "forbid_screen_capture" {
   default     = true
 }
 
-# Create Workspace cloud application policy group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Workspace cloud application policy group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_app_policy_group" "test" {
   depends_on = [huaweicloud_workspace_app_group.test]
 
@@ -309,7 +309,7 @@ variable "shrink_after_session_idle_minutes" {
   }
 }
 
-# Create Workspace cloud application server group scaling policy resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create Workspace cloud application server group scaling policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_app_server_group_scaling_policy" "test" {
   depends_on = [huaweicloud_workspace_app_server_group.test]
 

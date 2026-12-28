@@ -63,7 +63,7 @@ variable "vpc_cidr" {
   default     = "172.16.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -97,7 +97,7 @@ variable "subnet_gateway" {
   default     = "172.16.10.1"
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -123,7 +123,7 @@ variable "channel_name" {
   type        = string
 }
 
-# Create a custom event channel resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a custom event channel resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_custom_event_channel" "test" {
   name = var.channel_name
 }
@@ -137,7 +137,7 @@ resource "huaweicloud_eg_custom_event_channel" "test" {
 Add the following script to the TF file to instruct Terraform to query EventGrid event channel information:
 
 ```hcl
-# Get all EventGrid event channel information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create event subscriptions
+# Get all EventGrid event channel information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create event subscriptions
 data "huaweicloud_eg_event_channels" "test" {
   provider_type = "OFFICIAL"
   name          = "default"
@@ -153,7 +153,7 @@ data "huaweicloud_eg_event_channels" "test" {
 Add the following script to the TF file to instruct Terraform to create a time sleep resource:
 
 ```hcl
-# Create a time sleep resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to wait for EG channel to be ready
+# Create a time sleep resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to wait for EG channel to be ready
 resource "time_sleep" "test" {
   create_duration = "3s"
 
@@ -250,7 +250,7 @@ variable "target_region_name" {
   default     = ""
 }
 
-# Create an event subscription resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an event subscription resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_event_subscription" "test" {
   channel_id = try(data.huaweicloud_eg_event_channels.test.channels[0].id, "")
   name       = try(data.huaweicloud_eg_event_channels.test.channels[0].name, "")

@@ -274,4 +274,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud VPN Product Documentation](https://support.huaweicloud.com/intl/en-us/vpn/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Connection](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/vpn/connection)
+- [Best Practice Source Code Reference For VPN Connection](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/vpn/connection)

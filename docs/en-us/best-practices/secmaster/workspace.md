@@ -58,7 +58,7 @@ variable "workspace_tags" {
   default     = {}
 }
 
-# Create workspace resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create workspace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_secmaster_workspace" "test" {
   name                  = var.workspace_name
   project_name          = var.workspace_project_name
@@ -126,4 +126,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SecMaster Product Documentation](https://support.huaweicloud.com/secmaster/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Workspace](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/secmaster/workspace)
+- [Best Practice Source Code Reference For SecMaster Workspace](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/secmaster/workspace)

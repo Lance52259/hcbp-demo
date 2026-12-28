@@ -55,7 +55,7 @@ For configuration introduction, refer to the introduction in [Preparation Before
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create node pool related resources:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating node pool related resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating node pool related resources
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -90,7 +90,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for node pool
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for node pool
 resource "huaweicloud_vpc" "test" {
   count = var.vpc_id == "" && var.subnet_id == "" ? 1 : 0
 
@@ -144,7 +144,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for node pool
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for node pool
 resource "huaweicloud_vpc_subnet" "test" {
   count = var.subnet_id == "" ? 1 : 0
 
@@ -205,7 +205,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create Elastic IP resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing public network access capability for node pool
+# Create Elastic IP resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing public network access capability for node pool
 resource "huaweicloud_vpc_eip" "test" {
   count = var.eip_address == "" ? 1 : 0
 
@@ -268,7 +268,7 @@ variable "container_network_type" {
   default     = "overlay_l2"
 }
 
-# Create CCE cluster resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying and managing containerized applications
+# Create CCE cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying and managing containerized applications
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
   flavor_id              = var.cluster_flavor_id
@@ -314,7 +314,7 @@ variable "node_memory_size" {
   default     = 8
 }
 
-# Get all instance flavor information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating node pool related resources
+# Get all instance flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating node pool related resources
 data "huaweicloud_compute_flavors" "test" {
   performance_type  = var.node_performance_type
   cpu_core_count    = var.node_cpu_core_count
@@ -339,7 +339,7 @@ variable "keypair_name" {
   type        = string
 }
 
-# Create key pair resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for accessing nodes in the node pool
+# Create key pair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for accessing nodes in the node pool
 resource "huaweicloud_kps_keypair" "test" {
   name = var.keypair_name
 }
@@ -468,7 +468,7 @@ locals {
   }]
 }
 
-# Create CCE node pool resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for managing nodes in the cluster
+# Create CCE node pool resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for managing nodes in the cluster
 resource "huaweicloud_cce_node_pool" "test" {
   cluster_id               = huaweicloud_cce_cluster.test.id
   type                     = var.node_pool_type

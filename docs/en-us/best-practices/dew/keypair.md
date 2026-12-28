@@ -70,7 +70,7 @@ variable "keypair_description" {
   default     = ""
 }
 
-# Create KPS keypair resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create KPS keypair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kps_keypair" "test" {
   name            = var.keypair_name
   scope           = var.keypair_scope
@@ -134,4 +134,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud DEW Product Documentation](https://support.huaweicloud.com/dew/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Keypair](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dew/kps-keypair)
+- [Best Practice Source Code Reference For DEW Keypair](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dew/kps-keypair)

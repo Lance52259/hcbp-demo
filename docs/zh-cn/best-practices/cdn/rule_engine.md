@@ -512,4 +512,4 @@ error_code_cache = [
 
 - [华为云CDN产品文档](https://support.huaweicloud.com/cdn/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [规则引擎最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/rule-engine)
+- [CDN规则引擎最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/rule-engine)

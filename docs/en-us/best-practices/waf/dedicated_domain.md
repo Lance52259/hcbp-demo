@@ -84,7 +84,7 @@ variable "policy_level" {
   default     = 1
 }
 
-# Create a WAF policy resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to configure protection rules for WAF Professional Edition Domain
+# Create a WAF policy resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to configure protection rules for WAF Professional Edition Domain
 resource "huaweicloud_waf_policy" "test" {
   name  = var.policy_name
   level = var.policy_level
@@ -140,7 +140,7 @@ variable "dedicated_domain_type" {
   default     = "ipv4"
 }
 
-# Create a WAF Professional Edition Domain resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a WAF Professional Edition Domain resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_waf_dedicated_domain" "test" {
   domain      = var.dedicated_mode_domain_name
   policy_id   = huaweicloud_waf_policy.test.id

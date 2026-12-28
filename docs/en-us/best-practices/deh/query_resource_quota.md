@@ -6,11 +6,11 @@ Dedicated Host (DEH) resource quota query is a quota query function provided by 
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main data source:
+This best practice involves the following main data sources:
 
 ### Data Sources
 
-- [DEH Quotas Data Source (huaweicloud_deh_quotas)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_quotas)
+- [DEH Quotas Data Source (data.huaweicloud_deh_quotas)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/deh_quotas)
 
 ## Operation Steps
 
@@ -30,7 +30,7 @@ variable "host_type" {
   default     = ""
 }
 
-# Query DEH quotas data source in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Query DEH quotas data source in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_deh_quotas" "test" {
   resource = var.host_type != "" ? var.host_type : null
 }
@@ -111,4 +111,4 @@ After the query is completed, you can view quota information in the following wa
 
 - [Huawei Cloud DEH Product Documentation](https://support.huaweicloud.com/deh/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Query Resource Quota](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/query-resource-quota)
+- [Best Practice Source Code Reference For DEH Query Resource Quota](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/deh/query-resource-quota)

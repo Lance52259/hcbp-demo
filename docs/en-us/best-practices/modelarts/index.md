@@ -12,17 +12,17 @@ This chapter provides best practice examples for using Terraform to automaticall
 
 Through the best practices in this chapter, you can learn the deployment workflows of major ModelArts resources. These best practices will help you quickly get started with automated ModelArts deployment and lay a solid foundation for subsequent training job, dedicated resource pool, and network management operations.
 
-## Best Practice List
+## Best Practices List
 
 This chapter includes the following best practices:
 
 * [Deploy Custom Training Job with Dedicated Resource Pool](custom_training_job_with_dedicated_resource_pool.md) - Introduces how to use Terraform to automatically deploy a ModelArts dedicated resource pool and custom training job, including VPC network, SFS Turbo, ModelArts network, workspace, dedicated resource pool, and training job creation.
 * [Deploy Dedicated Resource Pool](dedicated_resource_pool.md) - Introduces how to use Terraform to automatically deploy a ModelArts dedicated resource pool, supporting creation of new or reuse of existing ModelArts networks and SFS Turbo, including VPC network, SFS Turbo, ModelArts network, workspace, and dedicated resource pool creation.
-* [Deploy Real-Time Inference Service](deploy_real_time_service.md) - Introduces how to use Terraform to automatically deploy a ModelArts V2 real-time inference service, including V2 resource pool query, instance group and unit configuration, runtime configuration, upgrade strategy, and log configuration.
 * [Deploy Fine-Tuning Training Job](fine_tuning_training_job.md) - Introduces how to use Terraform to automatically deploy a ModelArts fine-tuning training job, including workspace, SMN topic, and fine-tuning training job creation, supporting dataset inputs, asset model, output model, and fine-tuning configuration.
 * [Deploy Notebook with Dedicated Resource Pool](notebook_with_dedicated_resource_pool.md) - Introduces how to use Terraform to automatically deploy a ModelArts dedicated resource pool and Notebook instance, including VPC network, SFS Turbo, ModelArts network, workspace, dedicated resource pool, Notebook flavor and image queries, and storage mount creation.
+* [Deploy Real-Time Inference Service](deploy_real_time_service.md) - Introduces how to use Terraform to automatically deploy a ModelArts V2 real-time inference service, including V2 resource pool query, instance group and unit configuration, runtime configuration, upgrade strategy, and log configuration.
 
-## References
+## Reference Materials
 
 - [Huawei Cloud ModelArts Product Documentation](https://support.huaweicloud.com/modelarts/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

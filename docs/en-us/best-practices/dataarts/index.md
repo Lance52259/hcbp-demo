@@ -12,7 +12,7 @@ This chapter provides best practice examples for using Terraform to automaticall
 
 Through the best practices in this chapter, you can learn the deployment workflows of major DataArts Studio resources and associated DLI resources. These best practices will help you quickly get started with automated DataArts deployment and lay a solid foundation for subsequent data development script, job execution, and operation management work.
 
-## Best Practice List
+## Best Practices List
 
 This chapter includes the following best practices:
 
@@ -20,7 +20,7 @@ This chapter includes the following best practices:
 * [Deploy Security Data Recognition Rule Group](security_data_recognition_rule_group.md) - Introduces how to use Terraform to automatically deploy DataArts Security data recognition rule groups, including workspace query, data category query, data secrecy level, data recognition rule, and rule group creation and verification.
 * [Deploy Studio Workspace User](studio_workspace_user.md) - Introduces how to use Terraform to automatically deploy DataArts Studio workspace users, including workspace query, user role query, IAM user query, and workspace user creation with role assignment.
 
-## References
+## Reference Materials
 
 - [Huawei Cloud DataArts Studio Product Documentation](https://support.huaweicloud.com/intl/en-us/dataartsstudio/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

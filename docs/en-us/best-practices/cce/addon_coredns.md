@@ -57,7 +57,7 @@ variable "cluster_name" {
   default     = ""
 }
 
-# Get CCE cluster information that meets the conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating addon related resources
+# Get CCE cluster information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating addon related resources
 data "huaweicloud_cce_clusters" "test" {
   count = var.cluster_id == "" ? 1 : 0
 
@@ -85,7 +85,7 @@ variable "addon_version" {
   type        = string
 }
 
-# Get CCE addon template information that meets the conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating addon related resources
+# Get CCE addon template information that meets the conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating addon related resources
 data "huaweicloud_cce_addon_template" "test" {
   cluster_id = var.cluster_id != "" ? var.cluster_id : try(data.huaweicloud_cce_clusters.test[0].clusters[0].id, null)
   name       = var.addon_template_name
@@ -105,7 +105,7 @@ data "huaweicloud_cce_addon_template" "test" {
 Add the following script to the TF file to inform Terraform to create CCE addon resources:
 
 ```hcl
-# Create CCE addon resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing DNS services to the cluster
+# Create CCE addon resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing DNS services to the cluster
 resource "huaweicloud_cce_addon" "test" {
   cluster_id    = var.cluster_id != "" ? var.cluster_id : try(data.huaweicloud_cce_clusters.test[0].clusters[0].id, null)
   template_name = var.addon_template_name

@@ -55,7 +55,7 @@ variable "topic_name" {
   type        = string
 }
 
-# Create an SMN topic resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SMN topic resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name         = var.topic_name
   display_name = "The display name of topic"
@@ -82,7 +82,7 @@ variable "group_log_expiration_days" {
   default     = 14
 }
 
-# Create a log group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name  = var.group_name
   ttl_in_days = var.group_log_expiration_days
@@ -109,7 +109,7 @@ variable "stream_log_expiration_days" {
   default     = null
 }
 
-# Create a log stream resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log stream resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id    = huaweicloud_lts_group.test.id
   stream_name = var.stream_name
@@ -140,7 +140,7 @@ variable "domain_id" {
   default     = null
 }
 
-# Get all LTS notification template information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) that meets specific conditions, used to create SQL alarm rules
+# Get all LTS notification template information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) that meets specific conditions, used to create SQL alarm rules
 data "huaweicloud_lts_notification_templates" "test" {
   count = var.notification_template_name != "" ? 0 : 1
 
@@ -248,7 +248,7 @@ variable "alarm_rule_notification_language" {
   default     = "en-us"
 }
 
-# Create a SQL alarm rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a SQL alarm rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_sql_alarm_rule" "test" {
   name                        = var.alarm_rule_name
   condition_expression        = var.alarm_rule_condition_expression

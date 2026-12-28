@@ -51,7 +51,7 @@ variable "channel_name" {
   type        = string
 }
 
-# Create a custom event channel resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a custom event channel resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_custom_event_channel" "test" {
   name = var.channel_name
 }
@@ -77,7 +77,7 @@ variable "source_type" {
   default     = "APPLICATION"
 }
 
-# Create a custom event source resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a custom event source resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_custom_event_source" "test" {
   channel_id = huaweicloud_eg_custom_event_channel.test.id
   name       = var.source_name
@@ -102,7 +102,7 @@ variable "connection_name" {
   default     = "default"
 }
 
-# Get all EventGrid connection information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create event subscriptions
+# Get all EventGrid connection information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create event subscriptions
 data "huaweicloud_eg_connections" "test" {
   name = var.connection_name
 }
@@ -116,7 +116,7 @@ data "huaweicloud_eg_connections" "test" {
 Add the following script to the TF file to instruct Terraform to create a time sleep resource:
 
 ```hcl
-# Create a time sleep resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to wait for custom event channel to be ready
+# Create a time sleep resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to wait for custom event channel to be ready
 resource "time_sleep" "test" {
   create_duration = "3s"
 
@@ -184,7 +184,7 @@ variable "target_url" {
   type        = string
 }
 
-# Create an event subscription resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an event subscription resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_event_subscription" "test" {
   channel_id = huaweicloud_eg_custom_event_channel.test.id
   name       = var.subscription_name

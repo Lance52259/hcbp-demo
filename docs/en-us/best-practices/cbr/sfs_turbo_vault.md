@@ -59,7 +59,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the SFS Turbo file system
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the SFS Turbo file system
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -82,7 +82,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -115,7 +115,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -142,7 +142,7 @@ variable "secgroup_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.secgroup_name
   delete_default_rules = true
@@ -168,7 +168,7 @@ variable "turbo_size" {
   type        = number
 }
 
-# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sfs_turbo" "test" {
   name              = var.turbo_name
   size              = var.turbo_size
@@ -198,7 +198,7 @@ variable "enable_policy" {
   default     = false
 }
 
-# Create a CBR backup policy resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CBR backup policy resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbr_policy" "test" {
   count = var.enable_policy ? 1 : 0
 
@@ -285,7 +285,7 @@ variable "tags" {
   }
 }
 
-# Create a CBR vault resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CBR vault resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbr_vault" "test" {
   name                  = var.vault_name
   type                  = "turbo"

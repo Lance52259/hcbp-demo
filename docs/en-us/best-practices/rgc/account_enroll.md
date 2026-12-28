@@ -51,7 +51,7 @@ variable "create_organizational_unit" {
   default     = true
 }
 
-# Create organizational unit resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create organizational unit resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rgc_organizational_unit" "test" {
   count = var.create_organizational_unit ? 1 : 0
 
@@ -95,7 +95,7 @@ variable "is_blueprint_has_multi_account_resource" {
   type        = bool
 }
 
-# Create account enrollment resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create account enrollment resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rgc_account_enroll" "test" {
   managed_account_id            = var.blueprint_managed_account_id
   parent_organizational_unit_id = var.create_organizational_unit ? huaweicloud_rgc_organizational_unit.test[0].organizational_unit_id : var.parent_organizational_unit_id
@@ -177,4 +177,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud RGC Product Documentation](https://support.huaweicloud.com/rgc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Account Enrollment](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/account-enroll)
+- [Best Practice Source Code Reference For RGC Account Enroll](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/account-enroll)

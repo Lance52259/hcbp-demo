@@ -56,7 +56,7 @@ variable "central_network_tags" {
   }
 }
 
-# Create Cloud Connect central network resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Cloud Connect central network resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cc_central_network" "test" {
   name                  = var.central_network_name
   description           = var.central_network_description
@@ -112,4 +112,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud Cloud Connect Product Documentation](https://support.huaweicloud.com/cc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Central Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/central-network)
+- [Best Practice Source Code Reference For CC Central Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/central-network)

@@ -813,4 +813,4 @@ alarm_rule_conditions = [
 
 - [华为云分布式消息服务RabbitMQ产品文档](https://support.huaweicloud.com/rabbitmq/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [RabbitMQ监控与CES告警通知最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/rabbitmq/monitoring-with-ces-smn-alarm)
+- [DMS RabbitMQ监控与CES告警通知最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/dms/rabbitmq/monitoring-with-ces-smn-alarm)

@@ -48,7 +48,7 @@ variable "security_group_name" {
   default     = "tf-test-secgroup"
 }
 
-# Create security group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -76,7 +76,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -110,7 +110,7 @@ variable "subnet_gateway_ip" {
   default     = "192.168.0.1"
 }
 
-# Create VPC subnet resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -135,7 +135,7 @@ variable "namespace_name" {
   type        = string
 }
 
-# Create CCI namespace resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI namespace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_namespace" "test" {
   name = var.namespace_name
 }
@@ -166,7 +166,7 @@ variable "warm_pool_recycle_interval" {
   default     = "2"
 }
 
-# Create CCI network resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI network resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_network" "test" {
   depends_on = [huaweicloud_cciv2_namespace.test]
 
@@ -241,4 +241,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CCI Product Documentation](https://support.huaweicloud.com/cci/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/network)
+- [Best Practice Source Code Reference For CCI Network](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/network)

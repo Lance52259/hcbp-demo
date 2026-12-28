@@ -57,7 +57,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create SMN topic resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create SMN topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.topic_name
   display_name          = var.topic_display_name
@@ -91,7 +91,7 @@ variable "subscription_description" {
   default     = ""
 }
 
-# Create SMN subscription resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create SMN subscription resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_subscription" "test" {
   topic_urn = huaweicloud_smn_topic.test.id
   protocol  = var.subscription_protocol
@@ -216,7 +216,7 @@ variable "pulblish_message_attributes" {
   nullable = false
 }
 
-# Publish message in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Publish message in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_message_publish" "test" {
   topic_urn             = huaweicloud_smn_topic.test.topic_urn
   subject               = var.pulblish_subject
@@ -298,4 +298,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SMN Product Documentation](https://support.huaweicloud.com/smn/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Message Publish](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/publish-message)
+- [Best Practice Source Code Reference For SMN Message Publish](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/publish-message)

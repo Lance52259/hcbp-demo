@@ -10,9 +10,9 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Availability Zones Data Source (huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [ECS Flavors Data Source (huaweicloud_compute_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/compute_flavors)
-- [Images Data Source (huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
+- [Availability Zones Data Source (data.huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [ECS Flavors Data Source (data.huaweicloud_compute_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/compute_flavors)
+- [Images Data Source (data.huaweicloud_images_images)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
 
 ### Resources
 
@@ -57,7 +57,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for creating ECS instance resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instance resources
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -95,7 +95,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Get all ECS flavor information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for creating ECS instance resources
+# Get all ECS flavor information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instance resources
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -136,7 +136,7 @@ variable "instance_image_visibility" {
   default     = "public"
 }
 
-# Get all image information in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block), used for creating ECS instance resources
+# Get all image information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating ECS instance resources
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -168,7 +168,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -201,7 +201,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -226,7 +226,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -247,7 +247,7 @@ variable "ecs_instance_name" {
   description = "The name of the ECS instance"
 }
 
-# Create ECS instance resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create ECS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.ecs_instance_name
   image_id           = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -283,7 +283,7 @@ variable "host_group_name" {
   description = "The name of the HSS host group"
 }
 
-# Create HSS host group resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create HSS host group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_hss_host_group" "test" {
   name     = var.host_group_name
   host_ids = [huaweicloud_compute_instance.test.id]
@@ -354,4 +354,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud HSS Product Documentation](https://support.huaweicloud.com/hss/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Host Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/host-group)
+- [Best Practice Source Code Reference For HSS Host Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/host-group)

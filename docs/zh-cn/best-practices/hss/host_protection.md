@@ -119,4 +119,4 @@ protection_version = "hss.version.enterprise"
 
 - [华为云HSS产品文档](https://support.huaweicloud.com/hss/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [主机防护最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/postpaid-host-protection)
+- [HSS主机防护最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/hss/postpaid-host-protection)

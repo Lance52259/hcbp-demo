@@ -10,7 +10,7 @@
 
 ### 数据源
 
-- [IAM策略数据源（huaweicloud_identityv5_policies）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identityv5_policies)
+- [IAM策略数据源（data.huaweicloud_identityv5_policies）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/identityv5_policies)
 
 ### 资源
 
@@ -167,4 +167,4 @@ policy_names = [
 
 - [华为云IAM产品文档](https://support.huaweicloud.com/iam/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [用户组与策略关联最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/group-policies-associate)
+- [IAM用户组与策略关联最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/group-policies-associate)

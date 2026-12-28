@@ -77,7 +77,7 @@ variable "resource_tags" {
   type        = map(string)
 }
 
-# Create resource tags resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create resource tags resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_tms_resource_tags" "test" {
   project_id = local.exact_project_id
 
@@ -153,4 +153,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud TMS Product Documentation](https://support.huaweicloud.com/tms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Batch Associate Tags](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/tms/batch-associate-tags)
+- [Best Practice Source Code Reference For TMS Batch Associate Tags](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/tms/batch-associate-tags)

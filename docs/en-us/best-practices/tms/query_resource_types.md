@@ -6,7 +6,7 @@ Tag Management Service (TMS) is a tag management service provided by Huawei Clou
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main data sources:
 
 ### Data Sources
 
@@ -124,4 +124,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud TMS Product Documentation](https://support.huaweicloud.com/tms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Query Resource Types](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/tms/query-resource-types)
+- [Best Practice Source Code Reference For TMS Query Resource Types](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/tms/query-resource-types)

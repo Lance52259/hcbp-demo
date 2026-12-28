@@ -102,4 +102,4 @@ device    = "/dev/sdb"
 
 - [华为云BMS产品文档](https://support.huaweicloud.com/bms/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [挂载云硬盘最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/volume-attach)
+- [BMS挂载云硬盘最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/volume-attach)

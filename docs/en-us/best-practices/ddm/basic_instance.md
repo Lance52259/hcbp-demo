@@ -62,7 +62,7 @@ variable "availability_zones" {
   nullable    = false
 }
 
-# Query all availability zones in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the DDM instance
+# Query all availability zones in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the DDM instance
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
@@ -87,7 +87,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DDM instance
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DDM instance
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -122,7 +122,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DDM instance
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DDM instance
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -147,7 +147,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to deploy the DDM instance
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy the DDM instance
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -170,7 +170,7 @@ variable "instance_engine_id" {
   nullable    = false
 }
 
-# Query all DDM engines in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the DDM instance
+# Query all DDM engines in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the DDM instance
 data "huaweicloud_ddm_engines" "test" {
   count = var.instance_engine_id == "" ? 1 : 0
 }
@@ -191,7 +191,7 @@ variable "instance_flavor_id" {
   nullable    = false
 }
 
-# Query DDM flavors of the specified engine in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the DDM instance
+# Query DDM flavors of the specified engine in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the DDM instance
 data "huaweicloud_ddm_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -267,7 +267,7 @@ variable "auto_renew" {
   default     = "false"
 }
 
-# Create a DDM instance resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a DDM instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ddm_instance" "test" {
   name               = var.instance_name
   availability_zones = length(var.availability_zones) == 0 ? try(slice(data.huaweicloud_availability_zones.test[0].names, 0, 1)) : var.availability_zones

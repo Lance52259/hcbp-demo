@@ -49,7 +49,7 @@ For configuration introduction, refer to the introduction in [Preparation Before
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create scaling configuration:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling configuration
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling configuration
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -61,7 +61,7 @@ This data source does not require additional parameters and queries all availabl
 Add the following script to the TF file to inform Terraform to query images that meet the conditions:
 
 ```hcl
-# Get all image information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling configuration
+# Get all image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling configuration
 data "huaweicloud_images_image" "test" {
   name        = "Ubuntu 18.04 server 64bit"
   visibility  = "public"
@@ -79,7 +79,7 @@ data "huaweicloud_images_image" "test" {
 Add the following script to the TF file to inform Terraform to query instance flavors that meet the conditions:
 
 ```hcl
-# Get all instance flavor information that meets specific conditions in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating scaling configuration
+# Get all instance flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating scaling configuration
 data "huaweicloud_compute_flavors" "test" {
   availability_zone = data.huaweicloud_availability_zones.test.names[0]
   performance_type  = "normal"
@@ -99,7 +99,7 @@ data "huaweicloud_compute_flavors" "test" {
 Add the following script to the TF file to inform Terraform to create security group resources:
 
 ```hcl
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying scaling configuration
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying scaling configuration
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = "test-secgroup-demo"
   delete_default_rules = true
@@ -120,7 +120,7 @@ variable "public_key" {
   type        = string
 }
 
-# Create key pair resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying scaling configuration
+# Create key pair resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying scaling configuration
 resource "huaweicloud_kps_keypair" "acc_key" {
   name       = "test-keypair-demo"
   public_key = var.public_key
@@ -136,7 +136,7 @@ resource "huaweicloud_kps_keypair" "acc_key" {
 Add the following script to the TF file to inform Terraform to create scaling configuration resources:
 
 ```hcl
-# Create scaling configuration resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create scaling configuration resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_as_configuration" "acc_as_config" {
   scaling_configuration_name = "test-as-configuration-demo"
   instance_config {

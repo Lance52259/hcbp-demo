@@ -144,4 +144,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud RAM Product Documentation](https://support.huaweicloud.com/ram/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Fine-Grained Permission Management](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ram/fine-grained-permission-management)
+- [Best Practice Source Code Reference For RAM Fine-Grained Permission Management](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ram/fine-grained-permission-management)

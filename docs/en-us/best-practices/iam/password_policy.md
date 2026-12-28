@@ -106,7 +106,7 @@ variable "policy_allow_user_to_change_password" {
   default     = true
 }
 
-# Create IAM password policy resource in the specified region (when the region parameter is omitted, it defaults to inheriting the region specified in the current provider block)
+# Create IAM password policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_identityv5_password_policy" "test" {
   maximum_consecutive_identical_chars = var.policy_max_consecutive_identical_chars
   minimum_password_age                = var.policy_min_password_age
@@ -183,4 +183,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud IAM Product Documentation](https://support.huaweicloud.com/iam/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Password Policy](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/password-policy)
+- [Best Practice Source Code Reference For IAM Password Policy](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/iam/v5/password-policy)

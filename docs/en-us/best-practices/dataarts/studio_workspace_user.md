@@ -67,7 +67,7 @@ variable "workspace_name" {
   nullable    = false
 }
 
-# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create workspace users
+# Get DataArts Studio workspace information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create workspace users
 # Query workspaces under the specified DataArts Studio instance.
 data "huaweicloud_dataarts_studio_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
@@ -97,7 +97,7 @@ data "huaweicloud_dataarts_studio_workspaces" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to query available user roles under the target workspace:
 
 ```hcl
-# Get DataArts Studio workspace user role information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create workspace users
+# Get DataArts Studio workspace user role information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create workspace users
 # Query available workspace user roles under the target workspace.
 data "huaweicloud_dataarts_studio_workspace_user_roles" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_dataarts_studio_workspaces.test[0].workspaces[0].id, "")
@@ -126,7 +126,7 @@ variable "user_name" {
   nullable    = false
 }
 
-# Get IAM user information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create workspace users
+# Get IAM user information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create workspace users
 # Query the IAM user by name when user_id is omitted.
 data "huaweicloud_identity_users" "test" {
   count = var.user_id == "" ? 1 : 0
@@ -159,7 +159,7 @@ variable "role_ids" {
   nullable    = false
 }
 
-# Create a DataArts Studio workspace user resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DataArts Studio workspace user resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 # Create a workspace user and assign roles.
 resource "huaweicloud_dataarts_studio_workspace_user" "test" {
   workspace_id = var.workspace_id != "" ? var.workspace_id : try(data.huaweicloud_dataarts_studio_workspaces.test[0].workspaces[0].id, "")

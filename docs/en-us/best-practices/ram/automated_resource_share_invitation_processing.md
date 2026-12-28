@@ -129,4 +129,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud RAM Product Documentation](https://support.huaweicloud.com/ram/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Automated Resource Share Invitation Processing](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ram/automated-resource-share-invitation-processing)
+- [Best Practice Source Code Reference For RAM Automated Resource Share Invitation Processing](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ram/automated-resource-share-invitation-processing)

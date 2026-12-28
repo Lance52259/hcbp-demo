@@ -55,7 +55,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the query results of which are used to create an ELB load balancer:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create ELB load balancer
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ELB load balancer
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -73,7 +73,7 @@ variable "security_group_name" {
   default     = "tf-test-secgroup"
 }
 
-# Create security group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -101,7 +101,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -135,7 +135,7 @@ variable "subnet_gateway_ip" {
   default     = "192.168.0.1"
 }
 
-# Create VPC subnet resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -160,7 +160,7 @@ variable "namespace_name" {
   type        = string
 }
 
-# Create CCI namespace resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI namespace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_namespace" "test" {
   name = var.namespace_name
 }
@@ -179,7 +179,7 @@ variable "elb_name" {
   type        = string
 }
 
-# Create ELB load balancer resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create ELB load balancer resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_loadbalancer" "test" {
   depends_on = [huaweicloud_cciv2_namespace.test]
 
@@ -224,7 +224,7 @@ variable "service_type" {
   default     = "LoadBalancer"
 }
 
-# Create CCI service resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CCI service resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cciv2_service" "test" {
   depends_on = [huaweicloud_elb_loadbalancer.test]
 
@@ -315,5 +315,5 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CCI Product Documentation](https://support.huaweicloud.com/cci/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Service](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/service)
+- [Best Practice Source Code Reference For CCI Service](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cci/service)
 

@@ -6,7 +6,7 @@ Distributed Cache Service (DCS) is a high-performance, highly available in-memor
 
 This best practice will introduce how to use Terraform to delete a specified center task of a DCS Redis instance, suitable for cleaning up completed or abnormal center tasks, helping you keep the task list tidy and achieve automated management of DCS center tasks.
 
-## Related Resources
+## Related Resources/Data Sources
 
 This best practice involves the following main resources:
 

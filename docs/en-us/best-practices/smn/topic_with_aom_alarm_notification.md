@@ -53,7 +53,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create SMN topic resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create SMN topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.smn_topic_name
   enterprise_project_id = var.enterprise_project_id
@@ -85,14 +85,14 @@ variable "lts_stream_name" {
   type        = string
 }
 
-# Create LTS log group resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create LTS log group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name            = var.lts_group_name
   ttl_in_days           = var.lts_group_ttl_in_days
   enterprise_project_id = var.enterprise_project_id
 }
 
-# Create LTS log stream resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create LTS log stream resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id              = huaweicloud_lts_group.test.id
   stream_name           = var.lts_stream_name
@@ -113,7 +113,7 @@ resource "huaweicloud_lts_stream" "test" {
 Add the following script to the TF file (such as main.tf) to configure SMN log tank:
 
 ```hcl
-# Create SMN log tank resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create SMN log tank resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_logtank" "test" {
   topic_urn     = huaweicloud_smn_topic.test.topic_urn
   log_group_id  = huaweicloud_lts_group.test.id
@@ -155,7 +155,7 @@ variable "alarm_action_rule_description" {
   default     = null
 }
 
-# Create AOM alarm action rule resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create AOM alarm action rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_alarm_action_rule" "test" {
   name                  = var.alarm_action_rule_name
   user_name             = var.alarm_action_rule_user_name
@@ -229,4 +229,4 @@ After completing the above script configuration, execute the following steps to 
 - [Huawei Cloud AOM Product Documentation](https://support.huaweicloud.com/aom/index.html)
 - [Huawei Cloud LTS Product Documentation](https://support.huaweicloud.com/lts/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Topic with AOM Alarm Notification](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/topic-with-aom-alarm-notification)
+- [Best Practice Source Code Reference For SMN Topic with AOM Alarm Notification](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/smn/topic-with-aom-alarm-notification)

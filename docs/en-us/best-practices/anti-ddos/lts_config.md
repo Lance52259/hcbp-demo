@@ -52,7 +52,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create Log Tank Service log group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name            = var.lts_group_name
   ttl_in_days           = var.lts_ttl_in_days
@@ -81,7 +81,7 @@ variable "lts_is_favorite" {
   default     = false
 }
 
-# Create Log Tank Service log stream resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log stream resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id              = huaweicloud_lts_group.test.id
   stream_name           = var.lts_stream_name
@@ -101,7 +101,7 @@ resource "huaweicloud_lts_stream" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an Anti-DDoS LTS configuration resource:
 
 ```hcl
-# Create Anti-DDoS LTS configuration resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Anti-DDoS LTS configuration resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_antiddos_lts_config" "test" {
   lts_group_id          = huaweicloud_lts_group.test.id
   lts_attack_stream_id  = huaweicloud_lts_stream.test.id

@@ -44,7 +44,7 @@ variable "fw_instance_id" {
   nullable    = false
 }
 
-# Query firewall information in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for creating CFW black and white list rules
+# Query firewall information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating CFW black and white list rules
 data "huaweicloud_cfw_firewalls" "test" {
   fw_instance_id = var.fw_instance_id != "" ? var.fw_instance_id : null
 }
@@ -132,7 +132,7 @@ variable "whitelist_address" {
   type        = string
 }
 
-# Create CFW black and white list rule resources in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW black and white list rule resources in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_black_white_list" "test" {
   count = 2
 

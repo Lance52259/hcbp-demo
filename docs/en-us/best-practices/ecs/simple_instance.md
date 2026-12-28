@@ -49,7 +49,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the query results are used to create ECS instances:
 
 ```hcl
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -61,7 +61,7 @@ This data source requires no additional parameters and queries all available ava
 Add the following script to the TF file to instruct Terraform to query ECS flavors that meet the conditions:
 
 ```hcl
-# Get all ECS flavor information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances
+# Get all ECS flavor information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances
 data "huaweicloud_compute_flavors" "test" {
   availability_zone = data.huaweicloud_availability_zones.test.names[0]
   performance_type  = "normal"
@@ -81,7 +81,7 @@ data "huaweicloud_compute_flavors" "test" {
 Add the following script to the TF file to instruct Terraform to query images that meet the conditions:
 
 ```hcl
-# Get all IMS image information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances
+# Get all IMS image information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances
 data "huaweicloud_images_images" "test" {
   flavor_id  = try(data.huaweicloud_compute_flavors.test.flavors[0].id, "")
   visibility = "public"
@@ -104,7 +104,7 @@ variable "vpc_name" {
   type        = string
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy ECS instances
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy ECS instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = "192.168.0.0/16"
@@ -125,7 +125,7 @@ variable "subnet_name" {
   type        = string
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy ECS instances
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy ECS instances
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -150,7 +150,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to deploy ECS instances
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy ECS instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -176,7 +176,7 @@ variable "administrator_password" {
   type        = string
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "basic" {
   name               = var.instance_name
   availability_zone  = data.huaweicloud_availability_zones.test.names[0]

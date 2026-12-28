@@ -67,7 +67,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -103,7 +103,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Get all ECS flavor information that meets the criteria under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all ECS flavor information that meets the criteria under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -144,7 +144,7 @@ variable "instance_image_visibility" {
   default     = "public"
 }
 
-# Get all image information that meets the criteria under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all image information that meets the criteria under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -176,7 +176,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -209,7 +209,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -236,7 +236,7 @@ variable "secgroup_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.secgroup_name
   delete_default_rules = true
@@ -275,7 +275,7 @@ variable "system_disk_size" {
   default     = 40
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name              = var.ecs_instance_name
   availability_zone = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test.names[0], null) : var.availability_zone
@@ -314,7 +314,7 @@ variable "enable_policy" {
   default     = false
 }
 
-# Create a CBR backup policy resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CBR backup policy resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbr_policy" "test" {
   count = var.enable_policy ? 1 : 0
 
@@ -423,7 +423,7 @@ variable "tags" {
   }
 }
 
-# Create a CBR vault resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a CBR vault resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cbr_vault" "test" {
   name                  = var.vault_name
   type                  = "server"

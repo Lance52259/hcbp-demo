@@ -62,7 +62,7 @@ variable "firewall_tags" {
   }
 }
 
-# Create CFW firewall resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW firewall resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_firewall" "test" {
   name = var.firewall_name
 
@@ -93,7 +93,7 @@ variable "eip_auto_protection_status" {
   default     = 1
 }
 
-# Create CFW EIP auto protection resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW EIP auto protection resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_eip_auto_protection" "test" {
   fw_instance_id = huaweicloud_cfw_firewall.test.id
   object_id      = try(huaweicloud_cfw_firewall.test.protect_objects[0].object_id, "")
@@ -127,7 +127,7 @@ variable "eip_protection_eip_ids" {
   nullable = false
 }
 
-# Create CFW EIP protection resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW EIP protection resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_eip_protection" "test" {
   count = var.eip_protection_enabled && length(var.eip_protection_eip_ids) > 0 ? 1 : 0
 

@@ -58,7 +58,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -74,7 +74,7 @@ resource "huaweicloud_vpc" "test" {
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create SDRS protection groups:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating SDRS protection groups
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating SDRS protection groups
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -86,7 +86,7 @@ data "huaweicloud_availability_zones" "test" {}
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create SDRS protection groups:
 
 ```hcl
-# Get all SDRS domain information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating SDRS protection groups
+# Get all SDRS domain information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating SDRS protection groups
 data "huaweicloud_sdrs_domain" "test" {}
 ```
 
@@ -141,7 +141,7 @@ variable "protection_group_enable" {
   default     = null
 }
 
-# Create SDRS protection group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create SDRS protection group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sdrs_protection_group" "test" {
   name                     = var.protection_group_name
   source_availability_zone = var.source_availability_zone != "" ? var.source_availability_zone : try(data.huaweicloud_availability_zones.test.names[0], null)

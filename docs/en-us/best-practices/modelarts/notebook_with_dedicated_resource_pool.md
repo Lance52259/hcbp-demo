@@ -103,7 +103,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to query availability zone information, which is used to create SFS Turbo file systems and dedicated resource pools:
 
 ```hcl
-# Get all available availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create SFS Turbo file systems and dedicated resource pools
+# Get all available availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create SFS Turbo file systems and dedicated resource pools
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -132,7 +132,7 @@ variable "enterprise_project_id" {
   description = "The enterprise project ID"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name                  = var.vpc_name
   cidr                  = var.vpc_cidr
@@ -169,7 +169,7 @@ variable "subnet_gateway_ip" {
   description = "The gateway IP of the subnet"
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -194,7 +194,7 @@ variable "security_group_name" {
   description = "The name of the security group"
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -210,7 +210,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create security group ingress tcp rule:
 
 ```hcl
-# Create a security group ingress TCP rule under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used for SFS Turbo access
+# Create a security group ingress TCP rule under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for SFS Turbo access
 # Make sure open the full ingress access for 111, 2048, 2049, 2051, 2052 and 20048 ports and about TCP and UDP protocols.
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
@@ -235,7 +235,7 @@ resource "huaweicloud_networking_secgroup_rule" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create security group ingress udp rule:
 
 ```hcl
-# Create a security group ingress UDP rule under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used for SFS Turbo access
+# Create a security group ingress UDP rule under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for SFS Turbo access
 resource "huaweicloud_networking_secgroup_rule" "udp_ingress_access" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "ingress"
@@ -288,7 +288,7 @@ variable "turbo_hpc_bandwidth" {
   description = "The HPC bandwidth of the SFS Turbo"
 }
 
-# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an SFS Turbo file system resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sfs_turbo" "test" {
   name                  = var.turbo_name
   size                  = var.turbo_size
@@ -344,7 +344,7 @@ variable "network_cidr" {
   description = "The CIDR block of the network"
 }
 
-# Create a ModelArts network resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts network resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_network" "test" {
   name = var.network_name
   cidr = var.network_cidr
@@ -385,7 +385,7 @@ variable "workspace_id" {
   description = "The existing workspace ID. Cannot be configured together with workspace_name."
 }
 
-# Create a ModelArts workspace resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts workspace resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_workspace" "test" {
   count = var.workspace_name != "" ? 1 : 0
 
@@ -411,7 +411,7 @@ variable "resource_pool_flavor_id" {
   description = "The flavor ID of the resource pool"
 }
 
-# Get ModelArts dedicated resource pool flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create dedicated resource pools
+# Get ModelArts dedicated resource pool flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create dedicated resource pools
 data "huaweicloud_modelarts_resource_flavors" "test" {
   count = var.resource_pool_flavor_id != "" ? 0 : 1
 
@@ -445,7 +445,7 @@ locals {
   ]
 }
 
-# Create a ModelArts dedicated resource pool resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts dedicated resource pool resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_resource_pool" "test" {
   name         = var.resource_pool_name
   scope        = var.resource_pool_scope
@@ -493,7 +493,7 @@ variable "notebook_flavor_category" {
   description = "The processor type of the notebook flavor"
 }
 
-# Get ModelArts Notebook flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Notebook instances
+# Get ModelArts Notebook flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Notebook instances
 data "huaweicloud_modelarts_notebook_flavors" "test" {
   count = var.notebook_flavor_id != "" ? 0 : 1
 
@@ -530,7 +530,7 @@ variable "notebook_image_type" {
   description = "The type of the notebook image"
 }
 
-# Get ModelArts Notebook image information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Notebook instances
+# Get ModelArts Notebook image information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Notebook instances
 data "huaweicloud_modelarts_notebook_images" "test" {
   count = var.notebook_image_id != "" ? 0 : 1
 
@@ -582,7 +582,7 @@ variable "keypair_name" {
   description = "The name of the KPS key pair"
 }
 
-# Create a KPS key pair resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a KPS key pair resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kps_keypair" "test" {
   count = var.notebook_key_pair_name == "" && length(var.allowed_access_ips) > 0 ? 1 : 0
 
@@ -601,7 +601,7 @@ resource "huaweicloud_kps_keypair" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to query modelarts v2 resource pool information:
 
 ```hcl
-# Get ModelArts V2 resource pool information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to obtain the Notebook workspace ID
+# Get ModelArts V2 resource pool information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to obtain the Notebook workspace ID
 data "huaweicloud_modelartsv2_resource_pools" "test" {}
 
 locals {
@@ -636,7 +636,7 @@ variable "notebook_tags" {
   description = "The tags of the notebook"
 }
 
-# Create a ModelArts Notebook instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts Notebook instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_notebook" "test" {
   name               = var.notebook_name
   flavor_id          = var.notebook_flavor_id != "" ? var.notebook_flavor_id : try(local.available_notebook_flavors[0].id, null)
@@ -689,7 +689,7 @@ variable "notebook_mount_storage_local_directory" {
   description = "The local mount directory for the OBS storage"
 }
 
-# Create a ModelArts Notebook mount storage resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a ModelArts Notebook mount storage resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_notebook_mount_storage" "test" {
   count = var.notebook_mount_storage_path != "" && var.notebook_mount_storage_local_directory != "" ? 1 : 0
 

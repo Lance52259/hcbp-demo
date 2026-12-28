@@ -49,7 +49,7 @@ variable "address_family" {
   default     = "ipv4"
 }
 
-# Create a DC connect gateway resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DC connect gateway resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dc_connect_gateway" "test" {
   name           = var.connect_gateway_name
   description    = var.connect_gateway_description

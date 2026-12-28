@@ -56,7 +56,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create ER instances:
 
 ```hcl
-# Get all ER availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ER instances
+# Get all ER availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ER instances
 data "huaweicloud_er_availability_zones" "test" {}
 ```
 
@@ -79,7 +79,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -112,7 +112,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -142,7 +142,7 @@ variable "er_instance_asn" {
   type        = number
 }
 
-# Create an ER instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_instance" "test" {
   availability_zones = slice(data.huaweicloud_er_availability_zones.test.names, 0, 1)
   name               = var.er_instance_name
@@ -171,7 +171,7 @@ variable "er_vpc_attachment_auto_create_vpc_routes" {
   default     = true
 }
 
-# Create an ER VPC connection resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER VPC connection resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_vpc_attachment" "test" {
   instance_id = huaweicloud_er_instance.test.id
   vpc_id      = huaweicloud_vpc.test.id
@@ -205,7 +205,7 @@ variable "lts_group_ttl_in_days" {
   default     = 7
 }
 
-# Create an LTS log group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an LTS log group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name  = var.lts_group_name
   ttl_in_days = var.lts_group_ttl_in_days
@@ -226,7 +226,7 @@ variable "lts_stream_name" {
   type        = string
 }
 
-# Create an LTS log stream resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an LTS log stream resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id    = huaweicloud_lts_group.test.id
   stream_name = var.lts_stream_name
@@ -259,7 +259,7 @@ variable "er_flow_log_resource_type" {
   default     = "attachment"
 }
 
-# Create an ER flow log resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER flow log resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_flow_log" "test" {
   name           = var.er_flow_log_name
   instance_id    = huaweicloud_er_instance.test.id

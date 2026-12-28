@@ -20,7 +20,7 @@ This section contains the following best practices:
 * [Deploy HTTPS and Cache Domain](domain_with_https_and_cache.md) - Introduces how to use Terraform to automatically create a CDN domain, including HTTPS and cache rule configuration, achieving content acceleration and secure transmission.
 * [Deploy Rule Engine](rule_engine.md) - Introduces how to use Terraform to automatically configure CDN rule engine rules, executing corresponding actions based on different request conditions, achieving fine-grained CDN acceleration control.
 
-## Reference Information
+## Reference Materials
 
 - [Huawei Cloud CDN Product Documentation](https://support.huaweicloud.com/cdn/index.html)
 - [Terraform Official Documentation](https://www.terraform.io/docs/index.html)

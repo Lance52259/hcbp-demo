@@ -95,7 +95,7 @@ variable "private_key_path" {
   type        = string
 }
 
-# Create a key pair resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a key pair resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_kps_keypair" "test" {
   name     = var.keypair_name
   key_file = var.private_key_path
@@ -117,7 +117,7 @@ variable "security_group_name" {
   default     = ""
 }
 
-# Create a security group rule resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group rule resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   count = var.security_group_name != "" ? 1 : 0
 
@@ -182,7 +182,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create an EIP resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EIP resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   count = var.associate_eip_address == "" ? 1 : 0
 
@@ -250,7 +250,7 @@ variable "security_group_ids" {
   nullable    = false
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   image_id           = var.instance_image_id == "" ? try(data.huaweicloud_images_images.test[0].images[0].id, null) : var.instance_image_id
@@ -293,7 +293,7 @@ resource "huaweicloud_compute_instance" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an EIP binding resource:
 
 ```hcl
-# Create an EIP binding resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EIP binding resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_eip_associate" "test" {
   public_ip   = var.associate_eip_address == "" ? huaweicloud_vpc_eip.test[0].address : var.associate_eip_address
   instance_id = huaweicloud_compute_instance.test.id
@@ -315,7 +315,7 @@ variable "instance_remote_exec_inline" {
   nullable    = false
 }
 
-# Create a provisioner remote execution resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a provisioner remote execution resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "null_resource" "test" {
   depends_on = [huaweicloud_compute_eip_associate.test]
 

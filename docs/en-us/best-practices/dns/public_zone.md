@@ -87,7 +87,7 @@ variable "dns_public_zone_router" {
   default = []
 }
 
-# Create a DNS public zone resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DNS public zone resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dns_zone" "test" {
   name                  = var.dns_public_zone_name
   email                 = var.dns_public_zone_email

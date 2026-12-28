@@ -75,7 +75,7 @@ variable "availability_zones_count" {
   default     = 1
 }
 
-# Query all availability zone information in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create API Gateway instances and DMS Kafka instances
+# Query all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create API Gateway instances and DMS Kafka instances
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) > 0 ? 0 : 1
 }
@@ -100,7 +100,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy API Gateway instances and DMS Kafka instances
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy API Gateway instances and DMS Kafka instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -135,7 +135,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create VPC subnet resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy API Gateway instances and DMS Kafka instances
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy API Gateway instances and DMS Kafka instances
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -160,7 +160,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to deploy API Gateway instances and DMS Kafka instances
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to deploy API Gateway instances and DMS Kafka instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
@@ -193,7 +193,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create API Gateway instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create API Gateway instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_instance" "test" {
   name                  = var.instance_name
   edition               = var.instance_edition
@@ -238,7 +238,7 @@ variable "kafka_instance_storage_spec_code" {
   default     = "dms.physical.storage.high.v2"
 }
 
-# Query DMS Kafka flavor information of the specified type in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to create DMS Kafka instances
+# Query DMS Kafka flavor information of the specified type in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create DMS Kafka instances
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.kafka_instance_flavor_id != "" ? 0 : 1
 
@@ -327,7 +327,7 @@ variable "kafka_instance_user_password" {
   sensitive   = true
 }
 
-# Create DMS Kafka instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create DMS Kafka instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_instance" "test" {
   name               = var.kafka_instance_name
   description        = var.kafka_instance_description
@@ -394,7 +394,7 @@ variable "kafka_topic_partitions" {
   default     = 1
 }
 
-# Create DMS Kafka topic resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create DMS Kafka topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_topic" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test.id
   name        = var.kafka_topic_name
@@ -504,7 +504,7 @@ variable "kafka_ssl_ca_content" {
   nullable    = false
 }
 
-# Create API Gateway Kafka forward plugin resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create API Gateway Kafka forward plugin resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_plugin" "test" {
   instance_id = huaweicloud_apig_instance.test.id
   name        = var.plugin_name

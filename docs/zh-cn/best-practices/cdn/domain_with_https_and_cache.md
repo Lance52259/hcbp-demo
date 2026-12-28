@@ -359,4 +359,4 @@ domain_tags = {
 
 - [华为云CDN产品文档](https://support.huaweicloud.com/cdn/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [HTTPS和缓存域名最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/domain-with-https-and-cache)
+- [CDN HTTPS和缓存域名最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/domain-with-https-and-cache)

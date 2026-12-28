@@ -135,4 +135,4 @@ charge_mode                      = "bandwidth"
 
 - [华为云云连接产品文档](https://support.huaweicloud.com/cc/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [全球连接带宽最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/global-connection-bandwidth)
+- [CC全球连接带宽最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cc/global-connection-bandwidth)

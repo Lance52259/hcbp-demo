@@ -60,7 +60,7 @@ variable "migration_project_syncing" {
   type        = bool
 }
 
-# Create migration project resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create migration project resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sms_migration_project" "test" {
   name          = var.migration_project_name
   region        = var.migration_project_region
@@ -125,4 +125,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SMS Product Documentation](https://support.huaweicloud.com/sms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Migration Project](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/sms/migration-project)
+- [Best Practice Source Code Reference For SMS Migration Project](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/sms/migration-project)

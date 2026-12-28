@@ -53,7 +53,7 @@ variable "template_body" {
   default     = null
 }
 
-# Create template resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create template resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_rgc_template" "test" {
   template_name        = var.template_name
   template_type        = var.template_type
@@ -125,4 +125,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud RGC Product Documentation](https://support.huaweicloud.com/rgc/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/template)
+- [Best Practice Source Code Reference For RGC Template](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/rgc/template)

@@ -72,7 +72,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create ECS instances and cloud volumes:
 
 ```hcl
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances and cloud volumes
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances and cloud volumes
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -114,7 +114,7 @@ variable "instance_flavor_memory_size" {
   default     = 0
 }
 
-# Get all ECS flavor information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances
+# Get all ECS flavor information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -154,7 +154,7 @@ variable "instance_image_visibility" {
   default     = "public"
 }
 
-# Get all image information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ECS instances
+# Get all image information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -185,7 +185,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -218,7 +218,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -245,7 +245,7 @@ variable "secgroup_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.secgroup_name
   delete_default_rules = true
@@ -284,7 +284,7 @@ variable "system_disk_size" {
   default     = 40
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name              = var.ecs_instance_name
   availability_zone = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test.names[0], null) : var.availability_zone
@@ -327,7 +327,7 @@ variable "volume_configuration" {
   default = []
 }
 
-# Create cloud volume resources under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create cloud volume resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_evs_volume" "test" {
   count = length(var.volume_configuration)
 
@@ -351,7 +351,7 @@ resource "huaweicloud_evs_volume" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create cloud volume mount resources:
 
 ```hcl
-# Create cloud volume mount resources under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create cloud volume mount resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_volume_attach" "test" {
   count = length(var.volume_configuration)
 
@@ -408,7 +408,7 @@ variable "tags" {
   }
 }
 
-# Create an EVS disk snapshot group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EVS disk snapshot group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_evs_snapshot_group" "test" {
   depends_on = [huaweicloud_compute_volume_attach.test]
 

@@ -57,7 +57,7 @@ For configuration introduction, refer to the introduction in [Preparation Before
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create API Gateway instances:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating API Gateway instances
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating API Gateway instances
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -79,7 +79,7 @@ variable "vpc_cidr" {
   type        = string
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -110,7 +110,7 @@ variable "subnet_gateway" {
   type        = string
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_vpc_subnet" "test" {
   name       = var.subnet_name
   cidr       = var.subnet_cidr
@@ -135,7 +135,7 @@ variable "secgroup_name" {
   type        = string
 }
 
-# Create security group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying API Gateway instances
+# Create security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying API Gateway instances
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.secgroup_name
   delete_default_rules = true
@@ -151,7 +151,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 Add the following script to the TF file to inform Terraform to create security group rule resources:
 
 ```hcl
-# Create security group rule resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for configuring API Gateway instance access control
+# Create security group rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for configuring API Gateway instance access control
 resource "huaweicloud_networking_secgroup_rule" "allow_web" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   direction         = "ingress"
@@ -194,7 +194,7 @@ variable "apig_name" {
   type        = string
 }
 
-# Create API Gateway instance resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create API Gateway instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_instance" "test" {
   name                  = var.apig_name
   edition              = "BASIC"
@@ -227,7 +227,7 @@ variable "group_name" {
   type        = string
 }
 
-# Create API Gateway group resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create API Gateway group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_group" "test" {
   name        = var.group_name
   description = "API group"
@@ -250,7 +250,7 @@ variable "function_name" {
   type        = string
 }
 
-# Create function resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create function resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_fgs_function" "test" {
   name        = var.function_name
   app         = "default"
@@ -312,7 +312,7 @@ variable "authorizer_name" {
   type        = string
 }
 
-# Create custom authorizer resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create custom authorizer resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_custom_authorizer" "test" {
   instance_id  = huaweicloud_apig_instance.test.id
   name         = var.authorizer_name
@@ -339,7 +339,7 @@ variable "api_name" {
   type        = string
 }
 
-# Create API definition resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing)
+# Create API definition resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_apig_api" "test" {
   instance_id       = huaweicloud_apig_instance.test.id
   group_id         = huaweicloud_apig_group.test.id

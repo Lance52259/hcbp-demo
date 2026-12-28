@@ -8,7 +8,7 @@ This best practice will introduce how to use Terraform to query the services sup
 
 ## Related Resources/Data Sources
 
-This best practice involves the following main resources and data sources:
+This best practice involves the following main data sources:
 
 ### Data Sources
 

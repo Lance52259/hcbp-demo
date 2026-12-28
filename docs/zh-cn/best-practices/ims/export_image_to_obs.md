@@ -10,7 +10,7 @@
 
 ### 数据源
 
-- [镜像数据源（huaweicloud_images_images）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
+- [镜像数据源（data.huaweicloud_images_images）](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/images_images)
 
 ### 资源
 
@@ -207,4 +207,4 @@ file_format = "zvhd2"
 - [华为云IMS产品文档](https://support.huaweicloud.com/ims/index.html)
 - [华为云OBS产品文档](https://support.huaweicloud.com/obs/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [导出镜像到OBS最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ims/export-image-to-obs)
+- [IMS导出镜像到OBS最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ims/export-image-to-obs)

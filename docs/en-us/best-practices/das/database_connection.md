@@ -99,7 +99,7 @@ variable "connection_node_ids" {
   nullable    = false
 }
 
-# Create a database instance connection resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a database instance connection resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_database_instance_connection" "test" {
   instance_id      = var.connection_instance_id
   engine_type      = var.connection_engine_type
@@ -147,7 +147,7 @@ variable "db_user_password" {
   sensitive   = true
 }
 
-# Create a database user resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a database user resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_database_user" "test" {
   instance_id = var.connection_instance_id
   name        = var.db_user_name
@@ -181,7 +181,7 @@ variable "shared_expired_at" {
   default     = null
 }
 
-# Create a shared connection resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a shared connection resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_shared_connection" "test" {
   connection_id = huaweicloud_das_database_instance_connection.test.id
   user_id       = var.shared_user_id

@@ -163,4 +163,4 @@ enterprise_project_id = ""
 
 - [华为云CDN产品文档](https://support.huaweicloud.com/cdn/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [缓存管理最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/cache-management)
+- [CDN缓存管理最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cdn/cache-management)

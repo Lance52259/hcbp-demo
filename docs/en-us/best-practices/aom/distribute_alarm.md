@@ -66,7 +66,7 @@ variable "dcs_instance_name" {
   default     = ""
 }
 
-# Query DCS instance information with the specified name in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to obtain enterprise project ID and other information
+# Query DCS instance information with the specified name in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to obtain enterprise project ID and other information
 data "huaweicloud_dcs_instances" "test" {
   name = var.dcs_instance_name
 }
@@ -85,7 +85,7 @@ variable "region_name" {
   type        = string
 }
 
-# Query project information with the specified name in the specified region (defaults to the region specified in the provider block when region parameter is omitted), used to obtain project ID
+# Query project information with the specified name in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to obtain project ID
 data "huaweicloud_identity_projects" "test" {
   name = var.region_name
 }
@@ -104,7 +104,7 @@ variable "lts_group_name" {
   type        = string
 }
 
-# Create Log Tank Service log group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name            = var.lts_group_name
   ttl_in_days           = 30
@@ -127,7 +127,7 @@ variable "lts_stream_name" {
   type        = string
 }
 
-# Create Log Tank Service log stream resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Log Tank Service log stream resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id              = huaweicloud_lts_group.test.id
   stream_name           = var.lts_stream_name
@@ -150,7 +150,7 @@ variable "smn_topic_name" {
   type        = string
 }
 
-# Create Simple Message Notification topic resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification topic resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_topic" "test" {
   name                  = var.smn_topic_name
   enterprise_project_id = local.enterprise_project_id
@@ -166,7 +166,7 @@ resource "huaweicloud_smn_topic" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create a Simple Message Notification log tank resource:
 
 ```hcl
-# Create Simple Message Notification log tank resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Simple Message Notification log tank resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_smn_logtank" "test" {
   topic_urn     = huaweicloud_smn_topic.test.topic_urn
   log_group_id  = huaweicloud_lts_group.test.id
@@ -200,7 +200,7 @@ variable "alarm_action_rule_type" {
   default     = "1"
 }
 
-# Create AOM alarm action rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm action rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_alarm_action_rule" "test" {
   name                  = var.alarm_action_rule_name
   user_name             = var.alarm_action_rule_user_name
@@ -230,7 +230,7 @@ variable "alarm_rule_matric_dimension_tags" {
   type        = map(string)
 }
 
-# Create Tag Management Service resource tags resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create Tag Management Service resource tags resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_tms_resource_tags" "test" {
   project_id = local.exact_project_id
 
@@ -259,7 +259,7 @@ variable "prometheus_instance_name" {
   type        = string
 }
 
-# Create AOM Prometheus instance resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM Prometheus instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_prom_instance" "test" {
   depends_on = [huaweicloud_tms_resource_tags.test]
 
@@ -280,7 +280,7 @@ resource "huaweicloud_aom_prom_instance" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an AOM cloud service access resource:
 
 ```hcl
-# Create AOM cloud service access resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM cloud service access resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aom_cloud_service_access" "test" {
   instance_id           = huaweicloud_aom_prom_instance.test.id
   service               = "DCS"
@@ -333,7 +333,7 @@ variable "alarm_rule_trigger_conditions" {
   }))
 }
 
-# Create AOM alarm rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create AOM alarm rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_aomv4_alarm_rule" "test" {
   depends_on = [huaweicloud_aom_cloud_service_access.test]
 

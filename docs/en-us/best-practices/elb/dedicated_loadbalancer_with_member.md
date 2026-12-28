@@ -76,7 +76,7 @@ variable "availability_zone" {
   nullable    = false
 }
 
-# Query all availability zone information in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -114,7 +114,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Query all ECS flavor information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all ECS flavor information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -155,7 +155,7 @@ variable "instance_image_os" {
   default     = "Ubuntu"
 }
 
-# Query all IMS image information that meets specific conditions in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for creating ECS instances
+# Query all IMS image information that meets specific conditions in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating ECS instances
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -187,7 +187,7 @@ variable "vpc_cidr" {
   default     = "172.16.0.0/16"
 }
 
-# Create a VPC resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying Elastic Load Balancer
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying Elastic Load Balancer
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -222,7 +222,7 @@ variable "subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create a VPC subnet resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying Elastic Load Balancer
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying Elastic Load Balancer
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id      = huaweicloud_vpc.test.id
   name        = var.subnet_name
@@ -273,7 +273,7 @@ variable "loadbalancer_tags" {
   default     = {}
 }
 
-# Create a dedicated load balancer resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a dedicated load balancer resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_loadbalancer" "test" {
   name                  = var.loadbalancer_name
   vpc_id                = huaweicloud_vpc.test.id
@@ -402,7 +402,7 @@ variable "listener_advanced_forwarding_enabled" {
   default     = false
 }
 
-# Create a listener resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a listener resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_listener" "test" {
   loadbalancer_id    = huaweicloud_elb_loadbalancer.test.id
   name               = var.listener_name
@@ -500,7 +500,7 @@ variable "pool_persistences" {
   nullable = false
 }
 
-# Create a backend server group resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a backend server group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_pool" "test" {
   listener_id     = huaweicloud_elb_listener.test.id
   name            = var.pool_name
@@ -592,7 +592,7 @@ variable "health_check_domain_name" {
   default     = null
 }
 
-# Create a health check resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a health check resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_monitor" "test" {
   pool_id     = huaweicloud_elb_pool.test.id
   protocol    = var.health_check_protocol
@@ -629,7 +629,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted) for deploying ECS instances
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying ECS instances
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -649,7 +649,7 @@ variable "member_protocol_port" {
   default     = 8080
 }
 
-# Create security group rule resources in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create security group rule resources in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup_rule" "test" {
   security_group_id = huaweicloud_networking_secgroup.test.id
   ethertype         = "IPv4"
@@ -719,7 +719,7 @@ variable "instance_name" {
   type        = string
 }
 
-# Create an ECS instance resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create an ECS instance resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name              = var.instance_name
   image_id          = var.instance_image_id != "" ? var.instance_image_id : try(data.huaweicloud_images_images.test[0].images[0].id, null)
@@ -763,7 +763,7 @@ variable "member_weight" {
   default     = 1
 }
 
-# Create a backend member resource in the specified region (defaults to the region specified in the current provider block when the region parameter is omitted)
+# Create a backend member resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_elb_member" "test" {
   pool_id       = huaweicloud_elb_pool.test.id
   address       = huaweicloud_compute_instance.test.access_ip_v4

@@ -46,7 +46,7 @@ variable "log_analysis_instance_id" {
   default     = ""
 }
 
-# Query the database user list of the specified database instance in the specified region (defaults to the region specified in the provider block when the region parameter is omitted), used to create the Binlog parse task
+# Query the database user list of the specified database instance in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the Binlog parse task
 data "huaweicloud_das_database_users" "test" {
   instance_id = var.log_analysis_instance_id
 }
@@ -109,7 +109,7 @@ variable "slow_log_time_zone" {
   default     = null
 }
 
-# Create a slow log export task resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a slow log export task resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_slow_log_export_task" "test" {
   instance_id = var.log_analysis_instance_id
   bucket_name = var.slow_log_bucket_name
@@ -157,7 +157,7 @@ variable "binlog_backup_id" {
   default     = null
 }
 
-# Create a Binlog parse task resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a Binlog parse task resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_binlog_parse_task" "test" {
   user_id     = local.user_id
   binlog_type = var.binlog_binlog_type
@@ -221,7 +221,7 @@ variable "binlog_filter_parse_double_insert" {
   default     = null
 }
 
-# Create a Binlog parse task export resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a Binlog parse task export resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_binlog_parse_task_export" "test" {
   user_id     = local.user_id
   task_id     = huaweicloud_das_binlog_parse_task.test.id

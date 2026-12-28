@@ -6,7 +6,7 @@ The ModelArts dedicated resource pool provides exclusive compute resources for A
 
 This best practice applies to creating a ModelArts dedicated resource pool. It supports two deployment modes: a full deployment that creates VPC network, SFS Turbo, ModelArts network, and dedicated resource pool together; or using an existing ModelArts network and SFS Turbo connection information to create only the dedicated resource pool. This best practice introduces how to use Terraform to automatically deploy the above resources and manage dedicated resource pools with Infrastructure as Code.
 
-## Related Resources and Data Sources
+## Related Resources/Data Sources
 
 This best practice involves the following main resources and data sources:
 
@@ -76,7 +76,7 @@ For configuration details, refer to [Preparation Before Deploying Huawei Cloud R
 Add the following script to the TF file (such as main.tf) to instruct Terraform to query availability zone information. The query results are used to create SFS Turbo file systems and filter dedicated resource pool flavors:
 
 ```hcl
-# Query all availability zones in the specified region (inherits the region from the current provider block when the region parameter is omitted), used for creating SFS Turbo file systems and dedicated resource pools
+# Query all availability zones in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating SFS Turbo file systems and dedicated resource pools
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -124,7 +124,7 @@ variable "enterprise_project_id" {
   description = "The enterprise project ID"
 }
 
-# Create a VPC resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   count = var.turbo_name != "" ? 1 : 0
 
@@ -173,7 +173,7 @@ variable "subnet_gateway_ip" {
   description = "The gateway IP of the subnet"
 }
 
-# Create a VPC subnet resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   count = var.turbo_name != "" ? 1 : 0
 
@@ -208,7 +208,7 @@ variable "security_group_name" {
   }
 }
 
-# Create a security group resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a security group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   count = var.turbo_name != "" ? 1 : 0
 
@@ -227,7 +227,7 @@ resource "huaweicloud_networking_secgroup" "test" {
 Add the following script to the TF file (such as main.tf) to instruct Terraform to create a security group ingress TCP rule for SFS Turbo access. Created when a new SFS Turbo is needed:
 
 ```hcl
-# Create a security group ingress TCP rule in the specified region (inherits the region from the current provider block when the region parameter is omitted) for SFS Turbo access
+# Create a security group ingress TCP rule in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for SFS Turbo access
 # Make sure open the full ingress access for 111, 2048, 2049, 2051, 2052 and 20048 ports and about TCP and UDP protocols.
 resource "huaweicloud_networking_secgroup_rule" "test" {
   count = var.turbo_name != "" ? 1 : 0
@@ -255,7 +255,7 @@ resource "huaweicloud_networking_secgroup_rule" "test" {
 Add the following script to the TF file (such as main.tf) to instruct Terraform to create a security group ingress UDP rule for SFS Turbo access. Created when a new SFS Turbo is needed:
 
 ```hcl
-# Create a security group ingress UDP rule in the specified region (inherits the region from the current provider block when the region parameter is omitted) for SFS Turbo access
+# Create a security group ingress UDP rule in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for SFS Turbo access
 resource "huaweicloud_networking_secgroup_rule" "udp_ingress_access" {
   count = var.turbo_name != "" ? 1 : 0
 
@@ -306,7 +306,7 @@ variable "turbo_hpc_bandwidth" {
   description = "The HPC bandwidth of the SFS Turbo"
 }
 
-# Create an SFS Turbo file system resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create an SFS Turbo file system resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_sfs_turbo" "test" {
   count = var.turbo_name != "" ? 1 : 0
 
@@ -404,7 +404,7 @@ locals {
   ] : var.network_sfs_turbos
 }
 
-# Create a ModelArts network resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a ModelArts network resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_network" "test" {
   count = var.network_name != "" ? 1 : 0
 
@@ -454,7 +454,7 @@ variable "workspace_id" {
   description = "The existing workspace ID"
 }
 
-# Create a ModelArts workspace resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a ModelArts workspace resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_workspace" "test" {
   count = var.workspace_name != "" ? 1 : 0
 
@@ -526,7 +526,7 @@ locals {
   is_query_resource_flavor = length([for r in var.resource_pool_resources : r if r.flavor_id == ""]) > 0
 }
 
-# Query ModelArts dedicated resource pool flavor information in the specified region (inherits the region from the current provider block when the region parameter is omitted), used for creating dedicated resource pools
+# Query ModelArts dedicated resource pool flavor information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used for creating dedicated resource pools
 data "huaweicloud_modelarts_resource_flavors" "test" {
   count = local.is_query_resource_flavor ? 1 : 0
 
@@ -574,7 +574,7 @@ variable "resource_pool_metadata_annotations" {
   description = "The annotations of the resource pool, in JSON format"
 }
 
-# Create a ModelArts dedicated resource pool resource in the specified region (inherits the region from the current provider block when the region parameter is omitted)
+# Create a ModelArts dedicated resource pool resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_modelarts_resource_pool" "test" {
   name         = var.resource_pool_name
   description  = var.resource_pool_description

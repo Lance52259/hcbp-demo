@@ -47,7 +47,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -68,7 +68,7 @@ variable "virtual_gateway_name" {
   type        = string
 }
 
-# Create a DC virtual gateway resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DC virtual gateway resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dc_virtual_gateway" "test" {
   vpc_id = huaweicloud_vpc.test.id
   name   = var.virtual_gateway_name
@@ -169,7 +169,7 @@ variable "virtual_interface_tags" {
   }
 }
 
-# Create a DC virtual interface resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DC virtual interface resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dc_virtual_interface" "test" {
   direct_connect_id = var.direct_connect_id
   vgw_id            = huaweicloud_dc_virtual_gateway.test.id

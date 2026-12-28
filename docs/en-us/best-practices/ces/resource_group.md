@@ -10,8 +10,8 @@ This best practice involves the following main resources and data sources:
 
 ### Data Sources
 
-- [Availability Zones Data Source (huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
-- [ECS Flavors Data Source (huaweicloud_compute_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/compute_flavors)
+- [Availability Zones Data Source (data.huaweicloud_availability_zones)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/availability_zones)
+- [ECS Flavors Data Source (data.huaweicloud_compute_flavors)](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs/data-sources/compute_flavors)
 
 ### Resources
 
@@ -185,7 +185,7 @@ variable "resource_group_resources" {
   default = []
 }
 
-# Create CES resource group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CES resource group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ces_resource_group" "test" {
   name = var.resource_group_name
 
@@ -277,4 +277,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud CES Product Documentation](https://support.huaweicloud.com/ces/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Resource Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/resource-group)
+- [Best Practice Source Code Reference For CES Resource Group](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/ces/resource-group)

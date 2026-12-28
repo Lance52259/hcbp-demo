@@ -93,4 +93,4 @@ server_id = "your_single_node_server_id"
 
 - [华为云云堡垒机产品文档](https://support.huaweicloud.com/cbh/index.html)
 - [华为云Provider文档](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [修改实例类型最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cbh/change-instance-type)
+- [云堡垒机修改实例类型最佳实践源码参考](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/cbh/change-instance-type)

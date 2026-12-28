@@ -51,7 +51,7 @@ variable "group_log_expiration_days" {
   default     = 14
 }
 
-# Create a log group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_group" "test" {
   group_name  = var.group_name
   ttl_in_days = var.group_log_expiration_days
@@ -78,7 +78,7 @@ variable "stream_log_expiration_days" {
   default     = null
 }
 
-# Create a log stream resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log stream resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_stream" "test" {
   group_id    = huaweicloud_lts_group.test.id
   stream_name = var.stream_name
@@ -101,7 +101,7 @@ variable "bucket_name" {
   type        = string
 }
 
-# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "test" {
   bucket        = var.bucket_name
   acl           = "private"
@@ -161,7 +161,7 @@ variable "bucket_time_zone_id" {
   default     = "Etc/GMT"
 }
 
-# Create a log transfer resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a log transfer resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_lts_transfer" "test" {
   log_group_id = huaweicloud_lts_group.test.id
 

@@ -69,7 +69,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Get all availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
@@ -107,7 +107,7 @@ variable "instance_flavor_memory_size" {
   default     = 4
 }
 
-# Get all ECS flavor information that meets the criteria under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all ECS flavor information that meets the criteria under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_compute_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -148,7 +148,7 @@ variable "instance_image_visibility" {
   default     = "public"
 }
 
-# Get all image information that meets the criteria under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create the ECS instance
+# Get all image information that meets the criteria under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create the ECS instance
 data "huaweicloud_images_images" "test" {
   count = var.instance_image_id == "" ? 1 : 0
 
@@ -180,7 +180,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -213,7 +213,7 @@ variable "subnet_gateway_ip" {
   default     = ""
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id            = huaweicloud_vpc.test.id
   name              = var.subnet_name
@@ -240,7 +240,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -266,7 +266,7 @@ variable "instance_user_data" {
   type        = string
 }
 
-# Create an ECS instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ECS instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_compute_instance" "test" {
   name               = var.instance_name
   availability_zone  = var.availability_zone == "" ? try(data.huaweicloud_availability_zones.test[0].names[0], null) : var.availability_zone
@@ -335,7 +335,7 @@ variable "script_parameters" {
   }))
 }
 
-# Create a COC script resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a COC script resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_coc_script" "test" {
   name        = var.script_name
   description = var.script_description
@@ -392,7 +392,7 @@ variable "script_execute_parameters" {
   }))
 }
 
-# Create a COC script execution resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a COC script execution resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_coc_script_execute" "test" {
   script_id    = huaweicloud_coc_script.test.id
   instance_id  = huaweicloud_compute_instance.test.id
@@ -444,7 +444,7 @@ variable "script_order_operation_type" {
   default     = "CANCEL_ORDER"
 }
 
-# Create a COC script order operation resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a COC script order operation resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_coc_script_order_operation" "test" {
   execute_uuid   = huaweicloud_coc_script_execute.test.id
   batch_index    = var.script_order_operation_batch_index

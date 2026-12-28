@@ -37,7 +37,7 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../introdu
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create cloud application server groups:
 
 ```hcl
-# Get all Workspace service information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create cloud application server groups
+# Get all Workspace service information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create cloud application server groups
 data "huaweicloud_workspace_service" "test" {}
 ```
 
@@ -49,7 +49,7 @@ data "huaweicloud_workspace_service" "test" {}
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create a cloud application server group resource:
 
 ```hcl
-# Create a Workspace cloud application server group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a Workspace cloud application server group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_workspace_app_server_group" "test" {
   name             = var.app_server_group_name
   app_type         = var.app_server_group_app_type

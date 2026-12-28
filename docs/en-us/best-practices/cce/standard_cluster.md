@@ -45,7 +45,7 @@ For configuration introduction, refer to the introduction in [Preparation Before
 Add the following script to the TF file (such as main.tf) to inform Terraform to perform a data source query, the query results are used to create Standard cluster related resources:
 
 ```hcl
-# Get all availability zone information in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for creating Standard cluster related resources
+# Get all availability zone information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating Standard cluster related resources
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -80,7 +80,7 @@ variable "vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create VPC resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for Standard cluster
+# Create VPC resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for Standard cluster
 resource "huaweicloud_vpc" "test" {
   count = var.vpc_id == "" && var.subnet_id == "" ? 1 : 0
 
@@ -134,7 +134,7 @@ variable "availability_zone" {
   default     = ""
 }
 
-# Create VPC subnet resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing network environment for Standard cluster
+# Create VPC subnet resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing network environment for Standard cluster
 resource "huaweicloud_vpc_subnet" "test" {
   count = var.subnet_id == "" ? 1 : 0
 
@@ -195,7 +195,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create Elastic IP resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for providing public network access capability for Standard cluster
+# Create Elastic IP resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for providing public network access capability for Standard cluster
 resource "huaweicloud_vpc_eip" "test" {
   count = var.eip_address == "" ? 1 : 0
 
@@ -270,7 +270,7 @@ variable "cluster_tags" {
   default     = {}
 }
 
-# Create CCE cluster resource in the specified region (defaults to inheriting the region specified in the current provider block when region parameter is missing) for deploying and managing containerized applications
+# Create CCE cluster resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for deploying and managing containerized applications
 resource "huaweicloud_cce_cluster" "test" {
   name                   = var.cluster_name
   flavor_id              = var.cluster_flavor_id

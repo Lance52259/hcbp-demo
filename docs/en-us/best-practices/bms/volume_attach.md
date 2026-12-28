@@ -46,7 +46,7 @@ variable "device" {
   default     = null
 }
 
-# Create BMS instance volume attachment resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create BMS instance volume attachment resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_bms_volume_attach" "test" {
   server_id = var.server_id
   volume_id = var.volume_id
@@ -102,4 +102,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud BMS Product Documentation](https://support.huaweicloud.com/bms/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Attach Volume](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/volume-attach)
+- [Best Practice Source Code Reference For BMS Attach Volume](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/bms/volume-attach)

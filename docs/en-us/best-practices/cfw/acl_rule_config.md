@@ -59,7 +59,7 @@ variable "fw_instance_id" {
   nullable    = false
 }
 
-# Query firewall information in the specified region (defaults to the region specified in the provider block when region parameter is omitted) for creating CFW address groups, service groups, domain name groups, and ACL rules
+# Query firewall information in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) for creating CFW address groups, service groups, domain name groups, and ACL rules
 data "huaweicloud_cfw_firewalls" "test" {
   fw_instance_id = var.fw_instance_id != "" ? var.fw_instance_id : null
 }
@@ -89,7 +89,7 @@ variable "address_group_description" {
   default     = ""
 }
 
-# Create CFW IP address group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW IP address group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_address_group" "test" {
   object_id   = local.object_id
   name        = var.address_group_name
@@ -118,7 +118,7 @@ variable "service_group_description" {
   default     = ""
 }
 
-# Create CFW service group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW service group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_service_group" "test" {
   object_id   = local.object_id
   name        = var.service_group_name
@@ -168,7 +168,7 @@ variable "domain_name_group_domains" {
   nullable = false
 }
 
-# Create CFW domain name group resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create CFW domain name group resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_domain_name_group" "test" {
   fw_instance_id = local.fw_instance_id
   object_id      = local.object_id
@@ -291,7 +291,7 @@ variable "tags" {
   nullable = false
 }
 
-# Create IP-based CFW ACL rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create IP-based CFW ACL rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_acl_rule" "ip_based" {
   name                = var.acl_rule_ip_name
   object_id           = local.object_id
@@ -368,7 +368,7 @@ variable "acl_rule_destination_domain_address_name" {
   default     = "*.baidu.com"
 }
 
-# Create domain-based CFW ACL rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create domain-based CFW ACL rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_acl_rule" "domain_based" {
   name                = var.acl_rule_domain_name
   object_id           = local.object_id
@@ -441,7 +441,7 @@ variable "acl_rule_service_group_protocol" {
   default     = 6
 }
 
-# Create address group and service group based CFW ACL rule resource in the specified region (defaults to the region specified in the provider block when region parameter is omitted)
+# Create address group and service group based CFW ACL rule resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_cfw_acl_rule" "group_based" {
   name                = var.acl_rule_group_name
   object_id           = local.object_id

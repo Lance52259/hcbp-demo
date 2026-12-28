@@ -133,7 +133,7 @@ variable "bandwidth_charge_mode" {
   default     = "traffic"
 }
 
-# Create an Elastic IP resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an Elastic IP resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   count = var.associate_eip_address == "" ? 1 : 0
 
@@ -165,7 +165,7 @@ resource "huaweicloud_vpc_eip" "test" {
 Add the following script to the TF file to instruct Terraform to query network port information:
 
 ```hcl
-# Get all network port information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block) that meets specific conditions, used for EIP binding
+# Get all network port information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block) that meets specific conditions, used for EIP binding
 data "huaweicloud_networking_port" "test" {
   network_id = huaweicloud_vpc_subnet.test.id
   fixed_ip   = huaweicloud_rds_instance.test.fixed_ip
@@ -186,7 +186,7 @@ data "huaweicloud_networking_port" "test" {
 Add the following script to the TF file to instruct Terraform to create an EIP association resource:
 
 ```hcl
-# Create an EIP association resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EIP association resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip_associate" "test" {
   public_ip = var.associate_eip_address != "" ? var.associate_eip_address : huaweicloud_vpc_eip.test[0].address
   port_id   = data.huaweicloud_networking_port.test.id

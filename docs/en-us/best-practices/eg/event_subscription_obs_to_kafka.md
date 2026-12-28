@@ -92,7 +92,7 @@ variable "vpc_cidr" {
   default     = "172.16.0.0/16"
 }
 
-# Create a VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
@@ -126,7 +126,7 @@ variable "subnet_gateway" {
   default     = "172.16.10.1"
 }
 
-# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -152,7 +152,7 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create a security group resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a security group resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -178,7 +178,7 @@ variable "bucket_acl" {
   default     = "private"
 }
 
-# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS bucket resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket" "test" {
   bucket        = var.bucket_name
   acl           = var.bucket_acl
@@ -203,7 +203,7 @@ variable "availability_zones" {
   default     = []
 }
 
-# Get all available availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Kafka instances
+# Get all available availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Kafka instances
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
@@ -236,7 +236,7 @@ variable "instance_storage_spec_code" {
   default     = "dms.physical.storage.high.v2"
 }
 
-# Get all DMS Kafka flavor information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create Kafka instances
+# Get all DMS Kafka flavor information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create Kafka instances
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -305,7 +305,7 @@ variable "charging_mode" {
   default     = "postPaid"
 }
 
-# Create a DMS Kafka instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DMS Kafka instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_instance" "test" {
   name               = var.instance_name
   availability_zones = length(var.availability_zones) == 0 ? try(slice(data.huaweicloud_availability_zones.test[0].names, 0, 3)) : var.availability_zones
@@ -365,7 +365,7 @@ variable "topic_partitions" {
   default     = 3
 }
 
-# Create a DMS Kafka topic resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DMS Kafka topic resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_topic" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test.id
   name        = var.topic_name
@@ -415,7 +415,7 @@ variable "connection_acks" {
   default     = "1"
 }
 
-# Create an EventGrid connection resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an EventGrid connection resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_connection" "test" {
   name      = var.connection_name
   type      = "KAFKA"
@@ -458,7 +458,7 @@ resource "huaweicloud_eg_connection" "test" {
 Add the following script to the TF file to instruct Terraform to create a time sleep resource:
 
 ```hcl
-# Create a time sleep resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to wait for Kafka topic and EG connection to be ready
+# Create a time sleep resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to wait for Kafka topic and EG connection to be ready
 resource "time_sleep" "test" {
   create_duration = "5s"
 
@@ -477,7 +477,7 @@ resource "time_sleep" "test" {
 Add the following script to the TF file to instruct Terraform to query EventGrid event channel information:
 
 ```hcl
-# Get all EventGrid event channel information that meets specific conditions under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create event subscriptions
+# Get all EventGrid event channel information that meets specific conditions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create event subscriptions
 data "huaweicloud_eg_event_channels" "test" {
   provider_type = "OFFICIAL"
   name          = "default"
@@ -506,7 +506,7 @@ variable "subscription_source_values" {
   ]
 }
 
-# Create an event subscription resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an event subscription resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_eg_event_subscription" "test" {
   channel_id = try(data.huaweicloud_eg_event_channels.test.channels[0].id, "")
   name       = try(data.huaweicloud_eg_event_channels.test.channels[0].name, "")
@@ -601,7 +601,7 @@ variable "object_upload_content" {
   type        = string
 }
 
-# Create an OBS object resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an OBS object resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_obs_bucket_object" "test" {
   bucket       = huaweicloud_obs_bucket.test.id
   key          = var.object_extension_name != "" ? format("%s%s", var.object_name, var.object_extension_name) : var.object_name

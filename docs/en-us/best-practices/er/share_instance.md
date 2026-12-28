@@ -87,7 +87,7 @@ provider "huaweicloud" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to perform a data source query, the results of which are used to create ER instances:
 
 ```hcl
-# Get all ER availability zone information under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block), used to create ER instances
+# Get all ER availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block), used to create ER instances
 data "huaweicloud_er_availability_zones" "test" {
   provider = huaweicloud.owner
 }
@@ -136,7 +136,7 @@ variable "instance_auto_accept_shared_attachments" {
   default     = false
 }
 
-# Create an ER instance resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER instance resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_instance" "test" {
   provider = huaweicloud.owner
 
@@ -203,7 +203,7 @@ variable "owner_account_id" {
   type        = string
 }
 
-# Create a RAM resource share resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a RAM resource share resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ram_resource_share" "test" {
   provider = huaweicloud.owner
 
@@ -247,7 +247,7 @@ data "huaweicloud_ram_resource_share_invitations" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create a RAM resource share accepter resource:
 
 ```hcl
-# Create a RAM resource share accepter resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a RAM resource share accepter resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ram_resource_share_accepter" "test" {
   provider = huaweicloud.principal
 
@@ -286,7 +286,7 @@ variable "principal_vpc_cidr" {
   default     = "192.168.0.0/16"
 }
 
-# Create an acceptor VPC resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an acceptor VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   provider = huaweicloud.principal
 
@@ -324,7 +324,7 @@ variable "principal_subnet_gateway_ip" {
   nullable    = false
 }
 
-# Create an acceptor VPC subnet resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an acceptor VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   provider = huaweicloud.principal
 
@@ -352,7 +352,7 @@ variable "attachment_name" {
   type        = string
 }
 
-# Create an ER VPC connection resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER VPC connection resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_vpc_attachment" "test" {
   provider = huaweicloud.principal
 
@@ -378,7 +378,7 @@ resource "huaweicloud_er_vpc_attachment" "test" {
 Add the following script to the TF file (e.g., main.tf) to instruct Terraform to create an ER attachment accepter resource:
 
 ```hcl
-# Create an ER attachment accepter resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create an ER attachment accepter resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_er_attachment_accepter" "test" {
   provider = huaweicloud.owner
 

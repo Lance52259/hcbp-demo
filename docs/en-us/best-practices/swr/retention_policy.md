@@ -41,7 +41,7 @@ variable "organization_name" {
   type        = string
 }
 
-# Create organization resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create organization resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_swr_organization" "test" {
   name = var.organization_name
 }
@@ -68,7 +68,7 @@ variable "category" {
   default     = "linux"
 }
 
-# Create repository resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create repository resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_swr_repository" "test" {
   organization = huaweicloud_swr_organization.test.name
   name         = var.repository_name
@@ -108,7 +108,7 @@ variable "tag_selectors_configuration" {
   default = []
 }
 
-# Create image retention policy resource in the specified region (defaults to the region specified in the current provider block when region parameter is omitted)
+# Create image retention policy resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_swr_image_retention_policy" "test" {
   organization = huaweicloud_swr_organization.test.name
   repository   = huaweicloud_swr_repository.test.name
@@ -191,4 +191,4 @@ After completing the above script configuration, execute the following steps to 
 
 - [Huawei Cloud SWR Product Documentation](https://support.huaweicloud.com/swr/index.html)
 - [Huawei Cloud Provider Documentation](https://registry.terraform.io/providers/huaweicloud/huaweicloud/latest/docs)
-- [Best Practice Source Code Reference For Retention Policy](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/swr/retention-policy)
+- [Best Practice Source Code Reference For SWR Retention Policy](https://github.com/huaweicloud/terraform-provider-huaweicloud/tree/master/examples/swr/retention-policy)

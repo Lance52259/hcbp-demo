@@ -69,7 +69,7 @@ variable "peer_location" {
   default     = ""
 }
 
-# Create a DC hosted connect resource under the specified region (if the region parameter is omitted, it defaults to the region specified in the current provider block)
+# Create a DC hosted connect resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dc_hosted_connect" "test" {
   name               = var.hosted_connect_name
   description        = var.hosted_connect_description

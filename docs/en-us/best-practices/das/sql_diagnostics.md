@@ -59,7 +59,7 @@ variable "batch_sql_retention_hours" {
   default     = null
 }
 
-# Create a batch set SQL switch resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a batch set SQL switch resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_batch_set_sql_switch" "test" {
   engine_type     = var.sql_diagnostics_engine_type
   switch_on       = var.batch_sql_switch_on
@@ -93,7 +93,7 @@ variable "search_path_switch_on" {
   type        = bool
 }
 
-# Create a search path switch resource in the specified region (defaults to the region specified in the provider block when the region parameter is omitted)
+# Create a search path switch resource in the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_das_search_path_switch" "test" {
   connection_id = var.search_path_connection_id
   switch_on     = var.search_path_switch_on
