@@ -36,7 +36,7 @@ alwaysApply: true
 - 中文分类页严格按照 [category_index.md](mdc:templates/category_index.md) 生成；英文分类页严格按照 [category_index_en.md](mdc:templates/category_index_en.md) 生成。
 - 英文分类页标题使用 `## Best Practices Overview`、`## Best Practices List`、`## Reference Materials`。
 - 有子产品时，分类页使用 `###` 分组；已有分组必须保留，并把新条目插入匹配分组。SUMMARY 保持扁平列表，不加 `###`。
-- 新增服务目录后，将其跳转信息同步到中英 `best-practices/README.md` 的文档导航中。README 简介从对应语言 `index.md` 的「什么是 / What is」首段截取。
+- 新增服务目录后，将其跳转信息同步到中英 `best-practices/README.md` 的文档导航中。README 简介从对应语言 `index.md` 的「什么是 / What is」首段截取前两句完整句；中文不超过 200 字符，英文不超过 320 字符。
 - 如果服务目录已存在，则仅在对应 `index.md` 列表中添加本条实践，并同步更新中英 `SUMMARY.md`。
 - 英文 index / SUMMARY 中，同一服务下的实践按英文标题（与 H1 一致）大小写不敏感字母序排列；不要按 `{practice}.md` 文件名排序。Introduction / 简介（`index.md`）始终固定在该服务下第一项。
 - 中文 index / SUMMARY 的实践路径顺序跟随英文侧，不要按中文标题拼音或汉字顺序重排。
