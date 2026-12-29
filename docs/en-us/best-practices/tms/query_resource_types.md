@@ -48,7 +48,7 @@ variable "fuzzy_resource_type_name" {
   default     = ""
 }
 
-# Query resource types data source
+# Query resource types data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_tms_resource_types" "test" {
   service_name = var.exact_service_name != "" ? var.exact_service_name : null
 }

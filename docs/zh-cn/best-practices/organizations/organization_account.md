@@ -32,6 +32,7 @@ huaweicloud_organizations_account
 在TF文件（如main.tf）中添加以下脚本以创建Organizations账户：
 
 ```hcl
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Organizations账户资源
 resource "huaweicloud_organizations_account" "test" {
   name        = var.name
   email       = var.email

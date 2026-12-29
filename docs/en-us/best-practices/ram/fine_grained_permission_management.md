@@ -53,7 +53,7 @@ variable "query_permission_name" {
   default     = ""
 }
 
-# Query available resource permissions
+# Query available resource permissions under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_ram_resource_permissions" "test" {
   resource_type   = var.query_resource_type != "" ? var.query_resource_type : null
   permission_type = var.query_permission_type
@@ -84,7 +84,7 @@ variable "permission_replace" {
   default     = false
 }
 
-# Batch associate queried permissions with resource share
+# Batch associate queried permissions with resource share under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_ram_resource_share_permission" "test" {
   count = length(data.huaweicloud_ram_resource_permissions.test.permissions)
 

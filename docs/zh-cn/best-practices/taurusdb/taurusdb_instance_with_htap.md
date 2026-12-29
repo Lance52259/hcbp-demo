@@ -165,7 +165,7 @@ resource "random_password" "test" {
 在TF文件（如main.tf）中添加以下脚本以查询部署所需的可用区、实例规格和引擎版本信息：
 
 ```hcl
-# 查询可用区、TaurusDB实例规格与HTAP引擎资源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区、TaurusDB实例规格与HTAP引擎资源
 variable "taurusdb_availability_zone_mode" {
   description = "The availability zone mode of the TaurusDB instance. Valid values are single, multi"
   type        = string
@@ -196,19 +196,23 @@ variable "engine_version" {
   default     = ""
 }
 
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {}
 
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的TaurusDB实例规格
 data "huaweicloud_taurusdb_flavors" "test" {
   engine                 = "gaussdb-mysql"
   version                = "8.0"
   availability_zone_mode = var.taurusdb_availability_zone_mode
 }
 
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的HTAP实例规格
 data "huaweicloud_taurusdb_htap_flavors" "test" {
   engine_name            = "star-rocks"
   availability_zone_mode = "single"
 }
 
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的HTAP引擎信息
 data "huaweicloud_taurusdb_htap_datastores" "test" {
   engine_name = "star-rocks"
 }

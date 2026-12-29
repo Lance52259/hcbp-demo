@@ -55,7 +55,7 @@ huaweicloud_vpn_customer_gateway
 在TF文件（如main.tf）中添加以下脚本以查询VPN网关可用区：
 
 ```hcl
-# 查询VPN网关可用区数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的VPN网关可用区数据源
 data "huaweicloud_vpn_gateway_availability_zones" "test" {
   flavor          = var.vpn_gateway_az_flavor
   attachment_type = var.vpn_gateway_az_attachment_type
@@ -71,13 +71,13 @@ data "huaweicloud_vpn_gateway_availability_zones" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建VPC和子网：
 
 ```hcl
-# 创建VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC资源
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网资源
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -98,7 +98,7 @@ resource "huaweicloud_vpc_subnet" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建EIP：
 
 ```hcl
-# 创建EIP资源（需要创建2个EIP用于VPN网关的双EIP部署）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建EIP资源（需要创建2个EIP用于VPN网关的双EIP部署）
 resource "huaweicloud_vpc_eip" "test" {
   count = 2
 
@@ -139,7 +139,7 @@ resource "huaweicloud_vpc_eip" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建VPN网关：
 
 ```hcl
-# 创建VPN网关资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPN网关资源
 resource "huaweicloud_vpn_gateway" "test" {
   name               = var.vpn_gateway_name
   vpc_id             = huaweicloud_vpc.test.id
@@ -174,7 +174,7 @@ resource "huaweicloud_vpn_gateway" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建客户网关：
 
 ```hcl
-# 创建客户网关资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建客户网关资源
 resource "huaweicloud_vpn_customer_gateway" "test" {
   name     = var.vpn_customer_gateway_name
   id_value = var.vpn_customer_gateway_id_value
@@ -190,7 +190,7 @@ resource "huaweicloud_vpn_customer_gateway" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建VPN连接：
 
 ```hcl
-# 创建VPN连接资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPN连接资源
 resource "huaweicloud_vpn_connection" "test" {
   name                = var.vpn_connection_name
   gateway_id          = huaweicloud_vpn_gateway.test.id

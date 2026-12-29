@@ -44,19 +44,19 @@
 在TF文件（如main.tf）中添加以下脚本以查询可用区、专属主机类型和镜像信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
 
-# 查询专属主机类型信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的专属主机类型信息
 data "huaweicloud_deh_types" "test" {
   count = var.deh_instance_host_type == "" ? 1 : 0
 
   availability_zone = var.availability_zone != "" ? var.availability_zone : try(data.huaweicloud_availability_zones.test[0].names[0], null)
 }
 
-# 查询镜像信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的镜像信息
 data "huaweicloud_images_images" "test" {
   count = var.ecs_instance_image_id == "" ? 1 : 0
 
@@ -194,13 +194,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -208,7 +208,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true

@@ -37,6 +37,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to query organization information:
 
 ```hcl
+# Query organization information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_organizations_organization" "test" {}
 ```
 
@@ -48,6 +49,7 @@ data "huaweicloud_organizations_organization" "test" {}
 Add the following script to the TF file (such as main.tf) to create an organizational unit:
 
 ```hcl
+# Create the organizational unit resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_organizations_organizational_unit" "test" {
   name      = var.organizational_unit_name
   parent_id = data.huaweicloud_organizations_organization.test.root_id

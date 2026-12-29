@@ -58,7 +58,7 @@ variable "workspace_name" {
   }
 }
 
-# 查询工作空间（当workspace_id为空时通过名称查询）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的工作空间（当workspace_id为空时通过名称查询）
 data "huaweicloud_secmaster_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
 
@@ -89,7 +89,7 @@ variable "workflow_name" {
   type        = string
 }
 
-# 查询工作流（当workflow_id为空时通过名称查询）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的工作流（当workflow_id为空时通过名称查询）
 data "huaweicloud_secmaster_workflows" "test" {
   count = var.workflow_id == "" ? 1 : 0
 

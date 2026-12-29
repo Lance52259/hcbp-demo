@@ -34,6 +34,7 @@ huaweicloud_waf_cloud_instance
 在TF文件（如main.tf）中添加以下脚本以创建WAF云实例：
 
 ```hcl
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建WAF云实例资源
 resource "huaweicloud_waf_cloud_instance" "test" {
   resource_spec_code = var.cloud_instance_resource_spec_code
 
@@ -88,6 +89,7 @@ resource "huaweicloud_waf_cloud_instance" "test" {
 在TF文件（如main.tf）中添加以下脚本以创建WAF域名：
 
 ```hcl
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建WAF域名资源
 resource "huaweicloud_waf_domain" "test" {
   domain                = var.cloud_domain
   certificate_id        = var.cloud_certificate_id

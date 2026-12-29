@@ -29,12 +29,12 @@
 在TF文件（如main.tf）中添加以下脚本以查询可用区和专属主机类型信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = var.availability_zone == "" ? 1 : 0
 }
 
-# 查询专属主机类型信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的专属主机类型信息
 data "huaweicloud_deh_types" "test" {
   count = var.deh_instance_host_type == "" ? 1 : 0
 

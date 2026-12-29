@@ -53,12 +53,12 @@ huaweicloud_dms_kafka_instance
 在TF文件（如main.tf）中添加以下脚本以查询可用区和Kafka规格信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {
   count = length(var.availability_zones) == 0 ? 1 : 0
 }
 
-# 查询Kafka规格信息（仅在未指定flavor_id时查询）
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的Kafka规格信息（仅在未指定flavor_id时查询）
 data "huaweicloud_dms_kafka_flavors" "test" {
   count = var.instance_flavor_id == "" ? 1 : 0
 
@@ -111,13 +111,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -125,7 +125,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -219,7 +219,7 @@ variable "port_protocol" {
   }
 }
 
-# 创建Kafka实例
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Kafka实例
 resource "huaweicloud_dms_kafka_instance" "test" {
   name               = var.instance_name
   availability_zones = length(var.availability_zones) == 0 ? try(slice(data.huaweicloud_availability_zones.test[0].names, 0, 1)) : var.availability_zones
@@ -331,7 +331,7 @@ variable "topic_configs" {
   nullable = false
 }
 
-# 创建Kafka主题
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Kafka主题
 resource "huaweicloud_dms_kafka_topic" "test" {
   instance_id      = huaweicloud_dms_kafka_instance.test.id
   name             = var.topic_name
@@ -386,7 +386,7 @@ variable "message_properties" {
   nullable = false
 }
 
-# 创建Kafka消息生产
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建Kafka消息生产
 resource "huaweicloud_dms_kafka_message_produce" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test.id
   topic       = huaweicloud_dms_kafka_topic.test.name

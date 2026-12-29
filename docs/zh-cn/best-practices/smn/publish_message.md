@@ -144,7 +144,7 @@ variable "template_content" {
   }
 }
 
-# 创建消息模板（当template_name不为空时创建）
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建消息模板（当template_name不为空时创建）
 resource "huaweicloud_smn_message_template" "test" {
   count    = var.template_name != "" ? 1 : 0
 

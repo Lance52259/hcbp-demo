@@ -42,10 +42,10 @@
 在TF文件（如main.tf）中添加以下脚本以查询可用区和ECS规格信息：
 
 ```hcl
-# 查询可用区信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {}
 
-# 查询ECS规格信息
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的ECS规格信息
 data "huaweicloud_compute_flavors" "test" {
   availability_zone = try(data.huaweicloud_availability_zones.test.names[0], null)
   performance_type  = var.ecs_flavor_performance_type
@@ -129,13 +129,13 @@ variable "ecs_flavor_memory_size" {
   default     = 4
 }
 
-# 创建VPC
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# 创建子网
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建子网
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -143,13 +143,13 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# 创建安全组
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建安全组
 resource "huaweicloud_networking_secgroup" "test" {
   name                 = var.security_group_name
   delete_default_rules = true
 }
 
-# 创建ECS实例
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建ECS实例
 resource "huaweicloud_compute_instance" "test" {
   name               = var.ecs_instance_name
   image_id           = var.ecs_image_id

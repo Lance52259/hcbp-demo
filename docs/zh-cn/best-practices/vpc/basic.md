@@ -49,7 +49,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# 创建VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC资源
 resource "huaweicloud_vpc" "test" {
   name                  = var.vpc_name
   cidr                  = var.vpc_cidr
@@ -90,7 +90,7 @@ variable "dns_list" {
   default     = null
 }
 
-# 创建VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网资源
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name

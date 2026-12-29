@@ -49,7 +49,7 @@ variable "enterprise_project_id" {
   default     = null
 }
 
-# Create VPC resource
+# Create VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name                  = var.vpc_name
   cidr                  = var.vpc_cidr
@@ -90,7 +90,7 @@ variable "dns_list" {
   default     = null
 }
 
-# Create VPC subnet resource
+# Create VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name

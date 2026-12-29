@@ -55,12 +55,12 @@ Refer to the [Preparation Before Deploying Huawei Cloud Resources](../../../intr
 Add the following script to the TF file (e.g., main.tf) to query availability zone and Kafka flavor information:
 
 ```hcl
-# Query availability zone information
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {
   count = anytrue([for v in var.instance_configurations : length(v.availability_zones) == 0]) ? 1 : 0
 }
 
-# Query Kafka flavor information (only query instance configurations without flavor_id)
+# Query Kafka flavor information (only query instance configurations without flavor_id) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 locals {
   instance_configurations_without_flavor_id = [for v in var.instance_configurations : v if v.flavor_id == ""]
 }
@@ -117,13 +117,13 @@ variable "security_group_name" {
   type        = string
 }
 
-# Create VPC
+# Create VPC under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create subnet
+# Create subnet under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -131,7 +131,7 @@ resource "huaweicloud_vpc_subnet" "test" {
   gateway_ip = var.subnet_gateway_ip == "" ? cidrhost(cidrsubnet(huaweicloud_vpc.test.cidr, 8, 0), 1) : var.subnet_gateway_ip
 }
 
-# Create security group
+# Create security group under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_secgroup" "test" {
   name = var.security_group_name
 }
@@ -174,7 +174,7 @@ variable "instance_configurations" {
   }
 }
 
-# Create multiple Kafka instances (at least 2 instances are required for data replication)
+# Create multiple Kafka instances (at least 2 instances are required for data replication) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_instance" "test" {
   count = length(var.instance_configurations)
 
@@ -293,7 +293,7 @@ variable "topic_configs" {
   nullable = false
 }
 
-# Create Kafka topic (only create when task_topics is not specified)
+# Create Kafka topic (only create when task_topics is not specified) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_topic" "test" {
   count = length(var.task_topics) == 0 ? 1 : 0
 
@@ -352,7 +352,7 @@ variable "smart_connect_node_count" {
   default     = 2
 }
 
-# Create Smart Connect
+# Create Smart Connect under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafka_smart_connect" "test" {
   instance_id       = huaweicloud_dms_kafka_instance.test[0].id
   storage_spec_code = var.smart_connect_storage_spec_code
@@ -437,7 +437,7 @@ variable "task_topics_mapping" {
   default     = []
 }
 
-# Create Smart Connect task
+# Create Smart Connect task under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_dms_kafkav2_smart_connect_task" "test" {
   instance_id = huaweicloud_dms_kafka_instance.test[0].id
   task_name   = var.task_name

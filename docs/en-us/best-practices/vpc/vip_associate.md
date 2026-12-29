@@ -73,7 +73,7 @@ After completing the above steps, continue with the subsequent steps of this bes
 Add the following script to the TF file to instruct Terraform to create a VIP resource:
 
 ```hcl
-# Create VIP resource
+# Create VIP resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_vip" "test" {
   network_id = huaweicloud_vpc_subnet.test.id
 }
@@ -87,7 +87,7 @@ resource "huaweicloud_networking_vip" "test" {
 Add the following script to the TF file to instruct Terraform to create a VIP association resource:
 
 ```hcl
-# Create VIP association resource
+# Create VIP association resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_networking_vip_associate" "test" {
   vip_id   = huaweicloud_networking_vip.test.id
   port_ids = try([

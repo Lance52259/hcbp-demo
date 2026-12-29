@@ -55,7 +55,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to query VPN gateway availability zones:
 
 ```hcl
-# Query VPN gateway availability zones data source
+# Query VPN gateway availability zones data source under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_vpn_gateway_availability_zones" "test" {
   flavor          = var.vpn_gateway_az_flavor
   attachment_type = var.vpn_gateway_az_attachment_type
@@ -71,13 +71,13 @@ data "huaweicloud_vpn_gateway_availability_zones" "test" {
 Add the following script to the TF file (such as main.tf) to create VPC and subnet:
 
 ```hcl
-# Create VPC resource
+# Create VPC resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc" "test" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 }
 
-# Create VPC subnet resource
+# Create VPC subnet resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_subnet" "test" {
   vpc_id     = huaweicloud_vpc.test.id
   name       = var.subnet_name
@@ -98,7 +98,7 @@ resource "huaweicloud_vpc_subnet" "test" {
 Add the following script to the TF file (such as main.tf) to create EIP:
 
 ```hcl
-# Create EIP resources (need to create 2 EIPs for VPN gateway dual EIP deployment)
+# Create EIP resources (need to create 2 EIPs for VPN gateway dual EIP deployment) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpc_eip" "test" {
   count = 2
 
@@ -139,7 +139,7 @@ resource "huaweicloud_vpc_eip" "test" {
 Add the following script to the TF file (such as main.tf) to create VPN gateway:
 
 ```hcl
-# Create VPN gateway resource
+# Create VPN gateway resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpn_gateway" "test" {
   name               = var.vpn_gateway_name
   vpc_id             = huaweicloud_vpc.test.id
@@ -174,7 +174,7 @@ resource "huaweicloud_vpn_gateway" "test" {
 Add the following script to the TF file (such as main.tf) to create customer gateway:
 
 ```hcl
-# Create customer gateway resource
+# Create customer gateway resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpn_customer_gateway" "test" {
   name     = var.vpn_customer_gateway_name
   id_value = var.vpn_customer_gateway_id_value
@@ -190,7 +190,7 @@ resource "huaweicloud_vpn_customer_gateway" "test" {
 Add the following script to the TF file (such as main.tf) to create VPN connection:
 
 ```hcl
-# Create VPN connection resource
+# Create VPN connection resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_vpn_connection" "test" {
   name                = var.vpn_connection_name
   gateway_id          = huaweicloud_vpn_gateway.test.id

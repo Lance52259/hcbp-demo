@@ -48,7 +48,7 @@ variable "fuzzy_resource_type_name" {
   default     = ""
 }
 
-# 查询资源类型数据源
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的资源类型数据源
 data "huaweicloud_tms_resource_types" "test" {
   service_name = var.exact_service_name != "" ? var.exact_service_name : null
 }

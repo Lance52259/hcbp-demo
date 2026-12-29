@@ -165,7 +165,7 @@ resource "random_password" "test" {
 Add the following script to the TF file (such as main.tf) to query the availability zones, instance flavors, and engine versions required for deployment:
 
 ```hcl
-# Query availability zones, TaurusDB flavors, and HTAP engine resources
+# Query availability zones, TaurusDB flavors, and HTAP engine resources under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 variable "taurusdb_availability_zone_mode" {
   description = "The availability zone mode of the TaurusDB instance. Valid values are single, multi"
   type        = string
@@ -196,19 +196,23 @@ variable "engine_version" {
   default     = ""
 }
 
+# Query availability zone information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_availability_zones" "test" {}
 
+# Query TaurusDB instance flavors under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_taurusdb_flavors" "test" {
   engine                 = "gaussdb-mysql"
   version                = "8.0"
   availability_zone_mode = var.taurusdb_availability_zone_mode
 }
 
+# Query HTAP instance flavors under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_taurusdb_htap_flavors" "test" {
   engine_name            = "star-rocks"
   availability_zone_mode = "single"
 }
 
+# Query HTAP engine information under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_taurusdb_htap_datastores" "test" {
   engine_name = "star-rocks"
 }

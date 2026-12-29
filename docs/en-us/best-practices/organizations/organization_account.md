@@ -32,6 +32,7 @@ For configuration details, refer to the introduction in [Preparation Before Depl
 Add the following script to the TF file (such as main.tf) to create an Organizations account:
 
 ```hcl
+# Create the Organizations account resource under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 resource "huaweicloud_organizations_account" "test" {
   name        = var.name
   email       = var.email

@@ -58,7 +58,7 @@ variable "workspace_name" {
   }
 }
 
-# Query workspace (query by name when workspace_id is empty)
+# Query workspace (query by name when workspace_id is empty) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_secmaster_workspaces" "test" {
   count = var.workspace_id == "" ? 1 : 0
 
@@ -89,7 +89,7 @@ variable "workflow_name" {
   type        = string
 }
 
-# Query workflow (query by name when workflow_id is empty)
+# Query workflow (query by name when workflow_id is empty) under the specified region (if the region parameter is omitted, it inherits the region specified in the current provider block)
 data "huaweicloud_secmaster_workflows" "test" {
   count = var.workflow_id == "" ? 1 : 0
 

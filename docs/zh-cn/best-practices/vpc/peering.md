@@ -42,6 +42,7 @@ huaweicloud_vpc
 在TF文件（如main.tf）中添加以下脚本以查询可用区信息（本实践未直接用到，但建议保留以便后续扩展）：
 
 ```hcl
+# 查询指定region（region参数缺省时默认继承当前provider块中所指定的region）下的可用区信息
 data "huaweicloud_availability_zones" "test" {}
 ```
 
@@ -67,7 +68,7 @@ variable "vpc_configurations" {
   }
 }
 
-# 创建VPC资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC资源
 resource "huaweicloud_vpc" "test" {
   count = length(var.vpc_configurations)
   name                  = lookup(var.vpc_configurations[count.index], "vpc_name", null)
@@ -75,7 +76,7 @@ resource "huaweicloud_vpc" "test" {
   enterprise_project_id = lookup(var.vpc_configurations[count.index], "enterprise_project_id", null)
 }
 
-# 创建VPC子网资源
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC子网资源
 resource "huaweicloud_vpc_subnet" "test" {
   count = length(var.vpc_configurations)
   vpc_id     = huaweicloud_vpc.test[count.index].id
@@ -100,7 +101,7 @@ variable "peering_connection_name" {
   type        = string
 }
 
-# 创建VPC Peering连接
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下创建VPC Peering连接
 resource "huaweicloud_vpc_peering_connection" "test" {
   count = length(var.vpc_configurations) == 2 ? 1 : 0
   name        = var.peering_connection_name
@@ -118,7 +119,7 @@ resource "huaweicloud_vpc_peering_connection" "test" {
 在TF文件中添加以下脚本以告知Terraform为每个VPC配置Peering路由：
 
 ```hcl
-# 配置VPC Peering路由
+# 在指定region（region参数缺省时默认继承当前provider块中所指定的region）下配置VPC Peering路由
 resource "huaweicloud_vpc_route" "test" {
   count = length(var.vpc_configurations)
   vpc_id      = huaweicloud_vpc.test[count.index].id
